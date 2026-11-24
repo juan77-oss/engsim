@@ -146,6 +146,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://engsimapp.com/simulators/power-screw-torque/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engsimapp.com/simulators/bolt-joint-static/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://engsimapp.com/simulators/temperature-converter/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

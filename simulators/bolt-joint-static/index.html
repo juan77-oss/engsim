@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta name="google-site-verification" content="IsonpLQAguEXEzaXseWH8GDbOLo6xvF0BJBOlMVcE4A" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- EDIT 1 - SEO -->
+    <title>Bolted Joint Static Tension Calculator | EngSim</title>
+    <meta name="description" content="Calculate bolt and member stiffness, preload, separation and the proof, load and separation factors of a preloaded bolted joint, and size the number of bolts. Free." />
+
+    <!-- EDIT 2 - OG tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bolted Joint Static Tension Calculator | EngSim" />
+    <meta property="og:description" content="Calculate bolt and member stiffness, preload, separation and the proof, load and separation factors of a preloaded bolted joint, and size the number of bolts. Free." />
+    <meta property="og:url" content="https://engsimapp.com/simulators/bolt-joint-static/" />
+    <meta property="og:site_name" content="EngSim" />
+    <!-- <meta property="og:image" content="https://engsimapp.com/assets/img/og/bolt-joint-static.jpg" /> -->
+
+    <!-- <meta name="twitter:card" content="summary_large_image" /> -->
+    <!-- <meta name="twitter:title" content="Bolted Joint Static Tension Calculator | EngSim" /> -->
+    <!-- <meta name="twitter:description" content="Calculate bolt and member stiffness, preload, separation and the proof, load and separation factors of a preloaded bolted joint, and size the number of bolts. Free." /> -->
+    <!-- <meta name="twitter:image" content="https://engsimapp.com/assets/img/og/bolt-joint-static.jpg" /> -->
+
+    <link rel="canonical" href="https://engsimapp.com/simulators/bolt-joint-static/" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Shared platform styles -->
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/platform.css" />
+    <link rel="stylesheet" href="../../assets/css/simulator.css" />
+    <link rel="stylesheet" href="../../assets/css/cookie-consent.css" />
+
+    <!-- EDIT 3 - Styles shared by the whole fasteners family -->
+    <link rel="stylesheet" href="../../assets/css/fasteners.css" />
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TBVL4LVC');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBVL4LVC"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="page-wrapper">
+
+        <!-- Nav injected by platform.js - DO NOT EDIT -->
+        <div id="nav-placeholder"></div>
+
+        <main class="page-main" id="main-content">
+
+            <!-- EDIT 5 - Hero -->
+            <section class="sim-hero" aria-labelledby="sim-title">
+                <div class="container">
+                    <nav aria-label="Breadcrumb">
+                        <ol class="sim-hero__breadcrumb">
+                            <li><a href="../../">Home</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li><a href="../">Simulators</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li>Bolted Joint Static Tension</li>
+                        </ol>
+                    </nav>
+
+                    <span class="sim-hero__category">Mechanics &amp; Structures</span>
+
+                    <h1 class="sim-hero__title" id="sim-title">Bolted Joint Static Tension Calculator</h1>
+
+                    <p class="sim-hero__subtitle">
+                        Preload, joint stiffness and load sharing of a bolted joint under a tensile load. Check the
+                        proof, load and separation factors, size the number of bolts and watch the clamp force
+                        fade as the load grows.
+                    </p>
+
+                    <div class="sim-hero__tags">
+                        <span class="sim-hero__tag">Bolted joint</span>
+                        <span class="sim-hero__tag">Preload</span>
+                        <span class="sim-hero__tag">Joint stiffness</span>
+                        <span class="sim-hero__tag">Separation</span>
+                        <span class="sim-hero__tag">Proof strength</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDIT 6 - Two-panel layout -->
+            <section class="sim-body">
+                <div class="container">
+
+                    <div class="sim-error" id="sim-error" role="alert" aria-live="polite"></div>
+                    <div id="selftest-banner" class="is-hidden" role="status"></div>
+
+                    <div class="sim-layout" style="--sim-sidebar-width: 340px;">
+
+                        <!-- EDIT 7 - LEFT PANEL: inputs -->
+                        <aside aria-label="Input parameters">
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4H7z" /><path d="M10 8v12h4V8" /></svg>
+                                        Bolt and preload
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <button type="button" id="btn-example" class="btn-secondary fx-block-btn">Load example</button>
+
+                                    <div class="sim-field">
+                                    <label for="select-system" class="sim-label">Units</label>
+                                    <select id="select-system" class="sim-select"><option value="SI">SI (mm, kN, MPa)</option><option value="US">US customary (in, kip, ksi)</option></select>
+                                </div>
+
+                                    <p class="sim-section-label">Bolt size</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt size source">
+                                        <button type="button" id="btn-bolt-preset" class="is-active" aria-pressed="true">Standard size</button>
+                                        <button type="button" id="btn-bolt-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="bolt-preset">
+                                        <div class="sim-field">
+                                    <label for="select-series" class="sim-label">Thread series</label>
+                                    <select id="select-series" class="sim-select"></select>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="select-size" class="sim-label">Size</label>
+                                    <select id="select-size" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="bolt-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="select-form" class="sim-label">Thread form</label>
+                                    <select id="select-form" class="sim-select"><option value="metric">Metric</option><option value="unified">Unified</option></select>
+                                </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-d" class="sim-label">Major diameter <span class="sim-label-hint">d</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-d" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-p" class="sim-label">Pitch <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-p" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-field">
+                                    <label for="input-at" class="sim-label">Tensile area (optional) <span class="sim-label-hint">At</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-at" class="sim-input" min="0" step="any" data-kind="area" />
+                                        <span class="sim-unit js-unit-area">mm&sup2;</span>
+                                    </div>
+                                    <p class="sim-hint">Leave empty to compute At from d and the pitch.</p>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="bolt-readout"></p>
+
+                                    <p class="sim-section-label">Bolt class</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt class source">
+                                        <button type="button" id="btn-grade-preset" class="is-active" aria-pressed="true">Standard class</button>
+                                        <button type="button" id="btn-grade-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="grade-preset">
+                                        <div class="sim-field">
+                                    <label for="select-grade" class="sim-label">Class</label>
+                                    <select id="select-grade" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="grade-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-sp" class="sim-label">Proof strength <span class="sim-label-hint">Sp</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sp" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="grade-readout"></p>
+
+                                    <p class="sim-section-label">Preload</p>
+                                    <div class="sim-field">
+                                    <label for="select-preload" class="sim-label">Preload</label>
+                                    <select id="select-preload" class="sim-select"><option value="reusable">Reusable joint: 75% of the proof load</option><option value="permanent">Permanent joint: 90% of the proof load</option><option value="manual">Type the preload</option></select>
+                                </div>
+                                    <div id="preload-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-fi" class="sim-label">Preload <span class="sim-label-hint">Fi</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-fi" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="preload-readout"></p>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6" /></svg>
+                                        Joint stiffness
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-field">
+                                    <label for="select-stiff-mode" class="sim-label">How to get C</label>
+                                    <select id="select-stiff-mode" class="sim-select"><option value="geometry">Compute from the geometry</option><option value="c">Type the constant C</option><option value="kbkm">Type kb and km</option></select>
+                                </div>
+
+                                    <div id="stiff-c" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-c" class="sim-label">Stiffness constant <span class="sim-label-hint">C</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-c" class="sim-input" min="0" step="0.001" />
+                                        
+                                    </div>
+                                    <p class="sim-hint">Between 0 and 1: the fraction of the external load carried by the bolt.</p>
+                                </div>
+                                    </div>
+
+                                    <div id="stiff-kbkm" class="is-hidden">
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-kb" class="sim-label">Bolt <span class="sim-label-hint">kb</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-kb" class="sim-input" min="0" step="any" data-kind="stiffness" />
+                                        <span class="sim-unit js-unit-stiffness">MN/m</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-km" class="sim-label">Members <span class="sim-label-hint">km</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-km" class="sim-input" min="0" step="any" data-kind="stiffness" />
+                                        <span class="sim-unit js-unit-stiffness">MN/m</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="stiff-geo">
+                                        <div class="sim-field">
+                                    <label for="select-joint-type" class="sim-label">Joint type</label>
+                                    <select id="select-joint-type" class="sim-select"><option value="through">Through bolt with nut</option><option value="cap">Cap screw in a tapped member</option></select>
+                                </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-L" class="sim-label">Bolt length <span class="sim-label-hint">L</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-L" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-lt" class="sim-label">Thread length <span class="sim-label-hint">LT</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-lt" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <label class="fx-check" for="check-lt-auto">
+                                            <input type="checkbox" id="check-lt-auto" checked />
+                                            Standard thread length
+                                        </label>
+                                        <div class="sim-field">
+                                    <label for="input-eb" class="sim-label">Bolt modulus <span class="sim-label-hint">E</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-eb" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                    <p class="sim-hint">Typical: steel about 200&ndash;210 GPa (29&ndash;30 Mpsi).</p>
+                                </div>
+
+                                        <p class="sim-section-label">Clamped members</p>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-tw" class="sim-label">Washer <span class="sim-label-hint">tw</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-tw" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-dw" class="sim-label">Face diameter <span class="sim-label-hint">dw</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-dw" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-t1" class="sim-label">Member 1 <span class="sim-label-hint">t1</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-t1" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-e1" class="sim-label">Modulus 1 <span class="sim-label-hint">E1</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-e1" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-t2" class="sim-label">Member 2 <span class="sim-label-hint">t2</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-t2" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-e2" class="sim-label">Modulus 2 <span class="sim-label-hint">E2</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-e2" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <p class="sim-hint">Leave the washer, face diameter and member 2 empty if they do not apply. The face diameter defaults to 1.5 d. Typical moduli: aluminum about 70 GPa (10 Mpsi), cast iron about 100 GPa (14 Mpsi).</p>
+
+                                        <div class="sim-field">
+                                    <label for="select-method" class="sim-label">Member stiffness method</label>
+                                    <select id="select-method" class="sim-select"><option value="frustum">Cone frusta (30&deg;)</option><option value="exp">Exponential fit</option></select>
+                                </div>
+                                        <div id="exp-fields" class="is-hidden">
+                                            <div class="sim-grid-2">
+                                                <div class="sim-field">
+                                    <label for="input-a" class="sim-label">Constant <span class="sim-label-hint">A</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-a" class="sim-input" min="0" step="0.0001" />
+                                        
+                                    </div>
+                                </div>
+                                                <div class="sim-field">
+                                    <label for="input-b" class="sim-label">Constant <span class="sim-label-hint">B</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-b" class="sim-input" min="0" step="0.0001" />
+                                        
+                                    </div>
+                                </div>
+                                            </div>
+                                            <p class="sim-hint">A and B depend on the member material. The fit uses the modulus of member 1.</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="17" /><polyline points="6 11 12 17 18 11" /><line x1="4" y1="21" x2="20" y2="21" /></svg>
+                                        External load
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-field">
+                                    <label for="input-ptotal" class="sim-label">Total tensile load <span class="sim-label-hint">P</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-ptotal" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="select-load-mode" class="sim-label">Number of bolts</label>
+                                    <select id="select-load-mode" class="sim-select"><option value="set-n">I choose the number of bolts</option><option value="size-n">Size it for a target load factor</option></select>
+                                </div>
+                                    <div id="n-fields">
+                                        <div class="sim-field">
+                                    <label for="input-n" class="sim-label">Bolts <span class="sim-label-hint">N</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-n" class="sim-input" min="1" step="1" />
+                                        
+                                    </div>
+                                </div>
+                                    </div>
+                                    <div id="nl-fields" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-nl" class="sim-label">Target load factor <span class="sim-label-hint">nL</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-nl" class="sim-input" min="0" step="0.1" />
+                                        
+                                    </div>
+                                    <p class="sim-hint">The number of bolts is rounded up to a whole number.</p>
+                                </div>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                        </aside>
+                        <!-- /Left panel -->
+
+                        <!-- EDIT 7 continued - RIGHT PANEL: results -->
+                        <div>
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                                        Results
+                                    </span>
+                                    <span class="sim-panel__badge">Real-time</span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div id="verdict-banner" class="status-banner is-hidden" role="status">
+                                        <span class="status-banner__title"></span>
+                                        <span class="status-banner__message"></span>
+                                    </div>
+
+                                    <div id="warnings-box" class="status-banner status-banner--warning fx-warnings is-hidden" role="status">
+                                        <span class="status-banner__title">Check these values</span>
+                                        <ul id="warnings-list"></ul>
+                                    </div>
+
+                                    <!-- Force-deformation diagram -->
+                                    <div class="sim-chart-wrap">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Force and deformation</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-joint" class="fx-canvas fx-canvas--joint" role="img"
+                                            aria-label="Force-deformation diagram: the bolt line to the right, the member line to the left, the preload, the proof load and how an external load is shared"></canvas>
+                                        <div class="fx-controls fx-namespace">
+                                            <div class="fx-slider-row">
+                                                <label for="slider-p">Load per bolt P</label>
+                                                <input type="range" id="slider-p" min="0" max="1000" step="1" value="0" />
+                                                <output class="fx-slider-value" id="slider-p-value" for="slider-p">&mdash;</output>
+                                            </div>
+                                        </div>
+                                        <div class="fx-readout" aria-live="polite">
+                                            <span>Fb <b id="ex-fb">&mdash;</b></span>
+                                            <span>Fc <b id="ex-fm">&mdash;</b></span>
+                                            <span>np <b id="ex-np">&mdash;</b></span>
+                                            <span>n0 <b id="ex-n0">&mdash;</b></span>
+                                            <span class="fx-status" id="ex-status"></span>
+                                            <button type="button" id="btn-reset-p" class="btn-secondary fx-small-btn">Design load</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Joint sketch -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">The joint under load</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-sketch" class="fx-canvas fx-canvas--sketch" role="img"
+                                            aria-label="Side view of two clamped plates and a bolt: the plates fade and a gap opens when the external load exceeds the separation load"></canvas>
+                                    </div>
+
+                                    <p class="sim-section-label">Bolt and preload</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Tensile area At</div>
+                                            <div class="sim-result-value" id="out-at">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-area">mm&sup2;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Proof strength Sp</div>
+                                            <div class="sim-result-value" id="out-sp">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Proof load Fp</div>
+                                            <div class="sim-result-value" id="out-fp">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Preload Fi</div>
+                                            <div class="sim-result-value" id="out-fi">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Preload stress</div>
+                                            <div class="sim-result-value" id="out-sigma-i">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Stiffness</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Grip l</div>
+                                            <div class="sim-result-value" id="out-grip">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Bolt stiffness kb</div>
+                                            <div class="sim-result-value" id="out-kb">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stiffness">MN/m</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Member stiffness km</div>
+                                            <div class="sim-result-value" id="out-km">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stiffness">MN/m</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Constant C</div>
+                                            <div class="sim-result-value" id="out-c">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card" id="card-km-exp">
+                                            <div class="sim-result-label">km, exponential fit</div>
+                                            <div class="sim-result-value" id="out-km-exp">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stiffness">MN/m</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Under load, per bolt</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">External load P</div>
+                                            <div class="sim-result-value" id="out-p">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Bolt load Fb</div>
+                                            <div class="sim-result-value" id="out-fb">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Clamp force Fc</div>
+                                            <div class="sim-result-value" id="out-fm">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Bolt stress</div>
+                                            <div class="sim-result-value" id="out-sigma-b">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Safety factors</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Proof factor np</div>
+                                            <div class="sim-result-value" id="out-np">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Load factor nL</div>
+                                            <div class="sim-result-value" id="out-nl">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Separation factor n0</div>
+                                            <div class="sim-result-value" id="out-n0">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Limits and bolts</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Separation load P0</div>
+                                            <div class="sim-result-value" id="out-p0">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Proof load on P</div>
+                                            <div class="sim-result-value" id="out-pproof">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Bolts required</div>
+                                            <div class="sim-result-value" id="out-nreq">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Bolts used</div>
+                                            <div class="sim-result-value" id="out-nused">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                        </div>
+                        <!-- /Right panel -->
+
+                    </div><!-- /sim-layout -->
+                </div><!-- /container -->
+            </section>
+
+            <!-- AD SLOT 1 -->
+            <!-- AD-SLOT HIDDEN
+            <div class="container">
+                <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">
+                    <ins class="adsbygoogle" ... ></ins>
+                    Advertisement
+                </div>
+            </div>
+            -->
+
+            <!-- EDIT 8 - Educational content -->
+            <div class="container container--narrow">
+                <div class="edu-content">
+
+                    <section class="edu-section" id="about" aria-labelledby="h-about">
+                        <h2 id="h-about">About This Simulator</h2>
+                        <p>
+                            A bolt in a joint works as a spring. Tightening the nut stretches the bolt and compresses
+                            the clamped members, and that clamping force is the preload Fi. The preload is the muscle
+                            of the joint: as long as the members stay clamped, an external tensile load barely changes
+                            the load in the bolt.
+                        </p>
+                        <p>
+                            The bolt and the members share the external load P according to their stiffness. With the
+                            joint constant C = kb / (kb + km), the bolt takes C&middot;P and the members give up
+                            (1 &minus; C)&middot;P of their clamping force:
+                            Fb = C&middot;P + Fi, while the clamp force left in the members is Fc = Fi &minus; (1 &minus; C)&middot;P.
+                            When Fc reaches zero the joint separates, which happens at P0 = Fi / (1 &minus; C).
+                        </p>
+                        <p>
+                            This simulator takes a bolt size and a strength class, finds the proof load
+                            Fp = At&middot;Sp and the preload, computes the stiffness of the bolt and of the members
+                            (cone frusta with a 30&deg; angle, or an exponential fit), and returns three safety factors:
+                            the proof factor np = Sp&middot;At / (C&middot;P + Fi), the load factor
+                            nL = (Sp&middot;At &minus; Fi) / (C&middot;P) and the separation factor
+                            n0 = Fi / (P&middot;(1 &minus; C)). It can also size the number of bolts for a target load factor.
+                        </p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="how-to-use" aria-labelledby="h-howto">
+                        <h2 id="h-howto">How to Use</h2>
+                        <ol>
+                            <li><strong>Pick the units, the bolt and its class.</strong> Choose a standard size and class, or switch to manual and type the diameter, the pitch and the proof strength. The tensile area is computed from the diameter and the pitch.</li>
+                            <li><strong>Set the preload.</strong> Use 75% of the proof load for reusable joints, 90% for permanent ones, or type your own value.</li>
+                            <li><strong>Get the joint constant C.</strong> Compute it from the geometry (bolt length, member thicknesses and moduli, with an optional washer), or type C, or type kb and km directly.</li>
+                            <li><strong>Enter the external load.</strong> Choose the number of bolts yourself, or let the simulator size it for a target load factor.</li>
+                            <li><strong>Explore.</strong> Drag the load slider to see how the load is shared and when the joint separates or the bolt reaches its proof load. The slider is a what-if: the design results above do not change until you edit the inputs.</li>
+                        </ol>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="results" aria-labelledby="h-results">
+                        <h2 id="h-results">Understanding the Results</h2>
+
+                        <h3>The force and deformation diagram</h3>
+                        <p>The blue line is the bolt, which stretches to the right. The amber line is the members, which compress to the left. Both start at the preload. When an external load is applied, the bolt moves up its line by C&middot;P and the members move down their line by (1 &minus; C)&middot;P. The dashed red line is the proof load of the bolt.</p>
+
+                        <h3>Safety factors</h3>
+                        <p>The proof factor np compares the proof load with the actual bolt load. The load factor nL tells you how much the external load can grow before the bolt reaches its proof load, and the separation factor n0 tells you how much it can grow before the members lose their clamping force. A joint should keep all three above 1.</p>
+
+                        <h3>Number of bolts</h3>
+                        <p>When you size the number of bolts, the result is rounded up. The simulator then reports the factors for that whole number of bolts, which is why they are usually higher than the target.</p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="faq" aria-labelledby="h-faq">
+                        <h2 id="h-faq">Frequently Asked Questions</h2>
+                        <div class="edu-faq">
+
+                            <details class="edu-faq-item">
+                                <summary>What is the joint stiffness constant C?</summary>
+                                <div class="edu-faq-answer">C = kb / (kb + km) is the fraction of the external tensile load that the bolt carries. The members carry the other 1 &minus; C. Because the members are usually much stiffer than the bolt, C is typically between 0.2 and 0.4, so most of the external load simply reduces the clamping force instead of adding to the bolt tension.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What is the difference between np, nL and n0?</summary>
+                                <div class="edu-faq-answer">np is the proof factor: the proof load divided by the total bolt load (preload plus its share of the external load). nL is the load factor: how many times the external load could be multiplied before the bolt reaches its proof load. n0 is the separation factor: how many times the external load could be multiplied before the members lose their clamping force. All three should be above 1, and n0 is the one that protects against leakage or loosening.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>How much preload should I use?</summary>
+                                <div class="edu-faq-answer">A common rule is 75% of the proof load for joints that may be taken apart and reused, and about 90% for permanent joints. A higher preload keeps the members clamped, protects against separation and loosening, and is better for fatigue, as long as it stays below the proof load of the bolt. You can also type any preload directly.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What happens when the joint separates?</summary>
+                                <div class="edu-faq-answer">When the external load per bolt exceeds P0 = Fi / (1 &minus; C), the clamping force in the members drops to zero and the joint opens. From that point the bolt carries the whole external load, so the bolt load equals P, and the joint can leak, rattle or fatigue quickly. The diagram marks this state and the sketch shows the gap opening.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>How is the number of bolts calculated?</summary>
+                                <div class="edu-faq-answer">For a target load factor nL, the number of bolts is N = C &middot; nL &middot; Ptotal / (Sp &middot; At &minus; Fi). The result is rounded up to a whole number, and the checks (np, nL, n0) are then made with that number of bolts sharing the load equally.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the limitations of this simulator?</summary>
+                                <div class="edu-faq-answer">The model assumes a static external tensile load shared equally by the bolts, members of uniform stiffness, and an elastic bolt below its proof load. It does not include fatigue, thermal effects, embedment relaxation, prying or bending of the flanges, or non-uniform load sharing. The cone angle used for the member stiffness is 30 degrees.</div>
+                            </details>
+
+                        </div>
+                    </section>
+
+                    <!-- AD SLOT 2 -->
+                    <!-- AD-SLOT HIDDEN
+                    <div class="ad-slot ad-slot--leaderboard" style="margin-top: 40px;" aria-label="Advertisement">
+                        Advertisement
+                    </div>
+                    -->
+
+                </div><!-- /edu-content -->
+            </div><!-- /container -->
+
+        </main>
+
+        <!-- Footer injected by platform.js - DO NOT EDIT -->
+        <div id="footer-placeholder"></div>
+
+    </div><!-- /page-wrapper -->
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Bolted Joint Static Tension Calculator",
+  "description": "Calculate bolt and member stiffness, preload, separation and the proof, load and separation factors of a preloaded bolted joint, and size the number of bolts. Free.",
+  "url": "https://engsimapp.com/simulators/bolt-joint-static/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EngSim",
+    "url": "https://engsimapp.com/"
+  }
+}
+</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the joint stiffness constant C?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C = kb / (kb + km) is the fraction of the external tensile load that the bolt carries. The members carry the other 1 \u2212 C. Because the members are usually much stiffer than the bolt, C is typically between 0.2 and 0.4, so most of the external load simply reduces the clamping force instead of adding to the bolt tension."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between np, nL and n0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "np is the proof factor: the proof load divided by the total bolt load (preload plus its share of the external load). nL is the load factor: how many times the external load could be multiplied before the bolt reaches its proof load. n0 is the separation factor: how many times the external load could be multiplied before the members lose their clamping force. All three should be above 1, and n0 is the one that protects against leakage or loosening."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much preload should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A common rule is 75% of the proof load for joints that may be taken apart and reused, and about 90% for permanent joints. A higher preload keeps the members clamped, protects against separation and loosening, and is better for fatigue, as long as it stays below the proof load of the bolt. You can also type any preload directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when the joint separates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the external load per bolt exceeds P0 = Fi / (1 \u2212 C), the clamping force in the members drops to zero and the joint opens. From that point the bolt carries the whole external load, so the bolt load equals P, and the joint can leak, rattle or fatigue quickly. The diagram marks this state and the sketch shows the gap opening."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the number of bolts calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a target load factor nL, the number of bolts is N = C \u00b7 nL \u00b7 Ptotal / (Sp \u00b7 At \u2212 Fi). The result is rounded up to a whole number, and the checks (np, nL, n0) are then made with that number of bolts sharing the load equally."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limitations of this simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The model assumes a static external tensile load shared equally by the bolts, members of uniform stiffness, and an elastic bolt below its proof load. It does not include fatigue, thermal effects, embedment relaxation, prying or bending of the flanges, or non-uniform load sharing. The cone angle used for the member stiffness is 30 degrees."
+      }
+    }
+  ]
+}
+</script>
+
+    <script src="../../assets/js/platform.js"></script>
+    <script type="module" src="./js/simulator.js"></script>
+
+    <script src="../../assets/js/cookie-consent.js" defer></script>
+</body>
+
+</html>
