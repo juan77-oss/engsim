@@ -21,7 +21,7 @@ export const DEFAULT_STATE = Object.freeze({
     d: '', p: '', at: '',
     gradeMode: 'preset',
     gradeId: 'SAE 5',
-    sp: '',
+    sp: '', sut: '',
     preload: 'reusable',
     fi: '',
     stiffMode: 'geometry',
@@ -37,27 +37,6 @@ export const DEFAULT_STATE = Object.freeze({
     ptotal: 36,
     n: '',
     nl: 2
-});
-
-/** Input steps per unit system and kind. */
-export const STEPS = Object.freeze({
-    SI: Object.freeze({ length: 0.5, forceK: 1, stress: 10, modulus: 5, area: 1, stiffness: 10 }),
-    US: Object.freeze({ length: 0.01, forceK: 0.1, stress: 1, modulus: 0.5, area: 0.001, stiffness: 0.1 })
-});
-
-/** Significant figures kept when converting a typed value between systems. */
-export const CONVERT_SIG_FIGS = 5;
-
-/** Result decimals by kind and system. */
-export const DECIMALS = Object.freeze({
-    length: Object.freeze({ SI: 2, US: 4 }),
-    forceK: Object.freeze({ SI: 2, US: 2 }),
-    stress: Object.freeze({ SI: 1, US: 2 }),
-    area: Object.freeze({ SI: 1, US: 4 }),
-    stiffness: Object.freeze({ SI: 1, US: 2 }),
-    modulus: Object.freeze({ SI: 1, US: 2 }),
-    ratio: 2,
-    constant: 3
 });
 
 /** Slider resolution for the "explore the load" slider. */

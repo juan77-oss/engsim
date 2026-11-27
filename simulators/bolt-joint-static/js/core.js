@@ -2,6 +2,8 @@
  * @module core
  * @description
  * Pure physics core for the Bolted Joint Static Tension simulator.
+ * The common joint inputs (bolt, class, preload, stiffness) are resolved by the
+ * shared assets/js/shared/fasteners/joint-core.js.
  * engsimapp.com
  *
  * Implements:
@@ -33,10 +35,11 @@
 
 'use strict';
 
-import { FORMS, threadAreas, standardThreadLength, sizesOf } from '../../../assets/js/shared/fasteners/thread-data.js';
-import { gradeStrengths } from '../../../assets/js/shared/fasteners/bolt-grades.js';
-import * as js from '../../../assets/js/shared/fasteners/joint-stiffness.js';
+import { FORMS } from '../../../assets/js/shared/fasteners/thread-data.js';
+import { PRELOAD, STIFFNESS, THRESHOLDS, resolveJoint, loadSharing } from '../../../assets/js/shared/fasteners/joint-core.js';
 import { toBase, fromBase } from '../../../assets/js/shared/fasteners/units.js';
+
+export { PRELOAD, STIFFNESS, THRESHOLDS };
 
 // -----------------------------------------------------------------------------
 // ENUMS AND THRESHOLDS
@@ -50,20 +53,7 @@ export const VERDICTS = Object.freeze({
     BOTH: 'both'
 });
 
-export const PRELOAD = Object.freeze({ REUSABLE: 'reusable', PERMANENT: 'permanent', MANUAL: 'manual' });
-export const STIFFNESS = Object.freeze({ GEOMETRY: 'geometry', C: 'c', KBKM: 'kbkm' });
 export const LOAD = Object.freeze({ SET_N: 'set-n', SIZE_N: 'size-n' });
-
-/** Engineering thresholds used for warnings (not UI). */
-export const THRESHOLDS = Object.freeze({
-    lowMarginNp: 1.1,        // np below this (but >= 1) is flagged as low margin
-    minPreloadRatio: 0.6,    // Fi / Fp below this: the joint may loosen
-    reusableRatio: 0.75,
-    permanentRatio: 0.90,
-    washerFaceRatio: 1.5,    // dw = 1.5 d for a standard hex head or nut
-    nutRatio: 0.8,           // rough nut thickness / d used to check the bolt length
-    capEngagementRatio: 1.5  // a cap screw needs L > h + 1.5 d
-});
 
 const isNum = (v) => typeof v === 'number' && isFinite(v);
 
@@ -84,85 +74,14 @@ const isNum = (v) => typeof v === 'number' && isFinite(v);
  * @returns {{ok:boolean, errors:Array, warnings:Array, r:Object|null}}
  */
 export function solveJoint(spec) {
+    const base = resolveJoint(spec);
+    if (!base.ok) return { ok: false, errors: base.errors, warnings: base.warnings, r: null };
     const errors = [];
-    const warnings = [];
+    const warnings = base.warnings.slice();
     const err = (field, message) => errors.push({ field, message });
-    const warn = (field, message) => warnings.push({ field, message });
+    const { d, p, form, At, Sp, Sut, Sy, gradeNote, Fp, Fi, stiffness: stiff, kb, km, C } = base.j;
 
-    // ---- 1. Bolt size and At ------------------------------------------------
-    let d = NaN, p = NaN, form = FORMS.UNIFIED;
-    if (spec.bolt.mode === 'preset') {
-        const size = sizesOf(spec.bolt.series).find(s => s.id === spec.bolt.sizeId);
-        if (!size) err('size', 'Choose a bolt size.');
-        else { d = size.d; p = size.p; form = size.form; }
-    } else {
-        d = spec.bolt.d; p = spec.bolt.p; form = spec.bolt.form;
-        if (!isNum(d) || d <= 0) err('d', 'Enter a positive major diameter.');
-        if (!isNum(p) || p <= 0) err('p', 'Enter a positive pitch.');
-        else if (isNum(d) && p >= d) err('p', 'Pitch must be smaller than the major diameter.');
-    }
-    let At = NaN;
-    if (!errors.length) {
-        const areas = threadAreas(form, d, p);
-        At = areas.At;
-        if (isNum(spec.bolt.At)) {
-            if (spec.bolt.At <= 0) err('At', 'Tensile-stress area must be positive.');
-            else {
-                if (Math.abs(spec.bolt.At / areas.At - 1) > 0.10) {
-                    warn('At', 'The typed At differs by more than 10% from the value computed from d and the pitch.');
-                }
-                At = spec.bolt.At;
-            }
-        }
-    }
-
-    // ---- 2. Strength --------------------------------------------------------
-    let Sp = NaN, strengths = null;
-    if (spec.grade.mode === 'preset') {
-        if (isNum(d)) {
-            strengths = gradeStrengths(spec.grade.gradeId, d);
-            if (!strengths) err('grade', 'Choose a bolt class.');
-            else {
-                Sp = strengths.Sp;
-                if (!strengths.inRange) {
-                    warn('grade', `This class is specified for sizes ${strengths.rangeText}; the bolt is outside that range. Check the proof strength.`);
-                }
-            }
-        }
-    } else {
-        Sp = spec.grade.Sp;
-        if (!isNum(Sp) || Sp <= 0) err('Sp', 'Enter a positive proof strength.');
-    }
-    if (errors.length) return { ok: false, errors, warnings, r: null };
-
-    // ---- 3. Proof load and preload -------------------------------------------
-    const Fp = At * Sp;
-    let Fi;
-    if (spec.preload.mode === PRELOAD.MANUAL) {
-        Fi = spec.preload.Fi;
-        if (!isNum(Fi) || Fi <= 0) { err('Fi', 'Enter a positive preload.'); return { ok: false, errors, warnings, r: null }; }
-    } else {
-        Fi = (spec.preload.mode === PRELOAD.PERMANENT ? THRESHOLDS.permanentRatio : THRESHOLDS.reusableRatio) * Fp;
-    }
-
-    // ---- 4. Stiffness constant C ---------------------------------------------
-    const st = spec.stiffness;
-    let kb = NaN, km = NaN, C = NaN, stiff = null;
-    if (st.mode === STIFFNESS.C) {
-        C = st.C;
-        if (!isNum(C) || C <= 0 || C >= 1) err('C', 'The stiffness constant C must be between 0 and 1.');
-    } else if (st.mode === STIFFNESS.KBKM) {
-        kb = st.kb; km = st.km;
-        if (!isNum(kb) || kb <= 0) err('kb', 'Enter a positive bolt stiffness.');
-        if (!isNum(km) || km <= 0) err('km', 'Enter a positive member stiffness.');
-        if (!errors.length) C = js.jointConstant(kb, km);
-    } else {
-        stiff = geometryStiffness(st.geometry, { d, At, form }, err, warn);
-        if (stiff) { kb = stiff.kb; km = stiff.km; C = stiff.C; }
-    }
-    if (errors.length) return { ok: false, errors, warnings, r: null };
-
-    // ---- 5. Loading ------------------------------------------------------------
+    // ---- Loading ------------------------------------------------------------
     const Ptotal = spec.load.Ptotal;
     if (!isNum(Ptotal) || Ptotal <= 0) err('Ptotal', 'Enter a positive external load.');
     let N = NaN, Nrequired = NaN;
@@ -190,16 +109,10 @@ export function solveJoint(spec) {
     const e = evaluateLoad({ C, Fi, Fp, P0, Pproof }, P);
     const { separated, Fb, Fm, Fc, np, nL, n0, verdict } = e;
 
-    if (Fi > Fp) warn('Fi', 'The preload is above the proof load: the bolt is tightened into its plastic range.');
-    else if (Fi < THRESHOLDS.minPreloadRatio * Fp) {
-        warn('Fi', 'The preload is below 60% of the proof load: the joint may loosen under cyclic loads or vibration.');
-    }
-
     return {
         ok: true, errors, warnings,
         r: {
-            d, p, form, At, Sp, Sut: strengths ? strengths.Sut : NaN, Sy: strengths ? strengths.Sy : NaN,
-            gradeNote: strengths ? (strengths.inRange ? strengths.rangeText : null) : null,
+            d, p, form, At, Sp, Sut, Sy, gradeNote,
             Fp, Fi, sigma_i: Fi / At,
             stiffness: stiff, kb, km, C,
             Ptotal, N, Nrequired, P, P0, Pproof,
@@ -214,10 +127,7 @@ export function solveJoint(spec) {
  * Needs the joint constants of a solved joint: C, Fi, Fp, P0, Pproof.
  */
 export function evaluateLoad(j, P) {
-    const separated = P > j.P0;
-    const Fb = separated ? P : j.C * P + j.Fi;
-    const Fm = separated ? 0 : (1 - j.C) * P - j.Fi;   // signed member load (negative = compression)
-    const Fc = Math.max(0, -Fm);                       // clamp force that remains (>= 0)
+    const { separated, Fb, Fm, Fc } = loadSharing(j.C, j.Fi, P);   // Fm signed (negative = compression), Fc >= 0
     const np = j.Fp / Fb;
     const nL = P > 0 ? j.Pproof / P : Infinity;
     const n0 = P > 0 ? j.P0 / P : Infinity;
@@ -229,75 +139,6 @@ export function evaluateLoad(j, P) {
     else if (exceeds) verdict = VERDICTS.EXCEEDS_PROOF;
     else if (np < THRESHOLDS.lowMarginNp) verdict = VERDICTS.LOW_MARGIN;
     return { P, separated, Fb, Fm, Fc, np, nL, n0, verdict };
-}
-
-/**
- * Stiffness from geometry (bolt + members). Returns null (with errors pushed)
- * when the inputs are incomplete.
- */
-function geometryStiffness(g, bolt, err, warn) {
-    const { d, At, form } = bolt;
-    const must = (key, label, positive = true) => {
-        const v = g[key];
-        if (!isNum(v) || (positive && v <= 0)) { err(key, `Enter a positive ${label}.`); return false; }
-        return true;
-    };
-    let ok = true;
-    ok = must('L', 'bolt length') && ok;
-    ok = must('Eb', 'bolt modulus') && ok;
-    ok = must('t1', 'thickness of member 1') && ok;
-    ok = must('E1', 'modulus of member 1') && ok;
-    const tw = isNum(g.tw) ? g.tw : 0;
-    const t2 = isNum(g.t2) ? g.t2 : 0;
-    if (tw < 0) { err('tw', 'The washer thickness cannot be negative.'); ok = false; }
-    if (t2 < 0) { err('t2', 'The thickness of member 2 cannot be negative.'); ok = false; }
-    if (g.type === 'cap' && t2 <= 0) { err('t2', 'A cap screw needs the thickness of the member it is threaded into.'); ok = false; }
-    if (t2 > 0) ok = must('E2', 'modulus of member 2') && ok;
-    if (!ok) return null;
-
-    const LT = g.LTAuto ? standardThreadLength(form, d, g.L) : g.LT;
-    if (!g.LTAuto && (!isNum(LT) || LT <= 0)) { err('LT', 'Enter a positive thread length.'); return null; }
-
-    const h = tw + g.t1;
-    let grip, layers;
-    if (g.type === 'cap') {
-        grip = h + (t2 < d ? t2 / 2 : d / 2);
-        layers = [{ t: h, E: g.E1 }, { t: t2, E: g.E2 }];
-    } else {
-        grip = h + t2;
-        layers = t2 > 0 ? [{ t: h, E: g.E1 }, { t: t2, E: g.E2 }] : [{ t: h, E: g.E1 }];
-    }
-    const dw = isNum(g.dw) && g.dw > 0 ? g.dw : THRESHOLDS.washerFaceRatio * d;
-    if (dw <= d) { err('dw', 'The washer-face diameter must be larger than the bolt diameter.'); return null; }
-
-    // Bolt length checks (warnings)
-    if (g.type === 'cap') {
-        if (g.L <= h + THRESHOLDS.capEngagementRatio * d) {
-            warn('L', 'The cap screw is short: its length should exceed the clamped plates plus 1.5 d of engagement.');
-        }
-    } else if (g.L < grip + THRESHOLDS.nutRatio * d) {
-        warn('L', 'The bolt may be too short: its length should cover the grip plus the nut.');
-    }
-
-    const bolt_ = js.boltStiffness({ d, At, E: g.Eb, L: g.L, LT, grip });
-    const frustum = js.memberStiffness(layers, d, dw, grip);
-    let kmExp = NaN;
-    const hasAB = isNum(g.A) && g.A > 0 && isNum(g.B) && g.B > 0;
-    if (hasAB) kmExp = js.memberStiffnessExp(g.E1, d, grip, g.A, g.B);
-
-    let km = frustum.km;
-    if (g.method === 'exp') {
-        if (!hasAB) { err('A', 'Enter the exponential-fit constants A and B, or use the frustum method.'); return null; }
-        km = kmExp;
-        if (t2 > 0 && g.E2 !== g.E1) {
-            warn('E2', 'The exponential fit assumes one material: it uses the modulus of member 1.');
-        }
-    }
-    return {
-        grip, LT, ld: bolt_.ld, lt: bolt_.lt, dw, method: g.method === 'exp' ? 'exp' : 'frustum',
-        kb: bolt_.kb, km, kmFrustum: frustum.km, kmExp, frusta: frustum.frusta,
-        C: js.jointConstant(bolt_.kb, km)
-    };
 }
 
 // -----------------------------------------------------------------------------

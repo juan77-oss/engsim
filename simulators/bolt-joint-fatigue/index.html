@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta name="google-site-verification" content="IsonpLQAguEXEzaXseWH8GDbOLo6xvF0BJBOlMVcE4A" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- EDIT 1 - SEO -->
+    <title>Bolted Joint Fatigue Calculator | EngSim</title>
+    <meta name="description" content="Fatigue of a preloaded bolted joint: alternating and mean stress, Goodman, Gerber, ASME-elliptic and Langer factors, and the effect of preload. Free." />
+
+    <!-- EDIT 2 - OG tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bolted Joint Fatigue Calculator | EngSim" />
+    <meta property="og:description" content="Fatigue of a preloaded bolted joint: alternating and mean stress, Goodman, Gerber, ASME-elliptic and Langer factors, and the effect of preload. Free." />
+    <meta property="og:url" content="https://engsimapp.com/simulators/bolt-joint-fatigue/" />
+    <meta property="og:site_name" content="EngSim" />
+    <!-- <meta property="og:image" content="https://engsimapp.com/assets/img/og/bolt-joint-fatigue.jpg" /> -->
+
+    <!-- <meta name="twitter:card" content="summary_large_image" /> -->
+    <!-- <meta name="twitter:title" content="Bolted Joint Fatigue Calculator | EngSim" /> -->
+    <!-- <meta name="twitter:description" content="Fatigue of a preloaded bolted joint: alternating and mean stress, Goodman, Gerber, ASME-elliptic and Langer factors, and the effect of preload. Free." /> -->
+    <!-- <meta name="twitter:image" content="https://engsimapp.com/assets/img/og/bolt-joint-fatigue.jpg" /> -->
+
+    <link rel="canonical" href="https://engsimapp.com/simulators/bolt-joint-fatigue/" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Shared platform styles -->
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/platform.css" />
+    <link rel="stylesheet" href="../../assets/css/simulator.css" />
+    <link rel="stylesheet" href="../../assets/css/cookie-consent.css" />
+
+    <!-- EDIT 3 - Styles shared by the whole fasteners family -->
+    <link rel="stylesheet" href="../../assets/css/fasteners.css" />
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TBVL4LVC');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBVL4LVC"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="page-wrapper">
+
+        <!-- Nav injected by platform.js - DO NOT EDIT -->
+        <div id="nav-placeholder"></div>
+
+        <main class="page-main" id="main-content">
+
+            <!-- EDIT 5 - Hero -->
+            <section class="sim-hero" aria-labelledby="sim-title">
+                <div class="container">
+                    <nav aria-label="Breadcrumb">
+                        <ol class="sim-hero__breadcrumb">
+                            <li><a href="../../">Home</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li><a href="../">Simulators</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li>Bolted Joint Fatigue</li>
+                        </ol>
+                    </nav>
+
+                    <span class="sim-hero__category">Mechanics &amp; Structures</span>
+
+                    <h1 class="sim-hero__title" id="sim-title">Bolted Joint Fatigue Calculator</h1>
+
+                    <p class="sim-hero__subtitle">
+                        Alternating and mean stress of a preloaded bolt under a fluctuating load, with four failure criteria
+                        on one diagram. See why preload protects the bolt and where it stops helping.
+                    </p>
+
+                    <div class="sim-hero__tags">
+                        <span class="sim-hero__tag">Bolted joint</span>
+                        <span class="sim-hero__tag">Fatigue</span>
+                        <span class="sim-hero__tag">Goodman</span>
+                        <span class="sim-hero__tag">Gerber</span>
+                        <span class="sim-hero__tag">Preload</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDIT 6 - Two-panel layout -->
+            <section class="sim-body">
+                <div class="container">
+
+                    <div class="sim-error" id="sim-error" role="alert" aria-live="polite"></div>
+                    <div id="selftest-banner" class="is-hidden" role="status"></div>
+
+                    <div class="sim-layout" style="--sim-sidebar-width: 340px;">
+
+                        <!-- EDIT 7 - LEFT PANEL: inputs -->
+                        <aside aria-label="Input parameters">
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4H7z" /><path d="M10 8v12h4V8" /></svg>
+                                        Bolt and preload
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <button type="button" id="btn-example" class="btn-secondary fx-block-btn">Load example</button>
+
+                                    <div class="sim-field">
+                                    <label for="select-system" class="sim-label">Units</label>
+                                    <select id="select-system" class="sim-select"><option value="SI">SI (mm, kN, MPa)</option><option value="US">US customary (in, kip, ksi)</option></select>
+                                </div>
+
+                                    <p class="sim-section-label">Bolt size</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt size source">
+                                        <button type="button" id="btn-bolt-preset" class="is-active" aria-pressed="true">Standard size</button>
+                                        <button type="button" id="btn-bolt-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="bolt-preset">
+                                        <div class="sim-field">
+                                    <label for="select-series" class="sim-label">Thread series</label>
+                                    <select id="select-series" class="sim-select"></select>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="select-size" class="sim-label">Size</label>
+                                    <select id="select-size" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="bolt-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="select-form" class="sim-label">Thread form</label>
+                                    <select id="select-form" class="sim-select"><option value="metric">Metric</option><option value="unified">Unified</option></select>
+                                </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-d" class="sim-label">Major diameter <span class="sim-label-hint">d</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-d" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-p" class="sim-label">Pitch <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-p" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-field">
+                                    <label for="input-at" class="sim-label">Tensile area (optional) <span class="sim-label-hint">At</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-at" class="sim-input" min="0" step="any" data-kind="area" />
+                                        <span class="sim-unit js-unit-area">mm&sup2;</span>
+                                    </div>
+                                    <p class="sim-hint">Leave empty to compute At from d and the pitch.</p>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="bolt-readout"></p>
+
+                                    <p class="sim-section-label">Bolt class</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt class source">
+                                        <button type="button" id="btn-grade-preset" class="is-active" aria-pressed="true">Standard class</button>
+                                        <button type="button" id="btn-grade-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="grade-preset">
+                                        <div class="sim-field">
+                                    <label for="select-grade" class="sim-label">Class</label>
+                                    <select id="select-grade" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="grade-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-sp" class="sim-label">Proof strength <span class="sim-label-hint">Sp</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sp" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-sut" class="sim-label">Tensile strength <span class="sim-label-hint">Sut</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sut" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                    <p class="sim-hint">Needed for the fatigue factors.</p>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="grade-readout"></p>
+
+                                    <p class="sim-section-label">Preload</p>
+                                    <div class="sim-field">
+                                    <label for="select-preload" class="sim-label">Preload</label>
+                                    <select id="select-preload" class="sim-select"><option value="reusable">Reusable joint: 75% of the proof load</option><option value="permanent">Permanent joint: 90% of the proof load</option><option value="manual">Type the preload</option></select>
+                                </div>
+                                    <div id="preload-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-fi" class="sim-label">Preload <span class="sim-label-hint">Fi</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-fi" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="preload-readout"></p>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6" /></svg>
+                                        Joint stiffness
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-field">
+                                    <label for="select-stiff-mode" class="sim-label">How to get C</label>
+                                    <select id="select-stiff-mode" class="sim-select"><option value="geometry">Compute from the geometry</option><option value="c">Type the constant C</option><option value="kbkm">Type kb and km</option></select>
+                                </div>
+
+                                    <div id="stiff-c" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-c" class="sim-label">Stiffness constant <span class="sim-label-hint">C</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-c" class="sim-input" min="0" step="0.001" />
+                                        
+                                    </div>
+                                    <p class="sim-hint">Between 0 and 1: the fraction of the external load carried by the bolt.</p>
+                                </div>
+                                    </div>
+
+                                    <div id="stiff-kbkm" class="is-hidden">
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-kb" class="sim-label">Bolt <span class="sim-label-hint">kb</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-kb" class="sim-input" min="0" step="any" data-kind="stiffness" />
+                                        <span class="sim-unit js-unit-stiffness">MN/m</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-km" class="sim-label">Members <span class="sim-label-hint">km</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-km" class="sim-input" min="0" step="any" data-kind="stiffness" />
+                                        <span class="sim-unit js-unit-stiffness">MN/m</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="stiff-geo">
+                                        <div class="sim-field">
+                                    <label for="select-joint-type" class="sim-label">Joint type</label>
+                                    <select id="select-joint-type" class="sim-select"><option value="through">Through bolt with nut</option><option value="cap">Cap screw in a tapped member</option></select>
+                                </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-L" class="sim-label">Bolt length <span class="sim-label-hint">L</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-L" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-lt" class="sim-label">Thread length <span class="sim-label-hint">LT</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-lt" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <label class="fx-check" for="check-lt-auto">
+                                            <input type="checkbox" id="check-lt-auto" checked />
+                                            Standard thread length
+                                        </label>
+                                        <div class="sim-field">
+                                    <label for="input-eb" class="sim-label">Bolt modulus <span class="sim-label-hint">E</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-eb" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                    <p class="sim-hint">Typical: steel about 200&ndash;210 GPa (29&ndash;30 Mpsi).</p>
+                                </div>
+
+                                        <p class="sim-section-label">Clamped members</p>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-tw" class="sim-label">Washer <span class="sim-label-hint">tw</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-tw" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-dw" class="sim-label">Face diameter <span class="sim-label-hint">dw</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-dw" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-t1" class="sim-label">Member 1 <span class="sim-label-hint">t1</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-t1" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-e1" class="sim-label">Modulus 1 <span class="sim-label-hint">E1</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-e1" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-t2" class="sim-label">Member 2 <span class="sim-label-hint">t2</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-t2" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-e2" class="sim-label">Modulus 2 <span class="sim-label-hint">E2</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-e2" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <p class="sim-hint">Leave the washer, face diameter and member 2 empty if they do not apply. The face diameter defaults to 1.5 d. Typical moduli: aluminum about 70 GPa (10 Mpsi), cast iron about 100 GPa (14 Mpsi).</p>
+
+                                        <div class="sim-field">
+                                    <label for="select-method" class="sim-label">Member stiffness method</label>
+                                    <select id="select-method" class="sim-select"><option value="frustum">Cone frusta (30&deg;)</option><option value="exp">Exponential fit</option></select>
+                                </div>
+                                        <div id="exp-fields" class="is-hidden">
+                                            <div class="sim-grid-2">
+                                                <div class="sim-field">
+                                    <label for="input-a" class="sim-label">Constant <span class="sim-label-hint">A</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-a" class="sim-input" min="0" step="0.0001" />
+                                        
+                                    </div>
+                                </div>
+                                                <div class="sim-field">
+                                    <label for="input-b" class="sim-label">Constant <span class="sim-label-hint">B</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-b" class="sim-input" min="0" step="0.0001" />
+                                        
+                                    </div>
+                                </div>
+                                            </div>
+                                            <p class="sim-hint">A and B depend on the member material. The fit uses the modulus of member 1.</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8h7" /></svg>
+                                        Fatigue strength and load
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-field">
+                                    <label for="input-se" class="sim-label">Endurance strength <span class="sim-label-hint">Se</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-se" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                    <p class="sim-hint">Fully corrected for the threads (type it from your tables). Typically 12&ndash;25% of Sut.</p>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="select-loading" class="sim-label">Load cycle</label>
+                                    <select id="select-loading" class="sim-select"><option value="repeated">Repeated: from zero to P</option><option value="fluctuating">Fluctuating: from Pmin to Pmax</option></select>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="input-pmax" class="sim-label">Maximum load (all bolts) <span class="sim-label-hint">Pmax</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-pmax" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                </div>
+                                    <div id="pmin-fields" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-pmin" class="sim-label">Minimum load (all bolts) <span class="sim-label-hint">Pmin</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-pmin" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <div class="sim-field">
+                                    <label for="input-n" class="sim-label">Bolts sharing the load <span class="sim-label-hint">N</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-n" class="sim-input" min="1" step="1" />
+                                        
+                                    </div>
+                                </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                        </aside>
+                        <!-- /Left panel -->
+
+                        <!-- EDIT 7 continued - RIGHT PANEL: results -->
+                        <div>
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                                        Results
+                                    </span>
+                                    <span class="sim-panel__badge">Real-time</span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div id="verdict-banner" class="status-banner is-hidden" role="status">
+                                        <span class="status-banner__title"></span>
+                                        <span class="status-banner__message"></span>
+                                    </div>
+
+                                    <div id="warnings-box" class="status-banner status-banner--warning fx-warnings is-hidden" role="status">
+                                        <span class="status-banner__title">Check these values</span>
+                                        <ul id="warnings-list"></ul>
+                                    </div>
+
+                                    <!-- Stress diagram -->
+                                    <div class="sim-chart-wrap">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Alternating and mean stress</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <div class="fx-diagram-bar">
+                                            <div class="fx-seg" role="group" aria-label="Diagram view">
+                                                <button type="button" id="btn-view-zoom" class="is-active" aria-pressed="true">Zoom to load line</button>
+                                                <button type="button" id="btn-view-full" aria-pressed="false">Full diagram</button>
+                                            </div>
+                                        </div>
+                                        <canvas id="fx-canvas-fatigue" class="fx-canvas fx-canvas--fatigue" role="img"
+                                            aria-label="Alternating stress against mean stress: the Goodman, Gerber, ASME-elliptic and Langer failure lines, the load line that starts at the preload stress and the operating point"></canvas>
+                                        <div class="fx-controls fx-namespace">
+                                            <div class="fx-slider-row">
+                                                <label for="slider-m">Load multiplier</label>
+                                                <input type="range" id="slider-m" min="0" max="1000" step="1" value="0" />
+                                                <output class="fx-slider-value" id="slider-m-value" for="slider-m">&mdash;</output>
+                                            </div>
+                                        </div>
+                                        <div class="fx-readout" aria-live="polite">
+                                            <span>Pmax <b id="ex-pmax">&mdash;</b></span>
+                                            <span>&sigma;a <b id="ex-sa">&mdash;</b></span>
+                                            <span>&sigma;m <b id="ex-sm">&mdash;</b></span>
+                                            <span>Goodman <b id="ex-nf">&mdash;</b></span>
+                                            <span class="fx-status" id="ex-status"></span>
+                                            <button type="button" id="btn-reset-m" class="btn-secondary fx-small-btn">Design load</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Preload chart -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Preload and safety factors</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-preload" class="fx-canvas fx-canvas--preload" role="img"
+                                            aria-label="Fatigue factors and proof factor against the preload, with the separation limit and the preload limit marked"></canvas>
+                                    </div>
+
+                                    <p class="sim-section-label">Bolt and preload</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Tensile area At</div>
+                                            <div class="sim-result-value" id="out-at">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-area">mm&sup2;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Proof strength Sp</div>
+                                            <div class="sim-result-value" id="out-sp">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Tensile strength Sut</div>
+                                            <div class="sim-result-value" id="out-sut">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Endurance strength Se</div>
+                                            <div class="sim-result-value" id="out-se">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Proof load Fp</div>
+                                            <div class="sim-result-value" id="out-fp">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Preload Fi</div>
+                                            <div class="sim-result-value" id="out-fi">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Preload stress &sigma;i</div>
+                                            <div class="sim-result-value" id="out-sigma-i">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Stiffness</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Bolt stiffness kb</div>
+                                            <div class="sim-result-value" id="out-kb">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stiffness">MN/m</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Member stiffness km</div>
+                                            <div class="sim-result-value" id="out-km">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stiffness">MN/m</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Constant C</div>
+                                            <div class="sim-result-value" id="out-c">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Stresses and bolt loads</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Alternating &sigma;a</div>
+                                            <div class="sim-result-value" id="out-sigma-a">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Mean &sigma;m</div>
+                                            <div class="sim-result-value" id="out-sigma-m">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Maximum bolt load</div>
+                                            <div class="sim-result-value" id="out-fbmax">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Minimum bolt load</div>
+                                            <div class="sim-result-value" id="out-fbmin">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Fatigue factors nf</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Goodman</div>
+                                            <div class="sim-result-value" id="out-nf-goodman">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Gerber</div>
+                                            <div class="sim-result-value" id="out-nf-gerber">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">ASME-elliptic</div>
+                                            <div class="sim-result-value" id="out-nf-asme">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Proof strength checks</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Proof factor np</div>
+                                            <div class="sim-result-value" id="out-np">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Load factor to the proof line (Langer)</div>
+                                            <div class="sim-result-value" id="out-nf-langer">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Effect of the preload</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Goodman without preload</div>
+                                            <div class="sim-result-value" id="out-nf0">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Improvement from preload</div>
+                                            <div class="sim-result-value" id="out-ratio">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Preload limit (1 &minus; C)&middot;Sut&middot;At</div>
+                                            <div class="sim-result-value" id="out-filimit">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                        </div>
+
+                        <!-- /Right panel -->
+
+                    </div><!-- /sim-layout -->
+                </div><!-- /container -->
+            </section>
+
+            <!-- AD SLOT 1 -->
+            <!-- AD-SLOT HIDDEN
+            <div class="container">
+                <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">
+                    <ins class="adsbygoogle" ... ></ins>
+                    Advertisement
+                </div>
+            </div>
+            -->
+
+            <!-- EDIT 8 - Educational content -->
+            <div class="container container--narrow">
+                <div class="edu-content">
+
+                    <section class="edu-section" id="about" aria-labelledby="h-about">
+                        <h2 id="h-about">About This Simulator</h2>
+                        <p>
+                            Bolts in machines rarely see a constant load: pressure cycles in a cylinder, a rotating
+                            load or a reciprocating mechanism make the external load fluctuate between a minimum and a
+                            maximum. A bolt fails by fatigue when the alternating part of its stress is too large for
+                            its endurance strength, and the mean stress makes it worse.
+                        </p>
+                        <p>
+                            A preloaded joint changes the picture. While the members stay clamped, the bolt carries only
+                            the fraction C = kb / (kb + km) of the external load, so its stresses are
+                            &sigma;a = C&middot;(Pmax &minus; Pmin) / (2&middot;At) and
+                            &sigma;m = C&middot;(Pmax + Pmin) / (2&middot;At) + Fi / At, on top of the preload stress
+                            &sigma;i = Fi / At. On the alternating-versus-mean stress diagram the working point moves along a
+                            load line that starts at (&sigma;i, 0), and the factor of safety is how far that line can go before it
+                            meets a failure line.
+                        </p>
+                        <p>
+                            The simulator draws four failure lines: Goodman, Gerber, ASME-elliptic and the Langer
+                            proof-strength line. It computes the bolt stiffness and the member stiffness, so you only
+                            need the bolt, its class, the preload, the endurance strength and the load cycle.
+                        </p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="how-to-use" aria-labelledby="h-howto">
+                        <h2 id="h-howto">How to Use</h2>
+                        <ol>
+                            <li><strong>Describe the joint.</strong> Pick the bolt size and class, the preload and how to get the joint constant C, exactly as in the static joint simulator.</li>
+                            <li><strong>Enter the endurance strength.</strong> Type Se, the fully corrected endurance strength of the threaded bolt, from your tables. With a manual class, also type the tensile strength Sut.</li>
+                            <li><strong>Define the load cycle.</strong> Choose a repeated load from zero to P, or a fluctuating load from Pmin to Pmax, and enter the total load and the number of bolts.</li>
+                            <li><strong>Read the factors.</strong> Compare Goodman, Gerber, ASME-elliptic and the proof checks. Goodman is the most conservative.</li>
+                            <li><strong>Explore.</strong> Drag the load multiplier to scale the load and watch the working point move toward the failure lines. The multiplier at which the point touches a line equals the factor of safety of that criterion. Use the zoom toggle to see the whole diagram or only the load line.</li>
+                        </ol>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="results" aria-labelledby="h-results">
+                        <h2 id="h-results">Understanding the Results</h2>
+
+                        <h3>The stress diagram</h3>
+                        <p>The horizontal axis is the mean stress and the vertical axis is the alternating stress. The blue line is the load line from the preload stress, and the white point is the working point of the bolt. Each colored dot is where the load line meets a failure line, and the factor of each criterion is the alternating strength at that dot divided by the alternating stress of the bolt.</p>
+
+                        <h3>Fatigue and proof factors</h3>
+                        <p>The fatigue factors nf come from the Goodman, Gerber and ASME-elliptic criteria. The proof factor np compares the maximum bolt stress with the proof strength, and the Langer-line factor tells you how much the load can grow before reaching the proof-strength line. A joint should keep them all above 1.</p>
+
+                        <h3>The effect of the preload</h3>
+                        <p>The lower chart shows how the factors change with the preload for the same load. Below the separation limit the joint opens and the bolt carries the whole load. Preload keeps improving the Goodman factor, compared with no preload, up to the limit (1 &minus; C)&middot;Sut&middot;At, while the proof factor falls steadily as the preload grows, so there is a range where both are good.</p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="faq" aria-labelledby="h-faq">
+                        <h2 id="h-faq">Frequently Asked Questions</h2>
+                        <div class="edu-faq">
+
+                            <details class="edu-faq-item">
+                                <summary>Why does preload help a bolt in fatigue?</summary>
+                                <div class="edu-faq-answer">The clamped members are usually much stiffer than the bolt, so while the joint stays clamped they absorb most of the swing of the external load and the bolt only sees the fraction C of it. Without preload the bolt would carry the whole load. Preload keeps the members clamped, and it also moves the working point to a higher mean stress that the bolt can easily tolerate, because a high mean stress with a very small alternating stress is far from the fatigue limit.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What is the load line and why does it start at the preload stress?</summary>
+                                <div class="edu-faq-answer">The bolt is already stressed at &sigma;i = Fi / At before any external load acts. When the load fluctuates, the alternating and mean stresses grow together, so the working point moves along a straight line that starts at (&sigma;i, 0) and passes through (&sigma;m, &sigma;a). For a load that goes from zero to P the slope of that line is 1. The factor of safety of each criterion is the alternating strength where that line meets the failure line, divided by the alternating stress of the bolt.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What is the difference between Goodman, Gerber and ASME-elliptic?</summary>
+                                <div class="edu-faq-answer">All three compare the working point with a failure line on the alternating-versus-mean stress diagram. Goodman is a straight line from the endurance strength to the tensile strength and is the most conservative. Gerber is a parabola that follows test data for ductile metals more closely. The ASME-elliptic curve joins the endurance strength to the proof strength with an ellipse. If Goodman predicts failure and the others do not, the design is in a gray zone and you must make a judgment.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Why are there two factors related to the proof strength?</summary>
+                                <div class="edu-faq-answer">The proof factor np = Sp / (&sigma;m + &sigma;a) compares the maximum bolt stress with the proof strength. The Langer-line factor measures how far the load, and so the alternating stress, can grow along the load line before reaching the proof-strength line &sigma;a + &sigma;m = Sp. They answer different questions: one is a margin on the stress, the other a margin on the load. For a load between zero and P the second one equals the load factor of the static simulator.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Which endurance strength Se should I use?</summary>
+                                <div class="edu-faq-answer">Use the fully corrected endurance strength of the threaded bolt, which already includes the fatigue stress-concentration factor of the threads (rolled or cut). The simulator does not compute Se: take it from your design tables or tests. For rolled-thread bolts it is typically about 12% to 25% of the tensile strength, and the simulator warns you outside that range.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the limitations of this simulator?</summary>
+                                <div class="edu-faq-answer">The model assumes a constant-amplitude load that fluctuates between a minimum and a maximum, members of uniform stiffness and an elastic bolt. It does not include variable-amplitude loading, the uneven load on the nut threads, thermal effects, embedment relaxation, prying or bending of the flanges. The factors are computed along the load line that starts at the preload stress.</div>
+                            </details>
+
+                        </div>
+                    </section>
+
+                    <!-- AD SLOT 2 -->
+                    <!-- AD-SLOT HIDDEN
+                    <div class="ad-slot ad-slot--leaderboard" style="margin-top: 40px;" aria-label="Advertisement">
+                        Advertisement
+                    </div>
+                    -->
+
+
+                </div><!-- /edu-content -->
+            </div><!-- /container -->
+
+        </main>
+
+        <!-- Footer injected by platform.js - DO NOT EDIT -->
+        <div id="footer-placeholder"></div>
+
+    </div><!-- /page-wrapper -->
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Bolted Joint Fatigue Calculator",
+  "description": "Fatigue of a preloaded bolted joint: alternating and mean stress, Goodman, Gerber, ASME-elliptic and Langer factors, and the effect of preload. Free.",
+  "url": "https://engsimapp.com/simulators/bolt-joint-fatigue/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EngSim",
+    "url": "https://engsimapp.com/"
+  }
+}
+</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does preload help a bolt in fatigue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The clamped members are usually much stiffer than the bolt, so while the joint stays clamped they absorb most of the swing of the external load and the bolt only sees the fraction C of it. Without preload the bolt would carry the whole load. Preload keeps the members clamped, and it also moves the working point to a higher mean stress that the bolt can easily tolerate, because a high mean stress with a very small alternating stress is far from the fatigue limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the load line and why does it start at the preload stress?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The bolt is already stressed at \u03c3i = Fi / At before any external load acts. When the load fluctuates, the alternating and mean stresses grow together, so the working point moves along a straight line that starts at (\u03c3i, 0) and passes through (\u03c3m, \u03c3a). For a load that goes from zero to P the slope of that line is 1. The factor of safety of each criterion is the alternating strength where that line meets the failure line, divided by the alternating stress of the bolt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Goodman, Gerber and ASME-elliptic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All three compare the working point with a failure line on the alternating-versus-mean stress diagram. Goodman is a straight line from the endurance strength to the tensile strength and is the most conservative. Gerber is a parabola that follows test data for ductile metals more closely. The ASME-elliptic curve joins the endurance strength to the proof strength with an ellipse. If Goodman predicts failure and the others do not, the design is in a gray zone and you must make a judgment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are there two factors related to the proof strength?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The proof factor np = Sp / (\u03c3m + \u03c3a) compares the maximum bolt stress with the proof strength. The Langer-line factor measures how far the load, and so the alternating stress, can grow along the load line before reaching the proof-strength line \u03c3a + \u03c3m = Sp. They answer different questions: one is a margin on the stress, the other a margin on the load. For a load between zero and P the second one equals the load factor of the static simulator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which endurance strength Se should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the fully corrected endurance strength of the threaded bolt, which already includes the fatigue stress-concentration factor of the threads (rolled or cut). The simulator does not compute Se: take it from your design tables or tests. For rolled-thread bolts it is typically about 12% to 25% of the tensile strength, and the simulator warns you outside that range."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limitations of this simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The model assumes a constant-amplitude load that fluctuates between a minimum and a maximum, members of uniform stiffness and an elastic bolt. It does not include variable-amplitude loading, the uneven load on the nut threads, thermal effects, embedment relaxation, prying or bending of the flanges. The factors are computed along the load line that starts at the preload stress."
+      }
+    }
+  ]
+}
+</script>
+
+    <script src="../../assets/js/platform.js"></script>
+    <script type="module" src="./js/simulator.js"></script>
+
+    <script src="../../assets/js/cookie-consent.js" defer></script>
+</body>
+
+</html>

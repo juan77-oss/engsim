@@ -241,3 +241,7 @@
     .fx-namespace input[type="range"]::-webkit-slider-thumb,
     .fx-namespace input[type="range"]::-moz-range-thumb { transition: none; }
 }
+
+/* -- Canvas heights for the fatigue simulator ---------------------- */
+.fx-canvas--fatigue { height: clamp(360px, 96vw, 430px); }
+.fx-canvas--preload { height: 290px; }
