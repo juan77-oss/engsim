@@ -56,7 +56,13 @@ const isNum = (v) => typeof v === 'number' && isFinite(v);
  * @param {{mode:string, C?:number, kb?:number, km?:number, geometry?:Object}} spec.stiffness
  * @returns {{ok:boolean, errors:Array, warnings:Array, j:Object|null}}
  */
-export function resolveJoint(spec) {
+/**
+ * Resolve only the bolt size and class (no preload, no stiffness).
+ * Same spec.bolt / spec.grade shape as resolveJoint.
+ * @returns {{ok:boolean, errors:Array, warnings:Array, b:Object|null}}
+ *   b = { d, p, form, At, Ar, Sp, Sut, Sy, gradeNote }
+ */
+export function resolveBolt(spec) {
     const errors = [];
     const warnings = [];
     const err = (field, message) => errors.push({ field, message });
@@ -107,7 +113,20 @@ export function resolveJoint(spec) {
         if (!isNum(Sp) || Sp <= 0) err('Sp', 'Enter a positive proof strength.');
         if (isNum(spec.grade.Sut) && spec.grade.Sut > 0) Sut = spec.grade.Sut;
     }
-    if (errors.length) return { ok: false, errors, warnings, j: null };
+
+    if (errors.length) return { ok: false, errors, warnings, b: null };
+    const Ar = threadAreas(form, d, p).Ar;
+    return { ok: true, errors, warnings, b: { d, p, form, At, Ar, Sp, Sut, Sy, gradeNote: strengths ? (strengths.inRange ? strengths.rangeText : null) : null } };
+}
+
+export function resolveJoint(spec) {
+    const rb = resolveBolt(spec);
+    if (!rb.ok) return { ok: false, errors: rb.errors, warnings: rb.warnings, j: null };
+    const errors = [];
+    const warnings = rb.warnings.slice();
+    const err = (field, message) => errors.push({ field, message });
+    const warn = (field, message) => warnings.push({ field, message });
+    const { d, p, form, At, Sp, Sut, Sy, gradeNote } = rb.b;
 
     // ---- 3. Proof load and preload -------------------------------------------
     const Fp = At * Sp;
@@ -145,7 +164,7 @@ export function resolveJoint(spec) {
         ok: true, errors, warnings,
         j: {
             d, p, form, At, Sp, Sut, Sy,
-            gradeNote: strengths ? (strengths.inRange ? strengths.rangeText : null) : null,
+            gradeNote,
             Fp, Fi, sigma_i: Fi / At,
             stiffness: stiff, kb, km, C
         }
@@ -237,4 +256,4 @@ export function loadSharing(C, Fi, P) {
     return { P0, separated, Fb, Fm, Fc: Math.max(0, -Fm) };
 }
 
-export default { PRELOAD, STIFFNESS, THRESHOLDS, resolveJoint, loadSharing };
+export default { PRELOAD, STIFFNESS, THRESHOLDS, resolveBolt, resolveJoint, loadSharing };

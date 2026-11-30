@@ -2,8 +2,8 @@
  * joint-form.js - Shared UI logic for the bolted-joint simulators
  * engsimapp.com
  *
- * Wires the common input blocks (units, bolt size, bolt class, preload and
- * joint stiffness) that every joint simulator shows, and returns the exact
+ * Wires the common input blocks (units, bolt size, bolt class and, when the page has
+ * them, preload and joint stiffness) that the joint simulators show, and returns the exact
  * spec that joint-core.js resolveJoint() expects, in BASE units.
  *
  * The matching HTML markup lives in each simulator's index.html (same ids).
@@ -23,8 +23,8 @@ import { GRADES, gradeStrengths } from './bolt-grades.js';
 
 /** Input steps per unit system and kind. */
 export const JOINT_STEPS = Object.freeze({
-    SI: Object.freeze({ length: 0.5, forceK: 1, stress: 10, modulus: 5, area: 1, stiffness: 10 }),
-    US: Object.freeze({ length: 0.01, forceK: 0.1, stress: 1, modulus: 0.5, area: 0.001, stiffness: 0.1 })
+    SI: Object.freeze({ length: 0.5, forceK: 1, stress: 10, modulus: 5, area: 1, stiffness: 10, momentK: 0.1 }),
+    US: Object.freeze({ length: 0.01, forceK: 0.1, stress: 1, modulus: 0.5, area: 0.001, stiffness: 0.1, momentK: 1 })
 });
 
 /** Significant figures kept when converting a typed value between systems. */
@@ -38,6 +38,7 @@ export const JOINT_DECIMALS = Object.freeze({
     area: Object.freeze({ SI: 1, US: 4 }),
     stiffness: Object.freeze({ SI: 1, US: 2 }),
     modulus: Object.freeze({ SI: 1, US: 2 }),
+    momentK: Object.freeze({ SI: 2, US: 1 }),
     ratio: 2,
     constant: 3
 });
@@ -75,7 +76,7 @@ export function createJointForm({ extraUnitInputs = [], extraFields = {}, onChan
         [el.kb, 'stiffness'], [el.km, 'stiffness'], [el.L, 'length'], [el.lt, 'length'], [el.eb, 'modulus'],
         [el.tw, 'length'], [el.dw, 'length'], [el.t1, 'length'], [el.e1, 'modulus'], [el.t2, 'length'],
         [el.e2, 'modulus'], ...(el.sut ? [[el.sut, 'stress']] : []), ...extraUnitInputs
-    ];
+    ].filter(([e]) => e);   // blocks that this page does not have are skipped
 
     const fieldElements = {
         size: el.size, d: el.d, p: el.p, At: el.at, grade: el.grade, Sp: el.sp, Sut: el.sut, Fi: el.fi, C: el.c,
@@ -203,6 +204,8 @@ export function createJointForm({ extraUnitInputs = [], extraFields = {}, onChan
     /* -- modes ------------------------------------------------------------ */
     const currentPresetSize = () => sizesOf(el.series.value).find(s => s.id === el.size.value) || null;
 
+    const showIf = (e, on) => { if (e) show(e, on); };
+
     function applyModes() {
         show(el.boltPreset, boltMode === 'preset');
         show(el.boltManual, boltMode === 'manual');
@@ -210,13 +213,15 @@ export function createJointForm({ extraUnitInputs = [], extraFields = {}, onChan
         show(el.gradePreset, gradeMode === 'preset');
         show(el.gradeManual, gradeMode === 'manual');
         setSeg(el.btnGradePreset, el.btnGradeManual, gradeMode === 'preset');
-        show(el.preloadManual, el.preload.value === 'manual');
-        const sm = el.stiffMode.value;
-        show(el.stiffC, sm === 'c');
-        show(el.stiffKbkm, sm === 'kbkm');
-        show(el.stiffGeo, sm === 'geometry');
-        show(el.expFields, el.method.value === 'exp');
-        el.lt.disabled = el.ltAuto.checked;
+        if (el.preload) showIf(el.preloadManual, el.preload.value === 'manual');
+        if (el.stiffMode) {
+            const sm = el.stiffMode.value;
+            showIf(el.stiffC, sm === 'c');
+            showIf(el.stiffKbkm, sm === 'kbkm');
+            showIf(el.stiffGeo, sm === 'geometry');
+            showIf(el.expFields, el.method.value === 'exp');
+            el.lt.disabled = el.ltAuto.checked;
+        }
     }
 
     function setBoltMode(next) {
@@ -227,7 +232,7 @@ export function createJointForm({ extraUnitInputs = [], extraFields = {}, onChan
                 el.form.value = s.form;
                 setBase(el.d, 'length', s.d);
                 setBase(el.p, 'length', s.p);
-                setValue(el.at, '');
+                if (el.at) setValue(el.at, '');
             }
         } else {
             populateSizes(el.series.value, baseOf(el.d, 'length'));
@@ -253,15 +258,17 @@ export function createJointForm({ extraUnitInputs = [], extraFields = {}, onChan
     /* -- spec ------------------------------------------------------------- */
     function readSpec() {
         const orZero = (v) => (isFinite(v) ? v : 0);
-        return {
+        const spec = {
             bolt: boltMode === 'preset'
                 ? { mode: 'preset', series: el.series.value, sizeId: el.size.value, At: NaN }
-                : { mode: 'manual', form: el.form.value, d: baseOf(el.d, 'length'), p: baseOf(el.p, 'length'), At: baseOf(el.at, 'area') },
+                : { mode: 'manual', form: el.form.value, d: baseOf(el.d, 'length'), p: baseOf(el.p, 'length'), At: el.at ? baseOf(el.at, 'area') : NaN },
             grade: gradeMode === 'preset'
                 ? { mode: 'preset', gradeId: el.grade.value }
-                : { mode: 'manual', Sp: baseOf(el.sp, 'stress'), Sut: el.sut ? baseOf(el.sut, 'stress') : NaN },
-            preload: { mode: el.preload.value, Fi: baseOf(el.fi, 'forceK') },
-            stiffness: {
+                : { mode: 'manual', Sp: baseOf(el.sp, 'stress'), Sut: el.sut ? baseOf(el.sut, 'stress') : NaN }
+        };
+        if (el.preload) spec.preload = { mode: el.preload.value, Fi: baseOf(el.fi, 'forceK') };
+        if (el.stiffMode) {
+            spec.stiffness = {
                 mode: el.stiffMode.value,
                 C: num(el.c),
                 kb: baseOf(el.kb, 'stiffness'),
@@ -282,13 +289,18 @@ export function createJointForm({ extraUnitInputs = [], extraFields = {}, onChan
                     A: num(el.a),
                     B: num(el.b)
                 }
-            }
-        };
+            };
+        }
+        return spec;
     }
 
     /** Readouts under the inputs. j = the joint constants from resolveJoint (or null). */
     function writeReadouts(j) {
-        if (!j) { el.boltReadout.textContent = ''; el.gradeReadout.textContent = ''; el.preloadReadout.textContent = ''; return; }
+        if (!j) {
+            el.boltReadout.textContent = ''; el.gradeReadout.textContent = '';
+            if (el.preloadReadout) el.preloadReadout.textContent = '';
+            return;
+        }
         el.boltReadout.textContent = `d = ${fmtU('length', j.d)}, pitch = ${fmtU('length', j.p)}, At = ${fmtU('area', j.At)}`;
         if (gradeMode === 'preset') {
             el.gradeReadout.textContent = `Sp = ${fmtU('stress', j.Sp)}, Sut = ${fmtU('stress', j.Sut)}, Sy = ${fmtU('stress', j.Sy)}`
@@ -296,8 +308,10 @@ export function createJointForm({ extraUnitInputs = [], extraFields = {}, onChan
         } else {
             el.gradeReadout.textContent = '';
         }
-        el.preloadReadout.textContent = `Fi = ${fmtU('forceK', j.Fi)} = ${(100 * j.Fi / j.Fp).toFixed(0)}% of the proof load`;
-        if (el.stiffMode.value === 'geometry' && el.ltAuto.checked && j.stiffness) {
+        if (el.preloadReadout && isFinite(j.Fi)) {
+            el.preloadReadout.textContent = `Fi = ${fmtU('forceK', j.Fi)} = ${(100 * j.Fi / j.Fp).toFixed(0)}% of the proof load`;
+        }
+        if (el.stiffMode && el.stiffMode.value === 'geometry' && el.ltAuto.checked && j.stiffness) {
             setBase(el.lt, 'length', j.stiffness.LT);   // show the standard thread length that was used
         }
     }
@@ -312,17 +326,23 @@ export function createJointForm({ extraUnitInputs = [], extraFields = {}, onChan
         populateSizes(s.series);
         el.size.value = s.sizeId;
         el.form.value = s.form;
-        const pairs = [[el.d, s.d], [el.p, s.p], [el.at, s.at], [el.sp, s.sp], [el.fi, s.fi], [el.kb, s.kb], [el.km, s.km],
-            [el.L, s.L], [el.lt, s.lt], [el.eb, s.eb], [el.tw, s.tw], [el.dw, s.dw], [el.t1, s.t1], [el.e1, s.e1],
-            [el.t2, s.t2], [el.e2, s.e2], [el.c, s.c], [el.a, s.a], [el.b, s.b]];
+        const pairs = [[el.d, s.d], [el.p, s.p], [el.sp, s.sp]];
+        if (el.at) pairs.push([el.at, s.at]);
         if (el.sut) pairs.push([el.sut, s.sut]);
+        if (el.stiffMode) {
+            pairs.push([el.fi, s.fi], [el.kb, s.kb], [el.km, s.km], [el.L, s.L], [el.lt, s.lt], [el.eb, s.eb],
+                [el.tw, s.tw], [el.dw, s.dw], [el.t1, s.t1], [el.e1, s.e1], [el.t2, s.t2], [el.e2, s.e2],
+                [el.c, s.c], [el.a, s.a], [el.b, s.b]);
+        }
         pairs.forEach(([e, v]) => setValue(e, v));
         el.grade.value = s.gradeId;
-        el.preload.value = s.preload;
-        el.stiffMode.value = s.stiffMode;
-        el.jointType.value = s.jointType;
-        el.ltAuto.checked = s.ltAuto;
-        el.method.value = s.method;
+        if (el.preload) el.preload.value = s.preload;
+        if (el.stiffMode) {
+            el.stiffMode.value = s.stiffMode;
+            el.jointType.value = s.jointType;
+            el.ltAuto.checked = s.ltAuto;
+            el.method.value = s.method;
+        }
         updateUnitLabels();
         applyModes();
     }
@@ -331,11 +351,11 @@ export function createJointForm({ extraUnitInputs = [], extraFields = {}, onChan
     function init() {
         populateLists();
         const inputs = [el.d, el.p, el.at, el.sp, el.fi, el.c, el.kb, el.km, el.L, el.lt, el.eb, el.tw, el.dw, el.t1, el.e1,
-            el.t2, el.e2, el.a, el.b, el.form, el.size, el.grade, el.preload, el.stiffMode, el.jointType, el.method, el.ltAuto];
-        if (el.sut) inputs.push(el.sut);
+            el.t2, el.e2, el.a, el.b, el.form, el.size, el.grade, el.preload, el.stiffMode, el.jointType, el.method, el.ltAuto,
+            el.sut].filter(Boolean);
         const changed = () => { applyModes(); onChange(); };
         inputs.forEach(e => e.addEventListener('input', changed));
-        el.ltAuto.addEventListener('change', changed);
+        if (el.ltAuto) el.ltAuto.addEventListener('change', changed);
         el.series.addEventListener('input', () => {
             const cur = currentPresetSize();
             populateSizes(el.series.value, cur ? cur.d : NaN);

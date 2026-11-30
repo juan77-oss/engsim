@@ -45,6 +45,7 @@ EngSim is a collection of interactive calculators and diagram tools built for en
 - [Power Screw Torque & Efficiency](https://engsimapp.com/simulators/power-screw-torque/): Compute the raising and lowering torque, efficiency and self-locking of square and Acme power screws with a thrust collar, with an interactive unwrapped-thread diagram.
 - [Bolted Joint Static Tension](https://engsimapp.com/simulators/bolt-joint-static/): Compute preload, joint stiffness and load sharing of a bolted joint, the proof, load and separation factors and the number of bolts, with an interactive force-deformation diagram.
 - [Bolted Joint Fatigue](https://engsimapp.com/simulators/bolt-joint-fatigue/): Check a preloaded bolted joint under a fluctuating load: alternating and mean stress, Goodman, Gerber, ASME-elliptic and Langer factors, and the effect of preload, with an interactive stress diagram.
+- [Eccentric Bolt Group](https://engsimapp.com/simulators/eccentric-bolt-group/): Find the primary and secondary shear on every bolt of a group under an eccentric load, the resultant, the critical bolt and its shear and bearing stress, with a draggable load point.
 
 ## Electrical Engineering
 

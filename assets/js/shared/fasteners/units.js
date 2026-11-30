@@ -10,8 +10,8 @@
  *     stress    -> MPa    (= N/mm^2)
  *     area      -> mm^2
  *     stiffness -> N/mm
- * Display kinds: length, force, torque, forceK (kN / kip), stress, modulus
- * (GPa / Mpsi), area, stiffness (MN/m / Mlbf/in).
+ * Display kinds: length, force, torque, forceK (kN / kip), momentK (kN*m / kip*in),
+ * stress, modulus (GPa / Mpsi), area, stiffness (MN/m / Mlbf/in).
  *
  * The UI shows either SI (mm, N, N*m) or US customary (in, lbf, lbf*in).
  * Conversion happens ONLY at the UI boundary (simulator.js).
@@ -34,7 +34,8 @@ const FACTORS = Object.freeze({
         stress: 1,                 // MPa  -> MPa
         modulus: 1000,             // GPa  -> MPa
         area: 1,                   // mm^2 -> mm^2
-        stiffness: 1000            // MN/m -> N/mm
+        stiffness: 1000,           // MN/m -> N/mm
+        momentK: 1e6               // kN*m -> N*mm
     }),
     US: Object.freeze({
         length: MM_PER_IN,                                   // in
@@ -44,16 +45,17 @@ const FACTORS = Object.freeze({
         stress: MPA_PER_KSI,                                 // ksi
         modulus: MPA_PER_KSI * 1000,                         // Mpsi
         area: MM_PER_IN * MM_PER_IN,                         // in^2
-        stiffness: (1e6 * N_PER_LBF) / MM_PER_IN             // Mlbf/in
+        stiffness: (1e6 * N_PER_LBF) / MM_PER_IN,            // Mlbf/in
+        momentK: N_PER_LBF * 1000 * MM_PER_IN                // kip*in -> N*mm
     })
 });
 
 /** Labels shown next to inputs and results (\u00B7 = middle dot). */
 export const UNIT_LABELS = Object.freeze({
     SI: Object.freeze({ length: 'mm', force: 'N', torque: 'N\u00B7m', forceK: 'kN', stress: 'MPa',
-                        modulus: 'GPa', area: 'mm\u00B2', stiffness: 'MN/m' }),
+                        modulus: 'GPa', area: 'mm\u00B2', stiffness: 'MN/m', momentK: 'kN\u00B7m' }),
     US: Object.freeze({ length: 'in', force: 'lbf', torque: 'lbf\u00B7in', forceK: 'kip', stress: 'ksi',
-                        modulus: 'Mpsi', area: 'in\u00B2', stiffness: 'Mlbf/in' })
+                        modulus: 'Mpsi', area: 'in\u00B2', stiffness: 'Mlbf/in', momentK: 'kip\u00B7in' })
 });
 
 export const SYSTEMS = Object.freeze(['SI', 'US']);

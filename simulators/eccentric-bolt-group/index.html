@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta name="google-site-verification" content="IsonpLQAguEXEzaXseWH8GDbOLo6xvF0BJBOlMVcE4A" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- EDIT 1 - SEO -->
+    <title>Eccentric Bolt Group Calculator | EngSim</title>
+    <meta name="description" content="Shear forces on a bolt group under an eccentric load: primary and secondary shear on every bolt, the resultant, the critical bolt and its stresses. Free." />
+
+    <!-- EDIT 2 - OG tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Eccentric Bolt Group Calculator | EngSim" />
+    <meta property="og:description" content="Shear forces on a bolt group under an eccentric load: primary and secondary shear on every bolt, the resultant, the critical bolt and its stresses. Free." />
+    <meta property="og:url" content="https://engsimapp.com/simulators/eccentric-bolt-group/" />
+    <meta property="og:site_name" content="EngSim" />
+    <!-- <meta property="og:image" content="https://engsimapp.com/assets/img/og/eccentric-bolt-group.jpg" /> -->
+
+    <!-- <meta name="twitter:card" content="summary_large_image" /> -->
+    <!-- <meta name="twitter:title" content="Eccentric Bolt Group Calculator | EngSim" /> -->
+    <!-- <meta name="twitter:description" content="Shear forces on a bolt group under an eccentric load: primary and secondary shear on every bolt, the resultant, the critical bolt and its stresses. Free." /> -->
+    <!-- <meta name="twitter:image" content="https://engsimapp.com/assets/img/og/eccentric-bolt-group.jpg" /> -->
+
+    <link rel="canonical" href="https://engsimapp.com/simulators/eccentric-bolt-group/" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Shared platform styles -->
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/platform.css" />
+    <link rel="stylesheet" href="../../assets/css/simulator.css" />
+    <link rel="stylesheet" href="../../assets/css/cookie-consent.css" />
+
+    <!-- EDIT 3 - Styles shared by the whole fasteners family -->
+    <link rel="stylesheet" href="../../assets/css/fasteners.css" />
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TBVL4LVC');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBVL4LVC"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="page-wrapper">
+
+        <!-- Nav injected by platform.js - DO NOT EDIT -->
+        <div id="nav-placeholder"></div>
+
+        <main class="page-main" id="main-content">
+
+            <!-- EDIT 5 - Hero -->
+            <section class="sim-hero" aria-labelledby="sim-title">
+                <div class="container">
+                    <nav aria-label="Breadcrumb">
+                        <ol class="sim-hero__breadcrumb">
+                            <li><a href="../../">Home</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li><a href="../">Simulators</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li>Eccentric Bolt Group</li>
+                        </ol>
+                    </nav>
+
+                    <span class="sim-hero__category">Mechanics &amp; Structures</span>
+
+                    <h1 class="sim-hero__title" id="sim-title">Eccentric Bolt Group Calculator</h1>
+
+                    <p class="sim-hero__subtitle">
+                        Primary and secondary shear on every bolt of a group under an eccentric load, with the critical bolt
+                        and its stresses. Drag the load point and watch the forces rotate.
+                    </p>
+
+                    <div class="sim-hero__tags">
+                        <span class="sim-hero__tag">Bolt group</span>
+                        <span class="sim-hero__tag">Eccentric load</span>
+                        <span class="sim-hero__tag">Shear</span>
+                        <span class="sim-hero__tag">Critical bolt</span>
+                        <span class="sim-hero__tag">Bearing</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDIT 6 - Two-panel layout -->
+            <section class="sim-body">
+                <div class="container">
+
+                    <div class="sim-error" id="sim-error" role="alert" aria-live="polite"></div>
+                    <div id="selftest-banner" class="is-hidden" role="status"></div>
+
+                    <div class="sim-layout" style="--sim-sidebar-width: 340px;">
+
+                        <!-- EDIT 7 - LEFT PANEL: inputs -->
+                        <aside aria-label="Input parameters">
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="2" /><circle cx="17" cy="7" r="2" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></svg>
+                                        Bolt pattern
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <button type="button" id="btn-example" class="btn-secondary fx-block-btn">Load example</button>
+
+                                    <div class="sim-field">
+                                    <label for="select-system" class="sim-label">Units</label>
+                                    <select id="select-system" class="sim-select"><option value="SI">SI (mm, kN, MPa)</option><option value="US">US customary (in, kip, ksi)</option></select>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="select-pattern" class="sim-label">Pattern</label>
+                                    <select id="select-pattern" class="sim-select"><option value="grid">Rectangular grid</option><option value="circle">Bolt circle</option><option value="custom">Custom positions</option></select>
+                                </div>
+
+                                    <div id="pat-grid">
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-nx" class="sim-label">Columns <span class="sim-label-hint">n</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-nx" class="sim-input" min="1" step="1" />
+                                        
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-ny" class="sim-label">Rows <span class="sim-label-hint">n</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-ny" class="sim-input" min="1" step="1" />
+                                        
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-sx" class="sim-label">Column spacing</label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sx" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-sy" class="sim-label">Row spacing</label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sy" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="pat-circle" class="is-hidden">
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-circle-n" class="sim-label">Bolts <span class="sim-label-hint">n</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-circle-n" class="sim-input" min="2" step="1" />
+                                        
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-radius" class="sim-label">Circle radius</label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-radius" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-field">
+                                    <label for="input-start" class="sim-label">Angle of the first bolt</label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-start" class="sim-input" min="-360" step="5" />
+                                        
+                                    </div>
+                                </div>
+                                    </div>
+
+                                    <div id="pat-custom" class="is-hidden">
+                                        <div id="custom-table" class="fx-custom" role="group" aria-label="Bolt positions"></div>
+                                        <button type="button" id="btn-add-bolt" class="btn-secondary fx-small-btn" style="margin: var(--space-sm) 0;">Add a bolt</button>
+                                        <p class="sim-hint">Drag a bolt on the diagram to move it. Leave the diameter empty for the same size as the bolt below.</p>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="20" x2="20" y2="4" /><polyline points="10 4 20 4 20 14" /></svg>
+                                        Load
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-field">
+                                    <label for="input-load" class="sim-label">Load <span class="sim-label-hint">F</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-load" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="input-angle" class="sim-label">Direction</label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-angle" class="sim-input" min="-360" step="5" />
+                                        
+                                    </div>
+                                    <p class="sim-hint">Counterclockwise from +x. &minus;90 is straight down, 0 is to the right.</p>
+                                </div>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-load-x" class="sim-label">Point x <span class="sim-label-hint">x</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-load-x" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-load-y" class="sim-label">Point y <span class="sim-label-hint">y</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-load-y" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint">Same coordinates as the bolts. Drag the purple point on the diagram to move the load.</p>
+                                    <div class="sim-field">
+                                    <label for="input-m0" class="sim-label">Applied moment (optional) <span class="sim-label-hint">M</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-m0" class="sim-input" min="0" step="any" data-kind="momentK" />
+                                        <span class="sim-unit js-unit-momentK">kN&middot;m</span>
+                                    </div>
+                                    <p class="sim-hint">A pure couple, counterclockwise positive. Added to the moment of the load.</p>
+                                </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4H7z" /><path d="M10 8v12h4V8" /></svg>
+                                        Bolt and check
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <p class="sim-section-label">Bolt size</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt size source">
+                                        <button type="button" id="btn-bolt-preset" class="is-active" aria-pressed="true">Standard size</button>
+                                        <button type="button" id="btn-bolt-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="bolt-preset">
+                                        <div class="sim-field">
+                                    <label for="select-series" class="sim-label">Thread series</label>
+                                    <select id="select-series" class="sim-select"></select>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="select-size" class="sim-label">Size</label>
+                                    <select id="select-size" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="bolt-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="select-form" class="sim-label">Thread form</label>
+                                    <select id="select-form" class="sim-select"><option value="metric">Metric</option><option value="unified">Unified</option></select>
+                                </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-d" class="sim-label">Major diameter <span class="sim-label-hint">d</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-d" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-p" class="sim-label">Pitch <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-p" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                    </div>
+                                    <p class="sim-hint" id="bolt-readout"></p>
+
+                                    <p class="sim-section-label">Bolt class</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt class source">
+                                        <button type="button" id="btn-grade-preset" class="is-active" aria-pressed="true">Standard class</button>
+                                        <button type="button" id="btn-grade-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="grade-preset">
+                                        <div class="sim-field">
+                                    <label for="select-grade" class="sim-label">Class</label>
+                                    <select id="select-grade" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="grade-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-sp" class="sim-label">Proof strength <span class="sim-label-hint">Sp</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sp" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="grade-readout"></p>
+
+                                    <p class="sim-section-label">Shear plane and member</p>
+                                    <label class="fx-check" for="check-threads">
+                                        <input type="checkbox" id="check-threads" />
+                                        Threads in the shear plane
+                                    </label>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-t" class="sim-label">Member thickness <span class="sim-label-hint">t</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-t" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-sym" class="sim-label">Member yield (optional) <span class="sim-label-hint">Sy</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sym" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint">The thickness is that of the thinnest member bearing on the bolt. Leave it empty to skip the bearing checks.</p>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+
+                        </aside>
+                        <!-- /Left panel -->
+
+                        <!-- EDIT 7 continued - RIGHT PANEL: results -->
+                        <div>
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                                        Results
+                                    </span>
+                                    <span class="sim-panel__badge">Real-time</span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div id="verdict-banner" class="status-banner is-hidden" role="status">
+                                        <span class="status-banner__title"></span>
+                                        <span class="status-banner__message"></span>
+                                    </div>
+
+                                    <div id="warnings-box" class="status-banner status-banner--warning fx-warnings is-hidden" role="status">
+                                        <span class="status-banner__title">Check these values</span>
+                                        <ul id="warnings-list"></ul>
+                                    </div>
+
+                                    <!-- Bolt group diagram -->
+                                    <div class="sim-chart-wrap">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Forces on the bolts</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <div class="fx-checks">
+                                            <label class="fx-check" for="check-primary"><input type="checkbox" id="check-primary" checked />Primary</label>
+                                            <label class="fx-check" for="check-secondary"><input type="checkbox" id="check-secondary" checked />Secondary</label>
+                                            <label class="fx-check" for="check-resultant"><input type="checkbox" id="check-resultant" checked />Resultant</label>
+                                        </div>
+                                        <canvas id="fx-canvas-group" class="fx-canvas fx-canvas--group" role="img"
+                                            aria-label="The bolt pattern with its centroid, the load and the primary, secondary and resultant shear force on every bolt"></canvas>
+                                        <p class="sim-hint" style="margin-top: var(--space-sm);">Drag the purple point to move the load. In a custom pattern you can also drag the bolts.</p>
+                                    </div>
+
+                                    <!-- Critical bolt vectors -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">The critical bolt</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-vector" class="fx-canvas fx-canvas--vector" role="img"
+                                            aria-label="Vector addition of the primary and secondary shear force on the critical bolt"></canvas>
+                                    </div>
+
+                                    <p class="sim-section-label">Bolt group</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Bolts</div>
+                                            <div class="sim-result-value" id="out-n">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Centroid x</div>
+                                            <div class="sim-result-value" id="out-xc">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Centroid y</div>
+                                            <div class="sim-result-value" id="out-yc">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Sum of r&sup2;</div>
+                                            <div class="sim-result-value" id="out-sr2">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Load at the centroid</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Force V</div>
+                                            <div class="sim-result-value" id="out-v">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Moment M</div>
+                                            <div class="sim-result-value" id="out-m">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-momentK">kN&middot;m</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Critical bolt</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Bolt</div>
+                                            <div class="sim-result-value" id="out-crit">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Resultant R</div>
+                                            <div class="sim-result-value" id="out-rmax">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Primary F&prime;</div>
+                                            <div class="sim-result-value" id="out-fprim">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Secondary F&Prime;</div>
+                                            <div class="sim-result-value" id="out-fsec">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Lightest bolt</div>
+                                            <div class="sim-result-value" id="out-rmin">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Ratio max / min</div>
+                                            <div class="sim-result-value" id="out-ratio">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Stress check of the critical bolt</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Shear stress</div>
+                                            <div class="sim-result-value" id="out-tau">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Bearing stress</div>
+                                            <div class="sim-result-value" id="out-sigb">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Factor, bolt shear</div>
+                                            <div class="sim-result-value" id="out-nshear">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Factor, bolt bearing</div>
+                                            <div class="sim-result-value" id="out-nbolt">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Factor, member bearing</div>
+                                            <div class="sim-result-value" id="out-nmember">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">All bolts</p>
+                                    <div class="fx-table-wrap">
+                                        <table class="result-table" id="bolt-table">
+                                            <thead>
+                                                <tr><th>Bolt</th><th>r</th><th>F&prime;</th><th>F&Prime;</th><th>R</th></tr>
+                                            </thead>
+                                            <tbody id="bolt-rows"></tbody>
+                                        </table>
+                                    </div>
+                                    <p class="sim-hint" id="table-units"></p>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                        </div>
+
+                        <!-- /Right panel -->
+
+                    </div><!-- /sim-layout -->
+                </div><!-- /container -->
+            </section>
+
+            <!-- AD SLOT 1 -->
+            <!-- AD-SLOT HIDDEN
+            <div class="container">
+                <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">
+                    <ins class="adsbygoogle" ... ></ins>
+                    Advertisement
+                </div>
+            </div>
+            -->
+
+            <!-- EDIT 8 - Educational content -->
+            <div class="container container--narrow">
+                <div class="edu-content">
+
+                    <section class="edu-section" id="about" aria-labelledby="h-about">
+                        <h2 id="h-about">About This Simulator</h2>
+                        <p>
+                            When a bracket is bolted to a column and loaded away from the bolts, every bolt carries part
+                            of the load directly and part of the turning effect of the offset. This simulator finds the
+                            force on each bolt of a group, the critical bolt and its shear and bearing stress.
+                        </p>
+                        <p>
+                            The load F applied at a point is replaced by the same force V acting at the centroid of the
+                            bolt group and a moment about that centroid, M = (x &minus; x&#772;)&middot;Fy &minus; (y &minus; y&#772;)&middot;Fx.
+                            Each bolt then receives a primary shear F&prime; = V / n, equal on all bolts of the same size, and a
+                            secondary shear F&Prime; = M&middot;r / &Sigma;r&sup2; perpendicular to its radius r from the centroid. The resultant
+                            on a bolt is the vector sum of both, and the critical bolt is the one with the largest resultant.
+                        </p>
+                        <p>
+                            Drag the purple point to move the load and watch the secondary shears grow and rotate, or
+                            switch to custom positions to build any pattern and drag the bolts around.
+                        </p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="how-to-use" aria-labelledby="h-howto">
+                        <h2 id="h-howto">How to Use</h2>
+                        <ol>
+                            <li><strong>Choose the pattern.</strong> Use a rectangular grid, a bolt circle or type the position of each bolt.</li>
+                            <li><strong>Define the load.</strong> Enter its magnitude, its direction (counterclockwise from +x) and the point where it is applied, in the same coordinates as the bolts. You can also add a pure moment.</li>
+                            <li><strong>Pick the bolt.</strong> Choose its size and class, say whether the threads are in the shear plane and enter the thickness of the thinnest member.</li>
+                            <li><strong>Read the critical bolt.</strong> The banner and the cards show the largest resultant, its shear and bearing stress and their factors of safety.</li>
+                            <li><strong>Explore.</strong> Drag the load point, and switch the primary, secondary and resultant vectors on or off to see how each one is built.</li>
+                        </ol>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="results" aria-labelledby="h-results">
+                        <h2 id="h-results">Understanding the Results</h2>
+
+                        <h3>The vectors</h3>
+                        <p>Blue arrows are the primary shear, equal on every bolt. Amber arrows are the secondary shear: perpendicular to the dotted line from the centroid and larger for the farther bolts. Green arrows are the resultants, and the critical bolt is drawn in red. All arrows share one scale.</p>
+
+                        <h3>The stress check</h3>
+                        <p>The shear stress is the resultant divided by the shear area of one bolt: the full shank area, or the smaller root area if the threads are in the shear plane. The bearing stress is the resultant divided by the projected area t&middot;d. The factors of safety use 0.577 of the proof strength for shear, the proof strength for bolt bearing and the yield strength of the member for member bearing.</p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="faq" aria-labelledby="h-faq">
+                        <h2 id="h-faq">Frequently Asked Questions</h2>
+                        <div class="edu-faq">
+
+                            <details class="edu-faq-item">
+                                <summary>Why do the bolts turn about the centroid of the group?</summary>
+                                <div class="edu-faq-answer">When a load is applied away from the bolts, the connected member tends to rotate. If the bolts are tight and the member is rigid, the center of rotation is the centroid of the bolt cross-sections. For bolts of the same size it is simply the geometric center of the bolt pattern. If the bolts have different diameters, the centroid is weighted by the area of each bolt.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are primary and secondary shear?</summary>
+                                <div class="edu-faq-answer">An eccentric load is equivalent to the same load acting at the centroid of the group plus a moment about that centroid. The load at the centroid is shared equally among bolts of the same size: that is the primary shear, F&prime; = V / n, and it is the same on every bolt. The moment adds a secondary shear on each bolt, perpendicular to the line from the centroid to the bolt and proportional to its distance, F&Prime; = M &middot; r / &Sigma;r&sup2;. The resultant on each bolt is the vector sum of the two.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>How is the critical bolt found?</summary>
+                                <div class="edu-faq-answer">The critical bolt is the one with the largest resultant force. The primary shear is the same on every bolt, but the secondary shear grows with the distance from the centroid and points in a different direction on each bolt, so the largest resultant usually appears on a bolt that is far from the centroid and where the secondary shear points roughly along the primary one. Several bolts can tie, as in a symmetric pattern.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What if the bolts have different sizes?</summary>
+                                <div class="edu-faq-answer">In the custom pattern you can type a diameter for each bolt. The simulator then weights the centroid, the primary shear and the secondary shear by the area of each bolt, so larger bolts carry more. This assumes that all the bolts deform elastically in the same way, which is the usual simplification.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Why should the threads stay out of the shear plane?</summary>
+                                <div class="edu-faq-answer">The unthreaded shank has the full cross-section of the bolt, while the threaded part has only the smaller root area, so the shear stress is higher when the threads cross the shear plane. The simulator lets you choose which area to use and shows the difference.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the limitations of this simulator?</summary>
+                                <div class="edu-faq-answer">The model assumes in-plane loads on rigid members, bolts that fit their holes without clearance, equal elastic behavior of the bolts, and shear carried by the bolts, not by friction between the members. It does not include tension in the bolts, prying, bending of the plates or slip-critical joints. Bearing is checked with the projected area of the bolt on the member.</div>
+                            </details>
+
+                        </div>
+                    </section>
+
+                    <!-- AD SLOT 2 -->
+                    <!-- AD-SLOT HIDDEN
+                    <div class="ad-slot ad-slot--leaderboard" style="margin-top: 40px;" aria-label="Advertisement">
+                        Advertisement
+                    </div>
+                    -->
+
+
+                </div><!-- /edu-content -->
+            </div><!-- /container -->
+
+        </main>
+
+        <!-- Footer injected by platform.js - DO NOT EDIT -->
+        <div id="footer-placeholder"></div>
+
+    </div><!-- /page-wrapper -->
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Eccentric Bolt Group Calculator",
+  "description": "Shear forces on a bolt group under an eccentric load: primary and secondary shear on every bolt, the resultant, the critical bolt and its stresses. Free.",
+  "url": "https://engsimapp.com/simulators/eccentric-bolt-group/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EngSim",
+    "url": "https://engsimapp.com/"
+  }
+}
+</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do the bolts turn about the centroid of the group?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When a load is applied away from the bolts, the connected member tends to rotate. If the bolts are tight and the member is rigid, the center of rotation is the centroid of the bolt cross-sections. For bolts of the same size it is simply the geometric center of the bolt pattern. If the bolts have different diameters, the centroid is weighted by the area of each bolt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are primary and secondary shear?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An eccentric load is equivalent to the same load acting at the centroid of the group plus a moment about that centroid. The load at the centroid is shared equally among bolts of the same size: that is the primary shear, F\u2032 = V / n, and it is the same on every bolt. The moment adds a secondary shear on each bolt, perpendicular to the line from the centroid to the bolt and proportional to its distance, F\u2033 = M \u00b7 r / \u03a3r\u00b2. The resultant on each bolt is the vector sum of the two."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the critical bolt found?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The critical bolt is the one with the largest resultant force. The primary shear is the same on every bolt, but the secondary shear grows with the distance from the centroid and points in a different direction on each bolt, so the largest resultant usually appears on a bolt that is far from the centroid and where the secondary shear points roughly along the primary one. Several bolts can tie, as in a symmetric pattern."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the bolts have different sizes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the custom pattern you can type a diameter for each bolt. The simulator then weights the centroid, the primary shear and the secondary shear by the area of each bolt, so larger bolts carry more. This assumes that all the bolts deform elastically in the same way, which is the usual simplification."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should the threads stay out of the shear plane?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The unthreaded shank has the full cross-section of the bolt, while the threaded part has only the smaller root area, so the shear stress is higher when the threads cross the shear plane. The simulator lets you choose which area to use and shows the difference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limitations of this simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The model assumes in-plane loads on rigid members, bolts that fit their holes without clearance, equal elastic behavior of the bolts, and shear carried by the bolts, not by friction between the members. It does not include tension in the bolts, prying, bending of the plates or slip-critical joints. Bearing is checked with the projected area of the bolt on the member."
+      }
+    }
+  ]
+}
+</script>
+
+    <script src="../../assets/js/platform.js"></script>
+    <script type="module" src="./js/simulator.js"></script>
+
+    <script src="../../assets/js/cookie-consent.js" defer></script>
+</body>
+
+</html>
