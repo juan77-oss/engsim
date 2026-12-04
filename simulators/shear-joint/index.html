@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta name="google-site-verification" content="IsonpLQAguEXEzaXseWH8GDbOLo6xvF0BJBOlMVcE4A" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- EDIT 1 - SEO -->
+    <title>Shear Joint Calculator | EngSim</title>
+    <meta name="description" content="Check a bolted joint loaded in shear: bolt shear, bolt and member bearing, net tension and edge tear-out, the failure mode that limits the load and the maximum load for a design factor. Free." />
+
+    <!-- EDIT 2 - OG tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shear Joint Calculator | EngSim" />
+    <meta property="og:description" content="Check a bolted joint loaded in shear: bolt shear, bolt and member bearing, net tension and edge tear-out, the failure mode that limits the load and the maximum load for a design factor. Free." />
+    <meta property="og:url" content="https://engsimapp.com/simulators/shear-joint/" />
+    <meta property="og:site_name" content="EngSim" />
+    <!-- <meta property="og:image" content="https://engsimapp.com/assets/img/og/shear-joint.jpg" /> -->
+
+    <!-- <meta name="twitter:card" content="summary_large_image" /> -->
+    <!-- <meta name="twitter:title" content="Shear Joint Calculator | EngSim" /> -->
+    <!-- <meta name="twitter:description" content="Check a bolted joint loaded in shear: bolt shear, bolt and member bearing, net tension and edge tear-out, the failure mode that limits the load and the maximum load for a design factor. Free." /> -->
+    <!-- <meta name="twitter:image" content="https://engsimapp.com/assets/img/og/shear-joint.jpg" /> -->
+
+    <link rel="canonical" href="https://engsimapp.com/simulators/shear-joint/" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Shared platform styles -->
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/platform.css" />
+    <link rel="stylesheet" href="../../assets/css/simulator.css" />
+    <link rel="stylesheet" href="../../assets/css/cookie-consent.css" />
+
+    <!-- EDIT 3 - Styles shared by the whole fasteners family -->
+    <link rel="stylesheet" href="../../assets/css/fasteners.css" />
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TBVL4LVC');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBVL4LVC"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="page-wrapper">
+
+        <!-- Nav injected by platform.js - DO NOT EDIT -->
+        <div id="nav-placeholder"></div>
+
+        <main class="page-main" id="main-content">
+
+            <!-- EDIT 5 - Hero -->
+            <section class="sim-hero" aria-labelledby="sim-title">
+                <div class="container">
+                    <nav aria-label="Breadcrumb">
+                        <ol class="sim-hero__breadcrumb">
+                            <li><a href="../../">Home</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li><a href="../">Simulators</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li>Shear Joint</li>
+                        </ol>
+                    </nav>
+
+                    <span class="sim-hero__category">Mechanics &amp; Structures</span>
+
+                    <h1 class="sim-hero__title" id="sim-title">Shear Joint Calculator</h1>
+
+                    <p class="sim-hero__subtitle">
+                        Bolt shear, bearing, net tension and edge tear-out of a bolted joint loaded in shear, with the mode that
+                        limits the load and the maximum load for your design factor.
+                    </p>
+
+                    <div class="sim-hero__tags">
+                        <span class="sim-hero__tag">Shear joint</span>
+                        <span class="sim-hero__tag">Bearing</span>
+                        <span class="sim-hero__tag">Net tension</span>
+                        <span class="sim-hero__tag">Tear-out</span>
+                        <span class="sim-hero__tag">Bolts</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDIT 6 - Two-panel layout -->
+            <section class="sim-body">
+                <div class="container">
+
+                    <div class="sim-error" id="sim-error" role="alert" aria-live="polite"></div>
+                    <div id="selftest-banner" class="is-hidden" role="status"></div>
+
+                    <div class="sim-layout" style="--sim-sidebar-width: 340px;">
+
+                        <!-- EDIT 7 - LEFT PANEL: inputs -->
+                        <aside aria-label="Input parameters">
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="4" /><rect x="8" y="14" width="13" height="4" /><line x1="12" y1="3" x2="12" y2="21" /></svg>
+                                        Joint and members
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <button type="button" id="btn-example" class="btn-secondary fx-block-btn">Load example</button>
+
+                                    <div class="sim-field">
+                                    <label for="select-system" class="sim-label">Units</label>
+                                    <select id="select-system" class="sim-select"><option value="SI">SI (mm, kN, MPa)</option><option value="US">US customary (in, kip, ksi)</option></select>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="select-geom" class="sim-label">Joint type</label>
+                                    <select id="select-geom" class="sim-select"><option value="butt">Butt splice (2 shear planes)</option><option value="lap">Lap joint (1 shear plane)</option></select>
+                                    <p class="sim-hint">A lap joint also bends because the load path is not straight. That bending is not included.</p>
+                                </div>
+
+                                    <div id="wrap-pattern">
+                                        <p class="sim-section-label">Bolt pattern</p>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-nw" class="sim-label">Bolts across <span class="sim-label-hint">nw</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-nw" class="sim-input" min="1" step="1" />
+                                        
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-nl" class="sim-label">Bolts in line <span class="sim-label-hint">nl</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-nl" class="sim-input" min="1" step="1" />
+                                        
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-pw" class="sim-label">Spacing across <span class="sim-label-hint">s</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-pw" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-pl" class="sim-label">Pitch in line <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-pl" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <p class="sim-hint">Across means across the width of the members. In line means along the load.</p>
+                                    </div>
+
+                                    <p class="sim-section-label">Members</p>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-tm1" class="sim-label">Main member thickness <span class="sim-label-hint">t</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-tm1" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-tm2" class="sim-label">Cover plate thickness (each) <span class="sim-label-hint">t</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-tm2" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-sy1" class="sim-label">Main yield <span class="sim-label-hint">Sy</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sy1" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-sy2" class="sim-label">Cover yield <span class="sim-label-hint">Sy</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sy2" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint">Yield strength of the member material. Structural steels are typically 200 to 450 MPa (30 to 65 ksi).</p>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-w" class="sim-label">Member width <span class="sim-label-hint">w</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-w" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-dh" class="sim-label">Hole diameter <span class="sim-label-hint">dh</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-dh" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint">A hole is typically the bolt diameter plus 1 to 2 mm (1/16 in).</p>
+                                    <div class="sim-field">
+                                    <label for="input-edge" class="sim-label">End distance <span class="sim-label-hint">a</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-edge" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                    <p class="sim-hint">From the center of the first bolt to the end of the member, in line with the load.</p>
+                                </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4H7z" /><path d="M10 8v12h4V8" /></svg>
+                                        Bolt
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <p class="sim-section-label">Bolt size</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt size source">
+                                        <button type="button" id="btn-bolt-preset" class="is-active" aria-pressed="true">Standard size</button>
+                                        <button type="button" id="btn-bolt-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="bolt-preset">
+                                        <div class="sim-field">
+                                    <label for="select-series" class="sim-label">Thread series</label>
+                                    <select id="select-series" class="sim-select"></select>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="select-size" class="sim-label">Size</label>
+                                    <select id="select-size" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="bolt-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="select-form" class="sim-label">Thread form</label>
+                                    <select id="select-form" class="sim-select"><option value="metric">Metric</option><option value="unified">Unified</option></select>
+                                </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-d" class="sim-label">Major diameter <span class="sim-label-hint">d</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-d" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-p" class="sim-label">Pitch <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-p" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                    </div>
+                                    <p class="sim-hint" id="bolt-readout"></p>
+
+                                    <p class="sim-section-label">Bolt class</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt class source">
+                                        <button type="button" id="btn-grade-preset" class="is-active" aria-pressed="true">Standard class</button>
+                                        <button type="button" id="btn-grade-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="grade-preset">
+                                        <div class="sim-field">
+                                    <label for="select-grade" class="sim-label">Class</label>
+                                    <select id="select-grade" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="grade-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-sp" class="sim-label">Proof strength <span class="sim-label-hint">Sp</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sp" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="grade-readout"></p>
+
+                                    <div class="sim-field">
+                                    <label for="select-threads" class="sim-label">Shear planes through the threads</label>
+                                    <select id="select-threads" class="sim-select"><option value="0">None (shank only)</option></select>
+                                    <p class="sim-hint">A plane through the threads has only the root area of the bolt.</p>
+                                </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="17" /><polyline points="6 11 12 17 18 11" /><line x1="4" y1="21" x2="20" y2="21" /></svg>
+                                        Load and design factor
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-field">
+                                    <label for="select-loadmode" class="sim-label">Load is applied to</label>
+                                    <select id="select-loadmode" class="sim-select"><option value="joint">Whole joint (shared by bolts)</option><option value="bolt">One bolt (e.g. from a group)</option></select>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="input-load" class="sim-label">Load on the joint <span class="sim-label-hint">F</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-load" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                    <p class="sim-hint">Optional. Leave it empty to see only the capacity of the joint.</p>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="input-nd" class="sim-label">Design factor <span class="sim-label-hint">nd</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-nd" class="sim-input" min="0" step="0.1" />
+                                        
+                                    </div>
+                                    <p class="sim-hint">A typical value is 1.5 to 3. It is your design decision.</p>
+                                </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+
+                        </aside>
+                        <!-- /Left panel -->
+
+                        <!-- EDIT 7 continued - RIGHT PANEL: results -->
+                        <div>
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                                        Results
+                                    </span>
+                                    <span class="sim-panel__badge">Real-time</span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div id="verdict-banner" class="status-banner is-hidden" role="status">
+                                        <span class="status-banner__title"></span>
+                                        <span class="status-banner__message"></span>
+                                    </div>
+
+                                    <div id="warnings-box" class="status-banner status-banner--warning fx-warnings is-hidden" role="status">
+                                        <span class="status-banner__title">Check these values</span>
+                                        <ul id="warnings-list"></ul>
+                                    </div>
+
+                                    <!-- Joint sketch -->
+                                    <div class="sim-chart-wrap">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">The joint and its limiting mode</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-sketch" class="fx-canvas fx-canvas--shear" role="img"
+                                            aria-label="Plan view of the bolt pattern and section through a bolt, with the failure mode that limits the load highlighted"></canvas>
+                                    </div>
+
+                                    <p class="sim-section-label">Capacity</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Limiting mode</div>
+                                            <div class="sim-result-value" id="out-limit">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Member</div>
+                                            <div class="sim-result-value" id="out-member">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Maximum load</div>
+                                            <div class="sim-result-value" id="out-fmax">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Lowest factor</div>
+                                            <div class="sim-result-value" id="out-nmin">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card" id="wrap-fmaxbolt">
+                                            <div class="sim-result-label">Maximum per bolt</div>
+                                            <div class="sim-result-value" id="out-fmaxbolt">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Joint</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card" id="wrap-n">
+                                            <div class="sim-result-label">Bolts</div>
+                                            <div class="sim-result-value" id="out-n">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Load per bolt</div>
+                                            <div class="sim-result-value" id="out-fb">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Shear area of a bolt</div>
+                                            <div class="sim-result-value" id="out-as">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-area">mm&sup2;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Tear-out length</div>
+                                            <div class="sim-result-value" id="out-aef">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                        <div class="sim-result-card" id="wrap-net">
+                                            <div class="sim-result-label">Smallest net area</div>
+                                            <div class="sim-result-value" id="out-net">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-area">mm&sup2;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Every failure mode</p>
+                                    <div class="fx-table-wrap fx-table-wrap--modes">
+                                        <table class="result-table" id="mode-table">
+                                            <thead>
+                                                <tr><th>Mode</th><th>Stress</th><th>Strength</th><th>Max load</th><th>n</th></tr>
+                                            </thead>
+                                            <tbody id="mode-rows"></tbody>
+                                        </table>
+                                    </div>
+                                    <p class="sim-hint" id="table-units"></p>
+
+                                    <!-- Maximum load of every mode -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Maximum load of each mode</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-modes" class="fx-canvas fx-canvas--modes" role="img"
+                                            aria-label="Horizontal bars with the maximum load of every failure mode and a dashed line at the load"></canvas>
+                                        <div class="fx-controls fx-namespace">
+                                            <div class="fx-slider-row">
+                                                <label for="slider-f">Explore the load</label>
+                                                <input type="range" id="slider-f" min="0" max="1000" step="1" value="0" />
+                                                <output class="fx-slider-value" id="slider-f-value" for="slider-f">&mdash;</output>
+                                            </div>
+                                        </div>
+                                        <div class="fx-readout" aria-live="polite">
+                                            <span>Per bolt <b id="ex-fb">&mdash;</b></span>
+                                            <span>Lowest n <b id="ex-n">&mdash;</b></span>
+                                            <span class="fx-status" id="ex-status"></span>
+                                            <button type="button" id="btn-reset-f" class="btn-secondary fx-small-btn">Design load</button>
+                                        </div>
+                                        <p class="sim-hint" style="margin-top: var(--space-sm);">A bar shorter than the dashed line means that mode is below the design factor at that load. The slider only explores: it does not change the results above.</p>
+                                    </div>
+
+                                    <!-- Sweep -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">What limits the joint as you change</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <div class="fx-diagram-bar">
+                                            <select id="select-sweep" class="sim-select" aria-label="Variable of the chart">
+                                                <option value="edge">the end distance</option>
+                                                <option value="thickness">the thickness of the first member</option>
+                                                <option value="bolts" id="opt-sweep-bolts">the bolts in line</option>
+                                            </select>
+                                        </div>
+                                        <canvas id="fx-canvas-sweep" class="fx-canvas fx-canvas--sweep" role="img"
+                                            aria-label="Maximum load of every failure mode against the chosen variable, with the lowest of them drawn thick"></canvas>
+                                        <p class="sim-hint" style="margin-top: var(--space-sm);">The thick line is the joint: it follows the lowest mode. Where it changes color family, another mode takes over.</p>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                        </div>
+
+                        <!-- /Right panel -->
+
+                    </div><!-- /sim-layout -->
+                </div><!-- /container -->
+            </section>
+
+            <!-- AD SLOT 1 -->
+            <!-- AD-SLOT HIDDEN
+            <div class="container">
+                <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">
+                    <ins class="adsbygoogle" ... ></ins>
+                    Advertisement
+                </div>
+            </div>
+            -->
+
+            <!-- EDIT 8 - Educational content -->
+            <div class="container container--narrow">
+                <div class="edu-content">
+
+                    <section class="edu-section" id="about" aria-labelledby="h-about">
+                        <h2 id="h-about">About This Simulator</h2>
+                        <p>
+                            When a bolted joint is loaded across its bolts, the load goes through the bolts from one plate to
+                            the next. In the conservative design check the preload and the friction between the plates are ignored,
+                            so the bolts carry the load by shear and by bearing on the walls of the holes. This simulator finds how
+                            much load a bolted joint can take and which failure mode limits it.
+                        </p>
+                        <p>
+                            It checks five modes: <strong>bolt shear</strong>, <strong>bolt bearing</strong>, <strong>member bearing</strong>,
+                            <strong>net tension</strong> of the member through the holes, and <strong>edge tear-out</strong> in front of the end bolts.
+                            Each mode has a strength and an area, so each has an ultimate load. Dividing by the design factor nd gives the
+                            maximum load of the mode, and the smallest of them is the maximum load of the joint.
+                        </p>
+                        <p>
+                            Try a short end distance or a thin cover plate and watch the limiting mode change. The two charts at the
+                            bottom show how close the other modes are to the limit.
+                        </p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="how-to-use" aria-labelledby="h-howto">
+                        <h2 id="h-howto">How to Use</h2>
+                        <ol>
+                            <li><strong>Choose the joint type.</strong> A butt splice has a main member and two cover plates, so each bolt has two shear planes. A lap joint overlaps two members and has one shear plane.</li>
+                            <li><strong>Describe the pattern and the members.</strong> Enter the bolts across and in line with the load, their spacing, the thickness and yield strength of each member, the width, the hole diameter and the end distance.</li>
+                            <li><strong>Pick the bolt.</strong> Choose its size and class and say how many shear planes cross the threads.</li>
+                            <li><strong>Set the load and the design factor.</strong> Enter the load on the joint, or on one bolt, or leave it empty to see only the capacity.</li>
+                            <li><strong>Read the limiting mode.</strong> The banner, the sketch and the table show which mode limits the joint, its maximum load and the factor of each mode.</li>
+                            <li><strong>Explore.</strong> Move the load slider and use the last chart to see how the end distance, the thickness or the number of bolts changes what limits the joint.</li>
+                        </ol>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="results" aria-labelledby="h-results">
+                        <h2 id="h-results">Understanding the Results</h2>
+
+                        <h3>The strength of each mode</h3>
+                        <p>Bolt shear uses 0.577 of the proof strength over the shear area of the bolt: the shank area for a plane in the shank and the smaller root area for a plane through the threads. Bolt bearing compares the force on the bolt with the proof strength over the projected area d&middot;t of the thinnest group of members. Member bearing uses the yield strength of each member over its own d&middot;t. Net tension uses the yield strength over the net area (w &minus; nw&middot;dh)&middot;t. Edge tear-out uses 0.577 of the yield strength over two shear planes of length a &minus; dh/2.</p>
+
+                        <h3>The thickness of a group</h3>
+                        <p>In a butt splice the two cover plates act together, so their thickness counts twice when they bear on the bolt or resist tear-out. In a lap joint each member has its own thickness.</p>
+
+                        <h3>Maximum load and factors</h3>
+                        <p>The maximum load of a mode is its ultimate load divided by the design factor. The factor n in the table is the ultimate load divided by the load you entered: below 1 the mode fails, between 1 and nd the joint does not fail but it is below the design factor you asked for.</p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="faq" aria-labelledby="h-faq">
+                        <h2 id="h-faq">Frequently Asked Questions</h2>
+                        <div class="edu-faq">
+
+                            <details class="edu-faq-item">
+                                <summary>Why are the preload and the friction between the plates ignored?</summary>
+                                <div class="edu-faq-answer">In a shear joint the bolts can carry the load in two ways: by friction between the clamped plates, or by the bolt bearing on the walls of the holes once the plates slip. The friction depends on a preload that can fall with vibration, relaxation or wear, so the usual design check assumes it is lost and lets the bolts carry the whole load by bearing and shear. That is the conservative case for a joint that is not designed to be slip-critical.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the failure modes that the simulator checks?</summary>
+                                <div class="edu-faq-answer">Five modes: the bolt can shear across its shear planes; the bolt can crush against the member (bolt bearing); the member can crush against the bolt (member bearing); the member can tear across the net section through the holes (net tension); and the end of the member can be pushed out in front of the bolt along two shear planes (edge tear-out). Each mode has its own strength and its own area, and the joint is as strong as the weakest of them.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>How is the limiting mode found, and what does the design factor do?</summary>
+                                <div class="edu-faq-answer">For every mode the simulator finds the ultimate load, which is the strength times the area. The maximum load of that mode is the ultimate load divided by the design factor nd. The mode with the smallest maximum load limits the joint, and that value is the maximum load of the whole joint. If you enter a load, the factor of each mode is its ultimate load divided by the load, and the joint is in order when the lowest factor is at least nd.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Why does a thread in the shear plane weaken the bolt?</summary>
+                                <div class="edu-faq-answer">The threaded part of a bolt has only the smaller root area, while the unthreaded shank has the full cross-section. A shear plane that crosses the threads therefore has less area to resist the load. The simulator lets you choose how many of the shear planes cross the threads: the shear area is the shank area for the other planes plus the root area for those.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Which shear strengths are used?</summary>
+                                <div class="edu-faq-answer">The shear strength of the bolt is taken as 0.577 of its proof strength, and the shear strength of the members, used for the edge tear-out, as 0.577 of their yield strength. This ratio comes from the distortion-energy criterion for ductile metals. The bolt bearing is compared with the proof strength, and the member bearing and net tension with the yield strength of the member.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>When should I use the load on one bolt?</summary>
+                                <div class="edu-faq-answer">When the load is not shared equally, for example in a bolt group loaded away from its center, the force on the most loaded bolt is what matters. Choose the load on one bolt, enter that force and the simulator checks the modes that belong to a single bolt: bolt shear, both bearings and the edge tear-out. The net-tension check needs the load on the whole joint, so it does not apply in that case.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the limitations of this simulator?</summary>
+                                <div class="edu-faq-answer">The load is shared equally by all the bolts, which assumes rigid members and bolts of the same size; in long rows the end bolts carry more. A lap joint also bends because the load path is not straight, and that bending is not included. Block shear, prying, bolts in tension, slip-critical joints and the rules of a particular code are not included. The end-distance, pitch and side-distance warnings are general guidance, not code requirements.</div>
+                            </details>
+
+                        </div>
+                    </section>
+
+                    <!-- AD SLOT 2 -->
+                    <!-- AD-SLOT HIDDEN
+                    <div class="ad-slot ad-slot--leaderboard" style="margin-top: 40px;" aria-label="Advertisement">
+                        Advertisement
+                    </div>
+                    -->
+
+
+                </div><!-- /edu-content -->
+            </div><!-- /container -->
+
+        </main>
+
+        <!-- Footer injected by platform.js - DO NOT EDIT -->
+        <div id="footer-placeholder"></div>
+
+    </div><!-- /page-wrapper -->
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Shear Joint Calculator",
+  "description": "Check a bolted joint loaded in shear: bolt shear, bolt and member bearing, net tension and edge tear-out, the failure mode that limits the load and the maximum load for a design factor. Free.",
+  "url": "https://engsimapp.com/simulators/shear-joint/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EngSim",
+    "url": "https://engsimapp.com/"
+  }
+}
+</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why are the preload and the friction between the plates ignored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a shear joint the bolts can carry the load in two ways: by friction between the clamped plates, or by the bolt bearing on the walls of the holes once the plates slip. The friction depends on a preload that can fall with vibration, relaxation or wear, so the usual design check assumes it is lost and lets the bolts carry the whole load by bearing and shear. That is the conservative case for a joint that is not designed to be slip-critical."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the failure modes that the simulator checks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Five modes: the bolt can shear across its shear planes; the bolt can crush against the member (bolt bearing); the member can crush against the bolt (member bearing); the member can tear across the net section through the holes (net tension); and the end of the member can be pushed out in front of the bolt along two shear planes (edge tear-out). Each mode has its own strength and its own area, and the joint is as strong as the weakest of them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the limiting mode found, and what does the design factor do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For every mode the simulator finds the ultimate load, which is the strength times the area. The maximum load of that mode is the ultimate load divided by the design factor nd. The mode with the smallest maximum load limits the joint, and that value is the maximum load of the whole joint. If you enter a load, the factor of each mode is its ultimate load divided by the load, and the joint is in order when the lowest factor is at least nd."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a thread in the shear plane weaken the bolt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The threaded part of a bolt has only the smaller root area, while the unthreaded shank has the full cross-section. A shear plane that crosses the threads therefore has less area to resist the load. The simulator lets you choose how many of the shear planes cross the threads: the shear area is the shank area for the other planes plus the root area for those."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which shear strengths are used?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The shear strength of the bolt is taken as 0.577 of its proof strength, and the shear strength of the members, used for the edge tear-out, as 0.577 of their yield strength. This ratio comes from the distortion-energy criterion for ductile metals. The bolt bearing is compared with the proof strength, and the member bearing and net tension with the yield strength of the member."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I use the load on one bolt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the load is not shared equally, for example in a bolt group loaded away from its center, the force on the most loaded bolt is what matters. Choose the load on one bolt, enter that force and the simulator checks the modes that belong to a single bolt: bolt shear, both bearings and the edge tear-out. The net-tension check needs the load on the whole joint, so it does not apply in that case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limitations of this simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The load is shared equally by all the bolts, which assumes rigid members and bolts of the same size; in long rows the end bolts carry more. A lap joint also bends because the load path is not straight, and that bending is not included. Block shear, prying, bolts in tension, slip-critical joints and the rules of a particular code are not included. The end-distance, pitch and side-distance warnings are general guidance, not code requirements."
+      }
+    }
+  ]
+}
+</script>
+
+    <script src="../../assets/js/platform.js"></script>
+    <script type="module" src="./js/simulator.js"></script>
+
+    <script src="../../assets/js/cookie-consent.js" defer></script>
+</body>
+
+</html>
