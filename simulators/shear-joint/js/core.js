@@ -354,6 +354,34 @@ export function runValidationSuite() {
     tests.push(check('T1y: lowest factor = 304 / 180 = 1.689', 304 / 180, r.nMin, 1e-12));
     tests.push(flag('T1z: 1.689 is above nd = 1.5: verdict ok', r.verdict === 'ok', 'ok', r.verdict));
 
+    // Reference case 2 (US units): butt splice, two 3/4-16 UNF bolts (Sp = 85 ksi) side by side, 1 x 4 in main bars,
+    // two 1/2 x 4 in cover plates, Sy = 54 ksi, hole = bolt diameter, end distance 1.5 in, nd = 1.5, bolts without preload.
+    {
+        const KSI = 6.894757293168, KIP = 4448.2216152605, IN = 25.4;
+        const d = 0.75 * IN, p = IN / 16;
+        const Ar = (Math.PI / 4) * Math.pow(d - 1.299038 * p, 2);
+        const spec2 = {
+            geometry: { type: 'butt', t1: IN, t2: 0.5 * IN, Sy1: 54 * KSI, Sy2: 54 * KSI, w: 4 * IN, dh: d, a: 1.5 * IN, nw: 2, nl: 1, pw: 2 * IN, pl: NaN, k: 0 },
+            load: { mode: 'joint', F: NaN },
+            nd: 1.5,
+            bolt: { mode: 'manual', form: 'unified', d, p, At: NaN },
+            grade: { mode: 'manual', Sp: 85 * KSI, Sut: NaN }
+        };
+        const rr = solveShear(spec2).r;
+        const kip = (id, grp) => rr.modes.find(m => m.id === id && (grp === undefined || m.group === grp)).Fmax / KIP;
+        tests.push(check('T11a: bolt bearing, all bolts = 2 x 0.75 x 1 x 85 / 1.5 = 85 kip', 85, kip('boltBearing'), 1e-6));
+        tests.push(check('T11b: member bearing, all holes = 2 x 0.75 x 1 x 54 / 1.5 = 54 kip', 54, kip('memberBearing', 'g1'), 1e-6));
+        tests.push(check('T11c: the cover plates carry the same bearing (2 x 1/2 = 1 in)', 54, kip('memberBearing', 'g2'), 1e-6));
+        tests.push(check('T11d: bolt shear with the shank in the planes = 0.577 pi (0.75)^2 85 / 1.5 = 57.8 kip', 0.577 * Math.PI * 0.75 * 0.75 * 85 / 1.5, kip('boltShear'), 1e-6));
+        tests.push(check('T11e: net tension = (4 - 2 x 0.75) x 1 x 54 / 1.5 = 90 kip', 90, kip('netTension', 'g1'), 1e-6));
+        tests.push(check('T11f: edge tear-out = 4 x 1.125 x 1 x 0.577 x 54 / 1.5 = 93.5 kip', 4 * 1.125 * 0.577 * 54 / 1.5, kip('tearOut', 'g1'), 1e-6));
+        tests.push(flag('T11g: the limiting mode is the bearing of the members', rr.limiting.id === 'memberBearing', 'memberBearing', rr.limiting.id));
+        tests.push(check('T11h: the joint can carry 54 kip', 54, rr.Fmax / KIP, 1e-6));
+        const th = solveShear({ ...spec2, geometry: { ...spec2.geometry, k: 2 } }).r;
+        tests.push(check('T11i: threads in the shear planes: 0.577 x 4 Ar Sp / 1.5 = 45.9 kip', 0.577 * 4 * (Ar / (IN * IN)) * 85 / 1.5, th.modes.find(m => m.id === 'boltShear').Fmax / KIP, 1e-6));
+        tests.push(flag('T11j: with threads in the planes the bolts become the limit (45.9 kip)', th.limiting.id === 'boltShear', 'boltShear', th.limiting.id));
+    }
+
     // Verdicts
     {
         const at = (F) => solveShear({ ...spec, load: { mode: 'joint', F } }).r;

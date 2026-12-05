@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta name="google-site-verification" content="IsonpLQAguEXEzaXseWH8GDbOLo6xvF0BJBOlMVcE4A" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- EDIT 1 - SEO -->
+    <title>Joint Stiffness Calculator | EngSim</title>
+    <meta name="description" content="Stiffness of a bolted joint: bolt stiffness, member stiffness by pressure cones with several layers and an exponential-fit comparison, the joint constant C and how the grip changes them. Free." />
+
+    <!-- EDIT 2 - OG tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Joint Stiffness Calculator | EngSim" />
+    <meta property="og:description" content="Stiffness of a bolted joint: bolt stiffness, member stiffness by pressure cones with several layers and an exponential-fit comparison, the joint constant C and how the grip changes them. Free." />
+    <meta property="og:url" content="https://engsimapp.com/simulators/joint-stiffness/" />
+    <meta property="og:site_name" content="EngSim" />
+    <!-- <meta property="og:image" content="https://engsimapp.com/assets/img/og/joint-stiffness.jpg" /> -->
+
+    <!-- <meta name="twitter:card" content="summary_large_image" /> -->
+    <!-- <meta name="twitter:title" content="Joint Stiffness Calculator | EngSim" /> -->
+    <!-- <meta name="twitter:description" content="Stiffness of a bolted joint: bolt stiffness, member stiffness by pressure cones with several layers and an exponential-fit comparison, the joint constant C and how the grip changes them. Free." /> -->
+    <!-- <meta name="twitter:image" content="https://engsimapp.com/assets/img/og/joint-stiffness.jpg" /> -->
+
+    <link rel="canonical" href="https://engsimapp.com/simulators/joint-stiffness/" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Shared platform styles -->
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/platform.css" />
+    <link rel="stylesheet" href="../../assets/css/simulator.css" />
+    <link rel="stylesheet" href="../../assets/css/cookie-consent.css" />
+
+    <!-- EDIT 3 - Styles shared by the whole fasteners family -->
+    <link rel="stylesheet" href="../../assets/css/fasteners.css" />
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TBVL4LVC');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBVL4LVC"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="page-wrapper">
+
+        <!-- Nav injected by platform.js - DO NOT EDIT -->
+        <div id="nav-placeholder"></div>
+
+        <main class="page-main" id="main-content">
+
+            <!-- EDIT 5 - Hero -->
+            <section class="sim-hero" aria-labelledby="sim-title">
+                <div class="container">
+                    <nav aria-label="Breadcrumb">
+                        <ol class="sim-hero__breadcrumb">
+                            <li><a href="../../">Home</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li><a href="../">Simulators</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li>Joint Stiffness</li>
+                        </ol>
+                    </nav>
+
+                    <span class="sim-hero__category">Mechanics &amp; Structures</span>
+
+                    <h1 class="sim-hero__title" id="sim-title">Joint Stiffness Calculator</h1>
+
+                    <p class="sim-hero__subtitle">
+                        Stiffness of the bolt and of the clamped members with pressure cones and several layers, the joint
+                        constant C, and how the grip changes them.
+                    </p>
+
+                    <div class="sim-hero__tags">
+                        <span class="sim-hero__tag">Joint stiffness</span>
+                        <span class="sim-hero__tag">Pressure cones</span>
+                        <span class="sim-hero__tag">Bolts</span>
+                        <span class="sim-hero__tag">Joint constant</span>
+                        <span class="sim-hero__tag">Grip</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDIT 6 - Two-panel layout -->
+            <section class="sim-body">
+                <div class="container">
+
+                    <div class="sim-error" id="sim-error" role="alert" aria-live="polite"></div>
+                    <div id="selftest-banner" class="is-hidden" role="status"></div>
+
+                    <div class="sim-layout" style="--sim-sidebar-width: 340px;">
+
+                        <!-- EDIT 7 - LEFT PANEL: inputs -->
+                        <aside aria-label="Input parameters">
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4H7z" /><path d="M10 8v12h4V8" /></svg>
+                                        Bolt
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <button type="button" id="btn-example" class="btn-secondary fx-block-btn">Load example</button>
+
+                                    <div class="sim-field">
+                                    <label for="select-system" class="sim-label">Units</label>
+                                    <select id="select-system" class="sim-select"><option value="SI">SI (mm, MN/m, GPa)</option><option value="US">US customary (in, Mlbf/in, Mpsi)</option></select>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="select-joint-type" class="sim-label">Joint type</label>
+                                    <select id="select-joint-type" class="sim-select"><option value="through">Through bolt with nut</option><option value="cap">Cap screw (tapped member)</option></select>
+                                </div>
+
+                                    <p class="sim-section-label">Bolt size</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt size source">
+                                        <button type="button" id="btn-bolt-preset" class="is-active" aria-pressed="true">Standard size</button>
+                                        <button type="button" id="btn-bolt-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="bolt-preset">
+                                        <div class="sim-field">
+                                    <label for="select-series" class="sim-label">Thread series</label>
+                                    <select id="select-series" class="sim-select"></select>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="select-size" class="sim-label">Size</label>
+                                    <select id="select-size" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="bolt-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="select-form" class="sim-label">Thread form</label>
+                                    <select id="select-form" class="sim-select"><option value="metric">Metric</option><option value="unified">Unified</option></select>
+                                </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-d" class="sim-label">Major diameter <span class="sim-label-hint">d</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-d" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-p" class="sim-label">Pitch <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-p" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                    </div>
+                                    <p class="sim-hint" id="bolt-readout"></p>
+
+                                    <!-- The bolt class does not change a stiffness. The shared form needs these controls, so they stay hidden. -->
+                                    <div hidden aria-hidden="true">
+                                        <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt class source">
+                                        <button type="button" id="btn-grade-preset" class="is-active" aria-pressed="true">Standard class</button>
+                                        <button type="button" id="btn-grade-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                        <div id="grade-preset">
+                                            <div class="sim-field">
+                                    <label for="select-grade" class="sim-label">Class</label>
+                                    <select id="select-grade" class="sim-select"></select>
+                                </div>
+                                        </div>
+                                        <div id="grade-manual" class="is-hidden">
+                                            <div class="sim-field">
+                                    <label for="input-sp" class="sim-label">Proof strength <span class="sim-label-hint">Sp</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sp" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <p class="sim-hint" id="grade-readout"></p>
+                                    </div>
+
+                                    <p class="sim-section-label">Length and modulus</p>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-L" class="sim-label">Bolt length <span class="sim-label-hint">L</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-L" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-eb" class="sim-label">Bolt modulus <span class="sim-label-hint">E</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-eb" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint">Length under the head. Steel is typically 200 to 210 GPa (29 to 30 Mpsi).</p>
+                                    <label class="fx-check" for="check-lt-auto">
+                                        <input type="checkbox" id="check-lt-auto" checked />
+                                        Standard thread length
+                                    </label>
+                                    <div class="sim-field">
+                                    <label for="input-lt" class="sim-label">Thread length <span class="sim-label-hint">LT</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-lt" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 2 8 12 13 22 8 12 3" /><polyline points="2 13 12 18 22 13" /><polyline points="2 18 12 23 22 18" /></svg>
+                                        Clamped members
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div id="layer-list" class="fx-custom-table"></div>
+                                    <button type="button" id="btn-add-layer" class="btn-secondary fx-block-btn">Add layer</button>
+                                    <p class="sim-hint" id="layer-hint"></p>
+                                    <p class="sim-hint">Modulus is typically 190 to 210 GPa for steel, 65 to 75 GPa for aluminum and 90 to 120 GPa for cast iron.</p>
+
+                                    <div class="sim-field">
+                                    <label for="input-dw" class="sim-label">Washer-face diameter <span class="sim-label-hint">dw</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-dw" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                    <p class="sim-hint">Where the cone starts on each face. Leave it empty to use 1.5 d, the usual value for a hex head and a standard washer.</p>
+                                </div>
+
+                                    <p class="sim-section-label">Exponential fit (optional)</p>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-a" class="sim-label">Constant <span class="sim-label-hint">A</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-a" class="sim-input" min="0" step="0.0001" />
+                                        
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-b" class="sim-label">Constant <span class="sim-label-hint">B</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-b" class="sim-input" min="0" step="0.0001" />
+                                        
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint">Type both to compare with the frusta. Typical values are about 0.78 to 0.80 for A and 0.61 to 0.64 for B, for one material.</p>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+
+                        </aside>
+                        <!-- /Left panel -->
+
+                        <!-- EDIT 7 continued - RIGHT PANEL: results -->
+                        <div>
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                                        Results
+                                    </span>
+                                    <span class="sim-panel__badge">Real-time</span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div id="verdict-banner" class="status-banner is-hidden" role="status">
+                                        <span class="status-banner__title"></span>
+                                        <span class="status-banner__message"></span>
+                                    </div>
+
+                                    <div id="warnings-box" class="status-banner status-banner--warning fx-warnings is-hidden" role="status">
+                                        <span class="status-banner__title">Check these values</span>
+                                        <ul id="warnings-list"></ul>
+                                    </div>
+
+                                    <!-- Joint section -->
+                                    <div class="sim-chart-wrap">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">The joint and its pressure cones</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-joint" class="fx-canvas fx-canvas--joint" role="img"
+                                            aria-label="Section through the bolt with the clamped layers, the pressure cones, the unthreaded and threaded parts of the bolt and the grip"></canvas>
+                                    </div>
+
+                                    <p class="sim-section-label">Stiffness</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Bolt kb</div>
+                                            <div class="sim-result-value" id="out-kb">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stiffness">MN/m</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Members km</div>
+                                            <div class="sim-result-value" id="out-km">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stiffness">MN/m</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Joint constant C</div>
+                                            <div class="sim-result-value" id="out-c">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Members take</div>
+                                            <div class="sim-result-value" id="out-cm">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Exponential fit</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Members km (fit)</div>
+                                            <div class="sim-result-value" id="out-kmexp">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stiffness">MN/m</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">C (fit)</div>
+                                            <div class="sim-result-value" id="out-cexp">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Fit vs frusta</div>
+                                            <div class="sim-result-value" id="out-diff">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Grip and bolt</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Grip l</div>
+                                            <div class="sim-result-value" id="out-grip">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">d / l</div>
+                                            <div class="sim-result-value" id="out-dl">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Shank in grip ld</div>
+                                            <div class="sim-result-value" id="out-ld">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Thread in grip lt</div>
+                                            <div class="sim-result-value" id="out-lt">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">The frusta of the members</p>
+                                    <div class="fx-table-wrap fx-table-wrap--modes">
+                                        <table class="result-table" id="frusta-table">
+                                            <thead>
+                                                <tr><th>Layer</th><th>Cone</th><th>D</th><th>t</th><th>k</th></tr>
+                                            </thead>
+                                            <tbody id="frusta-rows"></tbody>
+                                        </table>
+                                    </div>
+                                    <p class="sim-hint" id="frusta-units"></p>
+
+                                    <!-- Stiffness against the grip -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Stiffness against the grip</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-k" class="fx-canvas fx-canvas--curve" role="img"
+                                            aria-label="Stiffness of the bolt and of the members against the ratio of grip to diameter"></canvas>
+                                        <p class="sim-hint" style="margin-top: var(--space-sm);">Every layer is scaled together, and the bolt keeps the same proportion of shank and thread in the grip. The dots mark this joint.</p>
+                                    </div>
+
+                                    <!-- C against the grip -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Joint constant against the grip</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-c" class="fx-canvas fx-canvas--curve" role="img"
+                                            aria-label="Joint constant C against the ratio of grip to diameter"></canvas>
+                                        <p class="sim-hint" style="margin-top: var(--space-sm);">A longer grip lowers C: the members take a larger share of the external load.</p>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                        </div>
+
+                        <!-- /Right panel -->
+
+                    </div><!-- /sim-layout -->
+                </div><!-- /container -->
+            </section>
+
+            <!-- AD SLOT 1 -->
+            <!-- AD-SLOT HIDDEN
+            <div class="container">
+                <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">
+                    <ins class="adsbygoogle" ... ></ins>
+                    Advertisement
+                </div>
+            </div>
+            -->
+
+            <!-- EDIT 8 - Educational content -->
+            <div class="container container--narrow">
+                <div class="edu-content">
+
+                    <section class="edu-section" id="about" aria-labelledby="h-about">
+                        <h2 id="h-about">About This Simulator</h2>
+                        <p>
+                            When a bolt clamps a joint, the bolt stretches and the members are compressed, and each behaves as a spring.
+                            How a tension load splits between the bolt and the members depends on the stiffness of both. This simulator
+                            finds the stiffness of the bolt, the stiffness of the clamped members and the joint constant C that results.
+                        </p>
+                        <p>
+                            The members are modeled with hollow pressure cones that start at the washer face and spread through the grip.
+                            You can describe up to six layers, each with its own thickness and modulus, so plates, washers and soft layers
+                            are all part of the calculation. For one material the result is compared with a simple exponential fit.
+                        </p>
+                        <p>
+                            The last two charts show how the stiffness and C change with the grip, which is the best way to see why long
+                            grips are good for fatigue.
+                        </p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="how-to-use" aria-labelledby="h-howto">
+                        <h2 id="h-howto">How to Use</h2>
+                        <ol>
+                            <li><strong>Choose the joint type.</strong> A through bolt has a nut. A cap screw is threaded into the last member.</li>
+                            <li><strong>Pick the bolt.</strong> Choose its size, its length under the head and its modulus. The thread length is the standard one unless you uncheck the box.</li>
+                            <li><strong>Describe the layers.</strong> List them from the head to the nut. Enter the thickness and the modulus of each, and add a thin layer for every washer.</li>
+                            <li><strong>Check the washer face.</strong> Leave it empty to use 1.5 d, or type the real diameter.</li>
+                            <li><strong>Compare with the fit.</strong> For one material, type A and B to see the exponential fit next to the frusta.</li>
+                            <li><strong>Read C and the charts.</strong> The banner gives the share of an external load that the bolt takes, and the charts show the effect of the grip.</li>
+                        </ol>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="results" aria-labelledby="h-results">
+                        <h2 id="h-results">Understanding the Results</h2>
+
+                        <h3>Bolt stiffness</h3>
+                        <p>The part of the grip that is unthreaded shank and the part that is threaded act as springs in series. The shank uses the full cross-section of the bolt and the threaded part uses the tensile-stress area, so a bolt with more thread in the grip is softer.</p>
+
+                        <h3>Member stiffness</h3>
+                        <p>Each frustum of the pressure cone has its own stiffness, and the frusta act in series, so the softest part has the most effect. The table lists them with their small-end diameter and thickness.</p>
+
+                        <h3>The joint constant</h3>
+                        <p>C = kb / (kb + km). With a tension load P, the bolt takes C&middot;P and the members take (1 &minus; C)&middot;P. Together with the preload this gives the load on the bolt and the force that remains between the members.</p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="faq" aria-labelledby="h-faq">
+                        <h2 id="h-faq">Frequently Asked Questions</h2>
+                        <div class="edu-faq">
+
+                            <details class="edu-faq-item">
+                                <summary>What are the stiffness of the bolt and the stiffness of the members?</summary>
+                                <div class="edu-faq-answer">Both are spring rates: the force needed per unit of deflection. When the nut is tightened the bolt stretches and the clamped members are compressed. The bolt is modeled as two springs in series, the unthreaded shank and the threaded part inside the grip. The members act as compression springs in series, one for every layer and every part of the pressure cone that crosses it.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Why is the grip of a cap screw different from that of a through bolt?</summary>
+                                <div class="edu-faq-answer">With a nut the whole thickness between the head and the nut is clamped, so the grip is the sum of the layers. A cap screw is threaded into the last member, and the clamped region ends somewhere inside it. The usual rule takes the grip as the thickness above the last member plus half of the last member, or plus half of the bolt diameter when that member is thicker than the diameter.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What is the joint constant C and why does it matter?</summary>
+                                <div class="edu-faq-answer">C is the stiffness of the bolt divided by the sum of the stiffnesses of the bolt and the members. It is the fraction of an external tension load that the bolt carries; the members carry the rest. A low C means the bolt sees only a small part of the load, which matters a lot in fatigue. A longer grip makes the members softer and the bolt softer too, and in typical joints the members still take most of the external load.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the pressure cones and why 30 degrees?</summary>
+                                <div class="edu-faq-answer">Under the head and the nut the clamping force spreads out through the material inside a cone. The simulator replaces the real, complicated pressure distribution by hollow cones with a fixed half apex angle of 30 degrees, which agrees well with finite-element results for common materials. The cones start at the washer-face diameter on each face and meet at the mid-plane of the grip. Each layer cuts the cones into frusta, whose stiffness comes from integrating the cone.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>When can I use the exponential fit and when the frusta?</summary>
+                                <div class="edu-faq-answer">The exponential fit gives the member stiffness as E d A exp(B d / l) and was obtained for members of one material and a standard washer face of about 1.5 d. It is a quick check. The frusta method is the base: it works for any washer-face diameter and for layers of different moduli, so use it when the layers differ. The simulator computes the fit only when you type A and B and every layer inside the grip has the same modulus.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What happens when one layer is soft?</summary>
+                                <div class="edu-faq-answer">Because the layers act in series, the softest layer dominates the stiffness of the members. A thin soft layer, such as a gasket or a thick coating, lowers km a lot and raises C. You can see it by adding a layer with a low modulus and watching the frusta table and the curves.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the limitations of this simulator?</summary>
+                                <div class="edu-faq-answer">The pressure cone is a model: real pressure distributions depend on the washer, the surface finish and the geometry of the flange. Holes, joint surfaces that are not flat, the stiffness of the nut threads and the stiffening of the cone by large flanges are not included. The calculated stiffness values are estimates, not measurements.</div>
+                            </details>
+
+                        </div>
+                    </section>
+
+                    <!-- AD SLOT 2 -->
+                    <!-- AD-SLOT HIDDEN
+                    <div class="ad-slot ad-slot--leaderboard" style="margin-top: 40px;" aria-label="Advertisement">
+                        Advertisement
+                    </div>
+                    -->
+
+
+                </div><!-- /edu-content -->
+            </div><!-- /container -->
+
+        </main>
+
+        <!-- Footer injected by platform.js - DO NOT EDIT -->
+        <div id="footer-placeholder"></div>
+
+    </div><!-- /page-wrapper -->
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Joint Stiffness Calculator",
+  "description": "Stiffness of a bolted joint: bolt stiffness, member stiffness by pressure cones with several layers and an exponential-fit comparison, the joint constant C and how the grip changes them. Free.",
+  "url": "https://engsimapp.com/simulators/joint-stiffness/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EngSim",
+    "url": "https://engsimapp.com/"
+  }
+}
+</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the stiffness of the bolt and the stiffness of the members?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both are spring rates: the force needed per unit of deflection. When the nut is tightened the bolt stretches and the clamped members are compressed. The bolt is modeled as two springs in series, the unthreaded shank and the threaded part inside the grip. The members act as compression springs in series, one for every layer and every part of the pressure cone that crosses it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the grip of a cap screw different from that of a through bolt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With a nut the whole thickness between the head and the nut is clamped, so the grip is the sum of the layers. A cap screw is threaded into the last member, and the clamped region ends somewhere inside it. The usual rule takes the grip as the thickness above the last member plus half of the last member, or plus half of the bolt diameter when that member is thicker than the diameter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the joint constant C and why does it matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C is the stiffness of the bolt divided by the sum of the stiffnesses of the bolt and the members. It is the fraction of an external tension load that the bolt carries; the members carry the rest. A low C means the bolt sees only a small part of the load, which matters a lot in fatigue. A longer grip makes the members softer and the bolt softer too, and in typical joints the members still take most of the external load."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the pressure cones and why 30 degrees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the head and the nut the clamping force spreads out through the material inside a cone. The simulator replaces the real, complicated pressure distribution by hollow cones with a fixed half apex angle of 30 degrees, which agrees well with finite-element results for common materials. The cones start at the washer-face diameter on each face and meet at the mid-plane of the grip. Each layer cuts the cones into frusta, whose stiffness comes from integrating the cone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When can I use the exponential fit and when the frusta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The exponential fit gives the member stiffness as E d A exp(B d / l) and was obtained for members of one material and a standard washer face of about 1.5 d. It is a quick check. The frusta method is the base: it works for any washer-face diameter and for layers of different moduli, so use it when the layers differ. The simulator computes the fit only when you type A and B and every layer inside the grip has the same modulus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when one layer is soft?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the layers act in series, the softest layer dominates the stiffness of the members. A thin soft layer, such as a gasket or a thick coating, lowers km a lot and raises C. You can see it by adding a layer with a low modulus and watching the frusta table and the curves."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limitations of this simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The pressure cone is a model: real pressure distributions depend on the washer, the surface finish and the geometry of the flange. Holes, joint surfaces that are not flat, the stiffness of the nut threads and the stiffening of the cone by large flanges are not included. The calculated stiffness values are estimates, not measurements."
+      }
+    }
+  ]
+}
+</script>
+
+    <script src="../../assets/js/platform.js"></script>
+    <script type="module" src="./js/simulator.js"></script>
+
+    <script src="../../assets/js/cookie-consent.js" defer></script>
+</body>
+
+</html>

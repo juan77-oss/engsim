@@ -47,6 +47,7 @@ EngSim is a collection of interactive calculators and diagram tools built for en
 - [Bolted Joint Fatigue](https://engsimapp.com/simulators/bolt-joint-fatigue/): Check a preloaded bolted joint under a fluctuating load: alternating and mean stress, Goodman, Gerber, ASME-elliptic and Langer factors, and the effect of preload, with an interactive stress diagram.
 - [Eccentric Bolt Group](https://engsimapp.com/simulators/eccentric-bolt-group/): Find the primary and secondary shear on every bolt of a group under an eccentric load, the resultant, the critical bolt and its shear and bearing stress, with a draggable load point.
 - [Shear Joint](https://engsimapp.com/simulators/shear-joint/): Check a bolted joint loaded in shear: bolt shear, bolt and member bearing, net tension and edge tear-out, the failure mode that limits the load and the maximum load for a design factor, with a joint sketch and a sweep chart.
+- [Joint Stiffness](https://engsimapp.com/simulators/joint-stiffness/): Find the stiffness of a bolt and of the clamped members with pressure cones and several layers, compare with an exponential fit, get the joint constant C and see how the grip changes them.
 
 ## Electrical Engineering
 
