@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta name="google-site-verification" content="IsonpLQAguEXEzaXseWH8GDbOLo6xvF0BJBOlMVcE4A" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- EDIT 1 - SEO -->
+    <title>Bolt Preload and Tightening Torque Calculator | EngSim</title>
+    <meta name="description" content="Find the preload of a bolt from its proof load and the wrench torque that develops it, or the preload that a given torque develops, with the simple torque-coefficient method and the detailed thread and collar friction method. Free." />
+
+    <!-- EDIT 2 - OG tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bolt Preload and Tightening Torque Calculator | EngSim" />
+    <meta property="og:description" content="Find the preload of a bolt from its proof load and the wrench torque that develops it, or the preload that a given torque develops, with the simple torque-coefficient method and the detailed thread and collar friction method. Free." />
+    <meta property="og:url" content="https://engsimapp.com/simulators/preload-torque/" />
+    <meta property="og:site_name" content="EngSim" />
+    <!-- <meta property="og:image" content="https://engsimapp.com/assets/img/og/preload-torque.jpg" /> -->
+
+    <!-- <meta name="twitter:card" content="summary_large_image" /> -->
+    <!-- <meta name="twitter:title" content="Bolt Preload and Tightening Torque Calculator | EngSim" /> -->
+    <!-- <meta name="twitter:description" content="Find the preload of a bolt from its proof load and the wrench torque that develops it, or the preload that a given torque develops, with the simple torque-coefficient method and the detailed thread and collar friction method. Free." /> -->
+    <!-- <meta name="twitter:image" content="https://engsimapp.com/assets/img/og/preload-torque.jpg" /> -->
+
+    <link rel="canonical" href="https://engsimapp.com/simulators/preload-torque/" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Shared platform styles -->
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/platform.css" />
+    <link rel="stylesheet" href="../../assets/css/simulator.css" />
+    <link rel="stylesheet" href="../../assets/css/cookie-consent.css" />
+
+    <!-- EDIT 3 - Styles shared by the whole fasteners family -->
+    <link rel="stylesheet" href="../../assets/css/fasteners.css" />
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TBVL4LVC');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBVL4LVC"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="page-wrapper">
+
+        <!-- Nav injected by platform.js - DO NOT EDIT -->
+        <div id="nav-placeholder"></div>
+
+        <main class="page-main" id="main-content">
+
+            <!-- EDIT 5 - Hero -->
+            <section class="sim-hero" aria-labelledby="sim-title">
+                <div class="container">
+                    <nav aria-label="Breadcrumb">
+                        <ol class="sim-hero__breadcrumb">
+                            <li><a href="../../">Home</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li><a href="../">Simulators</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li>Preload and Tightening Torque</li>
+                        </ol>
+                    </nav>
+
+                    <span class="sim-hero__category">Mechanics &amp; Structures</span>
+
+                    <h1 class="sim-hero__title" id="sim-title">Bolt Preload and Tightening Torque Calculator</h1>
+
+                    <p class="sim-hero__subtitle">
+                        Preload of a bolt from its proof load and the wrench torque that develops it, by the simple
+                        coefficient and by the detailed thread and collar friction, with the effect of the scatter of K.
+                    </p>
+
+                    <div class="sim-hero__tags">
+                        <span class="sim-hero__tag">Preload</span>
+                        <span class="sim-hero__tag">Tightening torque</span>
+                        <span class="sim-hero__tag">Torque coefficient</span>
+                        <span class="sim-hero__tag">Bolts</span>
+                        <span class="sim-hero__tag">Friction</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDIT 6 - Two-panel layout -->
+            <section class="sim-body">
+                <div class="container">
+
+                    <div class="sim-error" id="sim-error" role="alert" aria-live="polite"></div>
+                    <div id="selftest-banner" class="is-hidden" role="status"></div>
+
+                    <div class="sim-layout" style="--sim-sidebar-width: 340px;">
+
+                        <!-- EDIT 7 - LEFT PANEL: inputs -->
+                        <aside aria-label="Input parameters">
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4H7z" /><path d="M10 8v12h4V8" /></svg>
+                                        Bolt
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <button type="button" id="btn-example" class="btn-secondary fx-block-btn">Load example</button>
+
+                                    <div class="sim-field">
+                                    <label for="select-system" class="sim-label">Units</label>
+                                    <select id="select-system" class="sim-select"><option value="SI">SI (mm, kN, MPa, N&middot;m)</option><option value="US">US customary (in, kip, ksi, lbf&middot;in)</option></select>
+                                </div>
+
+                                    <p class="sim-section-label">Bolt size</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt size source">
+                                        <button type="button" id="btn-bolt-preset" class="is-active" aria-pressed="true">Standard size</button>
+                                        <button type="button" id="btn-bolt-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="bolt-preset">
+                                        <div class="sim-field">
+                                    <label for="select-series" class="sim-label">Thread series</label>
+                                    <select id="select-series" class="sim-select"></select>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="select-size" class="sim-label">Size</label>
+                                    <select id="select-size" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="bolt-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="select-form" class="sim-label">Thread form</label>
+                                    <select id="select-form" class="sim-select"><option value="metric">Metric</option><option value="unified">Unified</option></select>
+                                </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-d" class="sim-label">Major diameter <span class="sim-label-hint">d</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-d" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-p" class="sim-label">Pitch <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-p" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                    </div>
+                                    <p class="sim-hint" id="bolt-readout"></p>
+
+                                    <p class="sim-section-label">Bolt class</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt class source">
+                                        <button type="button" id="btn-grade-preset" class="is-active" aria-pressed="true">Standard class</button>
+                                        <button type="button" id="btn-grade-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="grade-preset">
+                                        <div class="sim-field">
+                                    <label for="select-grade" class="sim-label">Class</label>
+                                    <select id="select-grade" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="grade-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-sp" class="sim-label">Proof strength <span class="sim-label-hint">Sp</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sp" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="grade-readout"></p>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z" /></svg>
+                                        Tightening
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-field">
+                                    <label for="select-direction" class="sim-label">What do you want to find?</label>
+                                    <select id="select-direction" class="sim-select"><option value="preload">The torque for a preload</option><option value="torque">The preload for a torque</option></select>
+                                </div>
+
+                                    <div id="wrap-preload-block">
+                                        <div class="sim-field">
+                                    <label for="select-preload" class="sim-label">Preload</label>
+                                    <select id="select-preload" class="sim-select"><option value="reusable">Reusable joint: 75% of the proof load</option><option value="permanent">Permanent joint: 90% of the proof load</option><option value="manual">Type the preload</option></select>
+                                </div>
+                                        <div id="preload-manual" class="is-hidden">
+                                            <div class="sim-field">
+                                    <label for="input-fi" class="sim-label">Preload <span class="sim-label-hint">Fi</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-fi" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <p class="sim-hint" id="preload-readout"></p>
+                                    </div>
+
+                                    <div class="sim-field">
+                                    <label for="input-wrench" class="sim-label">Wrench torque <span class="sim-label-hint">T</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-wrench" class="sim-input" min="0" step="any" data-kind="torque" />
+                                        <span class="sim-unit js-unit-torque">N&middot;m</span>
+                                    </div>
+                                    <p class="sim-hint">The torque you apply with the wrench.</p>
+                                </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18" /><path d="M6 17l3-8 3 5 3-9 3 12" /></svg>
+                                        Friction
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <p class="sim-section-label">Simple method</p>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-kcoef" class="sim-label">Torque coefficient <span class="sim-label-hint">K</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-kcoef" class="sim-input" min="0" step="0.01" />
+                                        
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-spread" class="sim-label">Scatter of K <span class="sim-label-hint">&plusmn;%</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-spread" class="sim-input" min="0" step="1" />
+                                        
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint">K is typically 0.09 to 0.30 according to the coating and the lubrication, and 0.2 when the condition is not known. The scatter is optional: it shows the range of preloads that one torque gives.</p>
+
+                                    <p class="sim-section-label">Detailed method</p>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-fthread" class="sim-label">Thread friction <span class="sim-label-hint">f</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-fthread" class="sim-input" min="0" step="0.01" />
+                                        
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-fcollar" class="sim-label">Collar friction <span class="sim-label-hint">fc</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-fcollar" class="sim-input" min="0" step="0.01" />
+                                        
+                                    </div>
+                                </div>
+                                    </div>
+                                    <div class="sim-field">
+                                    <label for="input-dcollar" class="sim-label">Collar diameter <span class="sim-label-hint">dc</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-dcollar" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                    <p class="sim-hint">Mean diameter of the friction surface under the head or nut. Empty means 1.25 d.</p>
+                                </div>
+                                    <p class="sim-hint">Friction coefficients are typically 0.10 to 0.20, and 0.15 is a common value when the condition is not known.</p>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+
+                        </aside>
+                        <!-- /Left panel -->
+
+                        <!-- EDIT 7 continued - RIGHT PANEL: results -->
+                        <div>
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                                        Results
+                                    </span>
+                                    <span class="sim-panel__badge">Real-time</span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div id="verdict-banner" class="status-banner is-hidden" role="status">
+                                        <span class="status-banner__title"></span>
+                                        <span class="status-banner__message"></span>
+                                    </div>
+
+                                    <div id="warnings-box" class="status-banner status-banner--warning fx-warnings is-hidden" role="status">
+                                        <span class="status-banner__title">Check these values</span>
+                                        <ul id="warnings-list"></ul>
+                                    </div>
+
+                                    <!-- Gauge -->
+                                    <div class="sim-chart-wrap">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Preload against the proof load</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-gauge" class="fx-canvas fx-canvas--gauge" role="img"
+                                            aria-label="Gauge of the preload as a share of the proof load, with the zone that may loosen, the recommended zone and the zone above the proof load"></canvas>
+                                    </div>
+
+                                    <p class="sim-section-label">Preload</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Preload Fi</div>
+                                            <div class="sim-result-value" id="out-fi">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Fi / Fp</div>
+                                            <div class="sim-result-value" id="out-firatio">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Proof load Fp</div>
+                                            <div class="sim-result-value" id="out-fp">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Preload stress</div>
+                                            <div class="sim-result-value" id="out-sigma">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card" id="wrap-fid">
+                                            <div class="sim-result-label">Preload (detailed)</div>
+                                            <div class="sim-result-value" id="out-fid">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Torque</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent" id="wrap-ts">
+                                            <div class="sim-result-label">Torque, simple</div>
+                                            <div class="sim-result-value" id="out-ts">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-torque">N&middot;m</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent" id="wrap-td">
+                                            <div class="sim-result-label">Torque, detailed</div>
+                                            <div class="sim-result-value" id="out-td">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-torque">N&middot;m</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent" id="wrap-tw">
+                                            <div class="sim-result-label">Wrench torque</div>
+                                            <div class="sim-result-value" id="out-tw">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-torque">N&middot;m</div>
+                                        </div>
+                                        <div class="sim-result-card" id="wrap-diff">
+                                            <div class="sim-result-label">Detailed vs simple</div>
+                                            <div class="sim-result-value" id="out-diff">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Effective K</div>
+                                            <div class="sim-result-value" id="out-keff">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <div id="wrap-spread" class="is-hidden">
+                                        <p class="sim-section-label">With the scatter of K</p>
+                                        <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Lowest preload</div>
+                                            <div class="sim-result-value" id="out-filow">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Highest preload</div>
+                                            <div class="sim-result-value" id="out-fihigh">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Thread</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Mean diameter dm</div>
+                                            <div class="sim-result-value" id="out-dm">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Root diameter dr</div>
+                                            <div class="sim-result-value" id="out-dr">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Lead angle</div>
+                                            <div class="sim-result-value" id="out-lambda">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Collar diameter dc</div>
+                                            <div class="sim-result-value" id="out-dc">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Torque against preload -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Torque against preload</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-chart" class="fx-canvas fx-canvas--curve" role="img"
+                                            aria-label="Torque against preload for the simple and the detailed methods, with the scatter band, the proof load and the recommended zone"></canvas>
+                                        <p class="sim-hint" style="margin-top: var(--space-sm);">The torque is a straight line of the preload. A wider scatter of K widens the band, and with it the range of preloads that one torque can give.</p>
+                                    </div>
+
+                                    <!-- Split of the torque -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Where the torque goes</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-split" class="fx-canvas fx-canvas--split" role="img"
+                                            aria-label="Stacked bar with the share of the detailed torque that stretches the bolt, overcomes the thread friction and overcomes the collar friction"></canvas>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                        </div>
+
+                        <!-- /Right panel -->
+
+                    </div><!-- /sim-layout -->
+                </div><!-- /container -->
+            </section>
+
+            <!-- AD SLOT 1 -->
+            <!-- AD-SLOT HIDDEN
+            <div class="container">
+                <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">
+                    <ins class="adsbygoogle" ... ></ins>
+                    Advertisement
+                </div>
+            </div>
+            -->
+
+            <!-- EDIT 8 - Educational content -->
+            <div class="container container--narrow">
+                <div class="edu-content">
+
+                    <section class="edu-section" id="about" aria-labelledby="h-about">
+                        <h2 id="h-about">About This Simulator</h2>
+                        <p>
+                            A bolted joint works because the bolt is tightened to a preload that clamps the members together. You cannot
+                            measure that preload directly in most assemblies, so it is set through the wrench torque. This simulator
+                            finds the preload that suits a bolt, the torque that develops it, and the preload that a given torque develops.
+                        </p>
+                        <p>
+                            It uses two methods. The simple one multiplies the preload and the diameter by a torque coefficient K that you
+                            type. The detailed one adds the thread torque and the collar friction from the geometry of the thread and the
+                            friction coefficients, and shows how little of the torque actually stretches the bolt.
+                        </p>
+                        <p>
+                            The scatter field shows why the torque is a poor way to control the preload: a small spread in the friction
+                            gives a wide range of preloads.
+                        </p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="how-to-use" aria-labelledby="h-howto">
+                        <h2 id="h-howto">How to Use</h2>
+                        <ol>
+                            <li><strong>Pick the bolt.</strong> Choose its size and class. The proof load is the proof strength times the tensile-stress area.</li>
+                            <li><strong>Choose what to find.</strong> The torque for a preload, or the preload for a torque.</li>
+                            <li><strong>Set the preload.</strong> Use 75% of the proof load for reusable joints, 90% for permanent ones, or type it.</li>
+                            <li><strong>Enter the friction.</strong> Type K for the simple method, and the thread and collar friction for the detailed one.</li>
+                            <li><strong>Try the scatter.</strong> Enter a percentage to see the range of preloads that one torque gives.</li>
+                            <li><strong>Read the results.</strong> The gauge shows where the preload falls, the cards give the torques and the last chart shows where the torque goes.</li>
+                        </ol>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="results" aria-labelledby="h-results">
+                        <h2 id="h-results">Understanding the Results</h2>
+
+                        <h3>The preload</h3>
+                        <p>The proof load Fp is the largest load the bolt carries without a permanent set. The preload is a share of it. The gauge colors the zone below 60% where the joint may loosen, the recommended zone from 75% to 90%, and the zone above the proof load.</p>
+
+                        <h3>The torque</h3>
+                        <p>The simple torque is K&middot;Fi&middot;d. The detailed torque is the sum of three parts: the part that stretches the bolt, the extra torque that the thread friction needs and the friction under the head or nut. The effective K is the detailed torque divided by Fi&middot;d.</p>
+
+                        <h3>The scatter</h3>
+                        <p>If K can be 25% higher or lower than the value you typed, a bolt tightened to the same torque can end up with a preload anywhere between the lowest and the highest values shown.</p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="faq" aria-labelledby="h-faq">
+                        <h2 id="h-faq">Frequently Asked Questions</h2>
+                        <div class="edu-faq">
+
+                            <details class="edu-faq-item">
+                                <summary>What preload should I use for a bolt?</summary>
+                                <div class="edu-faq-answer">A common rule is about 75% of the proof load for a joint that is taken apart and put together again, and about 90% for a permanent joint. The proof load is the proof strength of the bolt class times its tensile-stress area. A preload below about 60% of the proof load is more likely to loosen under cyclic loads or vibration, and one above the proof load tightens the bolt into its plastic range.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What is the torque coefficient K?</summary>
+                                <div class="edu-faq-answer">K ties the wrench torque to the preload in one number: T = K Fi d. It includes the friction in the threads and under the head or nut. Its value depends on the condition of the bolt: a dry, uncoated bolt has a higher K than a lubricated one. When the condition is not known, K = 0.2 is a common choice. The simulator lets you type K, because it is not a property you can look up for sure.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>How does the detailed method work?</summary>
+                                <div class="edu-faq-answer">It adds up the torque needed in the thread and the torque lost in the friction under the head or nut. The thread part comes from unwrapping the thread into an inclined plane, with the friction multiplied by the secant of the 30-degree half angle of the thread. The collar part is the preload times the collar friction coefficient times half the collar diameter. With f and fc around 0.15 it gives a coefficient close to 0.2 for any size.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Why does most of the torque go to friction?</summary>
+                                <div class="edu-faq-answer">Only the first part, the one that stretches the bolt, does useful work, and it is a few percent of the total because the lead angle of a fastener thread is small. Almost everything else is spent overcoming friction in the thread and on the collar. That is why the same torque can give very different preloads when the lubrication changes.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Why is the torque a poor way to set the preload?</summary>
+                                <div class="edu-faq-answer">Because the friction varies a lot from bolt to bolt, even for bolts of the same lot. If K varies by plus or minus 25%, the same wrench torque gives preloads that differ by a factor of more than two. You can try it with the scatter field: the chart and the gauge show the range of preloads at one torque. When a reliable preload matters, measure the elongation of the bolt or use a method such as turn of the nut.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What is the difference between the simple and the detailed method?</summary>
+                                <div class="edu-faq-answer">The simple method needs a value of K that you choose. The detailed method needs the friction coefficients of the thread and of the collar, and computes the coefficient from the geometry. They agree when the K you type matches the friction coefficients you type. If they differ by more than a few percent, the simulator tells you.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the limitations of this simulator?</summary>
+                                <div class="edu-faq-answer">The relation between torque and preload is an estimate. The friction depends on the surfaces, the lubricant, the speed of tightening and on how many times the bolt has been used. The simulator does not include the elongation of the bolt, the relaxation of the preload with time or the torsion left in the bolt after tightening. The warnings about 60%, 75%, 90% and 100% of the proof load are general guidance, not the rules of a particular code.</div>
+                            </details>
+
+                        </div>
+                    </section>
+
+                    <!-- AD SLOT 2 -->
+                    <!-- AD-SLOT HIDDEN
+                    <div class="ad-slot ad-slot--leaderboard" style="margin-top: 40px;" aria-label="Advertisement">
+                        Advertisement
+                    </div>
+                    -->
+
+
+                </div><!-- /edu-content -->
+            </div><!-- /container -->
+
+        </main>
+
+        <!-- Footer injected by platform.js - DO NOT EDIT -->
+        <div id="footer-placeholder"></div>
+
+    </div><!-- /page-wrapper -->
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Bolt Preload and Tightening Torque Calculator",
+  "description": "Find the preload of a bolt from its proof load and the wrench torque that develops it, or the preload that a given torque develops, with the simple torque-coefficient method and the detailed thread and collar friction method. Free.",
+  "url": "https://engsimapp.com/simulators/preload-torque/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EngSim",
+    "url": "https://engsimapp.com/"
+  }
+}
+</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What preload should I use for a bolt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A common rule is about 75% of the proof load for a joint that is taken apart and put together again, and about 90% for a permanent joint. The proof load is the proof strength of the bolt class times its tensile-stress area. A preload below about 60% of the proof load is more likely to loosen under cyclic loads or vibration, and one above the proof load tightens the bolt into its plastic range."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the torque coefficient K?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "K ties the wrench torque to the preload in one number: T = K Fi d. It includes the friction in the threads and under the head or nut. Its value depends on the condition of the bolt: a dry, uncoated bolt has a higher K than a lubricated one. When the condition is not known, K = 0.2 is a common choice. The simulator lets you type K, because it is not a property you can look up for sure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the detailed method work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It adds up the torque needed in the thread and the torque lost in the friction under the head or nut. The thread part comes from unwrapping the thread into an inclined plane, with the friction multiplied by the secant of the 30-degree half angle of the thread. The collar part is the preload times the collar friction coefficient times half the collar diameter. With f and fc around 0.15 it gives a coefficient close to 0.2 for any size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does most of the torque go to friction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the first part, the one that stretches the bolt, does useful work, and it is a few percent of the total because the lead angle of a fastener thread is small. Almost everything else is spent overcoming friction in the thread and on the collar. That is why the same torque can give very different preloads when the lubrication changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the torque a poor way to set the preload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the friction varies a lot from bolt to bolt, even for bolts of the same lot. If K varies by plus or minus 25%, the same wrench torque gives preloads that differ by a factor of more than two. You can try it with the scatter field: the chart and the gauge show the range of preloads at one torque. When a reliable preload matters, measure the elongation of the bolt or use a method such as turn of the nut."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the simple and the detailed method?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The simple method needs a value of K that you choose. The detailed method needs the friction coefficients of the thread and of the collar, and computes the coefficient from the geometry. They agree when the K you type matches the friction coefficients you type. If they differ by more than a few percent, the simulator tells you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limitations of this simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The relation between torque and preload is an estimate. The friction depends on the surfaces, the lubricant, the speed of tightening and on how many times the bolt has been used. The simulator does not include the elongation of the bolt, the relaxation of the preload with time or the torsion left in the bolt after tightening. The warnings about 60%, 75%, 90% and 100% of the proof load are general guidance, not the rules of a particular code."
+      }
+    }
+  ]
+}
+</script>
+
+    <script src="../../assets/js/platform.js"></script>
+    <script type="module" src="./js/simulator.js"></script>
+
+    <script src="../../assets/js/cookie-consent.js" defer></script>
+</body>
+
+</html>
