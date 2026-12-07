@@ -315,3 +315,6 @@
 /* -- Preload and tightening torque ---------------------------------- */
 .fx-canvas--gauge { height: 200px; }
 .fx-canvas--split { height: 175px; }
+
+/* -- Gasketed joint ------------------------------------------------- */
+.fx-canvas--flange { height: clamp(330px, 92vw, 400px); }

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta name="google-site-verification" content="IsonpLQAguEXEzaXseWH8GDbOLo6xvF0BJBOlMVcE4A" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- EDIT 1 - SEO -->
+    <title>Gasketed Bolted Joint Calculator | EngSim</title>
+    <meta name="description" content="Bolted joint with a full gasket: gasket pressure at assembly and in service, load factors, separation, the number of bolts and the bolt spacing rule on the bolt circle. Free." />
+
+    <!-- EDIT 2 - OG tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gasketed Bolted Joint Calculator | EngSim" />
+    <meta property="og:description" content="Bolted joint with a full gasket: gasket pressure at assembly and in service, load factors, separation, the number of bolts and the bolt spacing rule on the bolt circle. Free." />
+    <meta property="og:url" content="https://engsimapp.com/simulators/gasketed-joint/" />
+    <meta property="og:site_name" content="EngSim" />
+    <!-- <meta property="og:image" content="https://engsimapp.com/assets/img/og/gasketed-joint.jpg" /> -->
+
+    <!-- <meta name="twitter:card" content="summary_large_image" /> -->
+    <!-- <meta name="twitter:title" content="Gasketed Bolted Joint Calculator | EngSim" /> -->
+    <!-- <meta name="twitter:description" content="Bolted joint with a full gasket: gasket pressure at assembly and in service, load factors, separation, the number of bolts and the bolt spacing rule on the bolt circle. Free." /> -->
+    <!-- <meta name="twitter:image" content="https://engsimapp.com/assets/img/og/gasketed-joint.jpg" /> -->
+
+    <link rel="canonical" href="https://engsimapp.com/simulators/gasketed-joint/" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Shared platform styles -->
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/platform.css" />
+    <link rel="stylesheet" href="../../assets/css/simulator.css" />
+    <link rel="stylesheet" href="../../assets/css/cookie-consent.css" />
+
+    <!-- EDIT 3 - Styles shared by the whole fasteners family -->
+    <link rel="stylesheet" href="../../assets/css/fasteners.css" />
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TBVL4LVC');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBVL4LVC"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="page-wrapper">
+
+        <!-- Nav injected by platform.js - DO NOT EDIT -->
+        <div id="nav-placeholder"></div>
+
+        <main class="page-main" id="main-content">
+
+            <!-- EDIT 5 - Hero -->
+            <section class="sim-hero" aria-labelledby="sim-title">
+                <div class="container">
+                    <nav aria-label="Breadcrumb">
+                        <ol class="sim-hero__breadcrumb">
+                            <li><a href="../../">Home</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li><a href="../">Simulators</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li>Gasketed Bolted Joint</li>
+                        </ol>
+                    </nav>
+
+                    <span class="sim-hero__category">Mechanics &amp; Structures</span>
+
+                    <h1 class="sim-hero__title" id="sim-title">Gasketed Bolted Joint Calculator</h1>
+
+                    <p class="sim-hero__subtitle">
+                        Gasket pressure, load factors, separation, the number of bolts and the bolt spacing of a
+                        preloaded joint with a full gasket, loaded in tension.
+                    </p>
+
+                    <div class="sim-hero__tags">
+                        <span class="sim-hero__tag">Gasket</span>
+                        <span class="sim-hero__tag">Preload</span>
+                        <span class="sim-hero__tag">Bolt spacing</span>
+                        <span class="sim-hero__tag">Separation</span>
+                        <span class="sim-hero__tag">Number of bolts</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDIT 6 - Two-panel layout -->
+            <section class="sim-body">
+                <div class="container">
+
+                    <div class="sim-error" id="sim-error" role="alert" aria-live="polite"></div>
+                    <div id="selftest-banner" class="is-hidden" role="status"></div>
+
+                    <div class="sim-layout" style="--sim-sidebar-width: 340px;">
+
+                        <!-- EDIT 7 - LEFT PANEL: inputs -->
+                        <aside aria-label="Input parameters">
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4H7z" /><path d="M10 8v12h4V8" /></svg>
+                                        Bolt and preload
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <button type="button" id="btn-example" class="btn-secondary fx-block-btn">Load example</button>
+
+                                    <div class="sim-field">
+                                    <label for="select-system" class="sim-label">Units</label>
+                                    <select id="select-system" class="sim-select"><option value="SI">SI (mm, kN, MPa)</option><option value="US">US customary (in, kip, ksi)</option></select>
+                                </div>
+
+                                    <p class="sim-section-label">Bolt size</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt size source">
+                                        <button type="button" id="btn-bolt-preset" class="is-active" aria-pressed="true">Standard size</button>
+                                        <button type="button" id="btn-bolt-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="bolt-preset">
+                                        <div class="sim-field">
+                                    <label for="select-series" class="sim-label">Thread series</label>
+                                    <select id="select-series" class="sim-select"></select>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="select-size" class="sim-label">Size</label>
+                                    <select id="select-size" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="bolt-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="select-form" class="sim-label">Thread form</label>
+                                    <select id="select-form" class="sim-select"><option value="metric">Metric</option><option value="unified">Unified</option></select>
+                                </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-d" class="sim-label">Major diameter <span class="sim-label-hint">d</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-d" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-p" class="sim-label">Pitch <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-p" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-field">
+                                    <label for="input-at" class="sim-label">Tensile area (optional) <span class="sim-label-hint">At</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-at" class="sim-input" min="0" step="any" data-kind="area" />
+                                        <span class="sim-unit js-unit-area">mm&sup2;</span>
+                                    </div>
+                                    <p class="sim-hint">Leave empty to compute At from d and the pitch.</p>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="bolt-readout"></p>
+
+                                    <p class="sim-section-label">Bolt class</p>
+                                    <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt class source">
+                                        <button type="button" id="btn-grade-preset" class="is-active" aria-pressed="true">Standard class</button>
+                                        <button type="button" id="btn-grade-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                    <div id="grade-preset">
+                                        <div class="sim-field">
+                                    <label for="select-grade" class="sim-label">Class</label>
+                                    <select id="select-grade" class="sim-select"></select>
+                                </div>
+                                    </div>
+                                    <div id="grade-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-sp" class="sim-label">Proof strength <span class="sim-label-hint">Sp</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sp" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="grade-readout"></p>
+
+                                    <p class="sim-section-label">Preload</p>
+                                    <div class="sim-field">
+                                    <label for="select-preload" class="sim-label">Preload</label>
+                                    <select id="select-preload" class="sim-select"><option value="reusable">Reusable joint: 75% of the proof load</option><option value="permanent">Permanent joint: 90% of the proof load</option><option value="manual">Type the preload</option></select>
+                                </div>
+                                    <div id="preload-manual" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-fi" class="sim-label">Preload <span class="sim-label-hint">Fi</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-fi" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint" id="preload-readout"></p>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6" /></svg>
+                                        Joint stiffness
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-field">
+                                    <label for="select-stiff-mode" class="sim-label">How to get C</label>
+                                    <select id="select-stiff-mode" class="sim-select"><option value="geometry">Compute from the geometry</option><option value="c">Type the constant C</option><option value="kbkm">Type kb and km</option></select>
+                                </div>
+
+                                    <div id="stiff-c" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-c" class="sim-label">Stiffness constant <span class="sim-label-hint">C</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-c" class="sim-input" min="0" step="0.001" />
+                                        
+                                    </div>
+                                    <p class="sim-hint">Between 0 and 1: the fraction of the external load carried by the bolt.</p>
+                                </div>
+                                    </div>
+
+                                    <div id="stiff-kbkm" class="is-hidden">
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-kb" class="sim-label">Bolt <span class="sim-label-hint">kb</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-kb" class="sim-input" min="0" step="any" data-kind="stiffness" />
+                                        <span class="sim-unit js-unit-stiffness">MN/m</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-km" class="sim-label">Members <span class="sim-label-hint">km</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-km" class="sim-input" min="0" step="any" data-kind="stiffness" />
+                                        <span class="sim-unit js-unit-stiffness">MN/m</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="stiff-geo">
+                                        <div class="sim-field">
+                                    <label for="select-joint-type" class="sim-label">Joint type</label>
+                                    <select id="select-joint-type" class="sim-select"><option value="through">Through bolt with nut</option><option value="cap">Cap screw in a tapped member</option></select>
+                                </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-L" class="sim-label">Bolt length <span class="sim-label-hint">L</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-L" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-lt" class="sim-label">Thread length <span class="sim-label-hint">LT</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-lt" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <label class="fx-check" for="check-lt-auto">
+                                            <input type="checkbox" id="check-lt-auto" checked />
+                                            Standard thread length
+                                        </label>
+                                        <div class="sim-field">
+                                    <label for="input-eb" class="sim-label">Bolt modulus <span class="sim-label-hint">E</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-eb" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                    <p class="sim-hint">Typical: steel about 200&ndash;210 GPa (29&ndash;30 Mpsi).</p>
+                                </div>
+
+                                        <p class="sim-section-label">Clamped members</p>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-tw" class="sim-label">Washer <span class="sim-label-hint">tw</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-tw" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-dw" class="sim-label">Face diameter <span class="sim-label-hint">dw</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-dw" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-t1" class="sim-label">Member 1 <span class="sim-label-hint">t1</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-t1" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-e1" class="sim-label">Modulus 1 <span class="sim-label-hint">E1</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-e1" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-t2" class="sim-label">Member 2 <span class="sim-label-hint">t2</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-t2" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-e2" class="sim-label">Modulus 2 <span class="sim-label-hint">E2</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-e2" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <p class="sim-hint">Leave the washer, face diameter and member 2 empty if they do not apply. The face diameter defaults to 1.5 d. Typical moduli: aluminum about 70 GPa (10 Mpsi), cast iron about 100 GPa (14 Mpsi).</p>
+
+                                        <div class="sim-field">
+                                    <label for="select-method" class="sim-label">Member stiffness method</label>
+                                    <select id="select-method" class="sim-select"><option value="frustum">Cone frusta (30&deg;)</option><option value="exp">Exponential fit</option></select>
+                                </div>
+                                        <div id="exp-fields" class="is-hidden">
+                                            <div class="sim-grid-2">
+                                                <div class="sim-field">
+                                    <label for="input-a" class="sim-label">Constant <span class="sim-label-hint">A</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-a" class="sim-input" min="0" step="0.0001" />
+                                        
+                                    </div>
+                                </div>
+                                                <div class="sim-field">
+                                    <label for="input-b" class="sim-label">Constant <span class="sim-label-hint">B</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-b" class="sim-input" min="0" step="0.0001" />
+                                        
+                                    </div>
+                                </div>
+                                            </div>
+                                            <p class="sim-hint">A and B depend on the member material. The fit uses the modulus of member 1.</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="17" /><polyline points="6 11 12 17 18 11" /><line x1="4" y1="21" x2="20" y2="21" /></svg>
+                                        External load
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-field">
+                                    <label for="select-loadinput" class="sim-label">The load is given as</label>
+                                    <select id="select-loadinput" class="sim-select"><option value="pressure">An internal pressure</option><option value="force">A total separating force</option></select>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="input-ptotal" class="sim-label">Total separating load <span class="sim-label-hint">P</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-ptotal" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                    <p class="sim-hint">The force that tries to open the joint.</p>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="input-pint" class="sim-label">Internal pressure <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-pint" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="input-dseal" class="sim-label">Sealing diameter <span class="sim-label-hint">D</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-dseal" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                    <p class="sim-hint">The load is the pressure times the area of this diameter.</p>
+                                </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="3" r="1" /><circle cx="12" cy="21" r="1" /><circle cx="3" cy="12" r="1" /><circle cx="21" cy="12" r="1" /></svg>
+                                        Gasket
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-dout" class="sim-label">Outer diameter <span class="sim-label-hint">Do</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-dout" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-din" class="sim-label">Inner diameter <span class="sim-label-hint">Di</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-din" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <div class="sim-field">
+                                    <label for="input-agm" class="sim-label">Gasket area <span class="sim-label-hint">Ag</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-agm" class="sim-input" min="0" step="any" data-kind="area" />
+                                        <span class="sim-unit js-unit-area">mm&sup2;</span>
+                                    </div>
+                                    <p class="sim-hint">Optional. If you type it, it replaces the area given by the diameters.</p>
+                                </div>
+
+                                    <p class="sim-section-label">Pressure limits</p>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-pmin" class="sim-label">Minimum to seal <span class="sim-label-hint">pmin</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-pmin" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-pmax" class="sim-label">Maximum <span class="sim-label-hint">pmax</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-pmax" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint">Both depend on the gasket material: take them from the maker of the gasket. They are optional.</p>
+
+                                    <label class="fx-check" for="check-gasket-gov">
+                                        <input type="checkbox" id="check-gasket-gov" />
+                                        The gasket sets the stiffness of the members
+                                    </label>
+                                    <div id="gasket-gov-fields" class="is-hidden">
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-eg" class="sim-label">Gasket modulus <span class="sim-label-hint">Eg</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-eg" class="sim-input" min="0" step="any" data-kind="modulus" />
+                                        <span class="sim-unit js-unit-modulus">GPa</span>
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-tg" class="sim-label">Gasket thickness <span class="sim-label-hint">t</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-tg" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <p class="sim-hint">The stiffness of the members becomes the gasket&rsquo;s share for each bolt. The bolt stiffness kb comes from the stiffness inputs above (the geometry, or kb typed); km is ignored.</p>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3" /><circle cx="12" cy="4" r="1.5" /><circle cx="20" cy="12" r="1.5" /><circle cx="12" cy="20" r="1.5" /><circle cx="4" cy="12" r="1.5" /></svg>
+                                        Bolts
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div class="sim-field">
+                                    <label for="select-nmode" class="sim-label">Number of bolts</label>
+                                    <select id="select-nmode" class="sim-select"><option value="set-n">I choose the number of bolts</option><option value="size-n">Size it for a target load factor</option></select>
+                                </div>
+                                    <div id="n-fields">
+                                        <div class="sim-field">
+                                    <label for="input-n" class="sim-label">Bolts <span class="sim-label-hint">N</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-n" class="sim-input" min="1" step="1" />
+                                        
+                                    </div>
+                                </div>
+                                    </div>
+                                    <div id="nl-fields" class="is-hidden">
+                                        <div class="sim-field">
+                                    <label for="input-nl" class="sim-label">Target load factor <span class="sim-label-hint">nL</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-nl" class="sim-input" min="0" step="0.1" />
+                                        
+                                    </div>
+                                    <p class="sim-hint">The fewest bolts that reach it without separating the joint. The spacing rule may ask for more: see the range in the results.</p>
+                                </div>
+                                    </div>
+                                    <div class="sim-field">
+                                    <label for="input-db" class="sim-label">Bolt circle diameter <span class="sim-label-hint">Db</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-db" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                    <p class="sim-hint">Where the centers of the bolts are.</p>
+                                </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+
+                        </aside>
+                        <!-- /Left panel -->
+
+                        <!-- EDIT 7 continued - RIGHT PANEL: results -->
+                        <div>
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                                        Results
+                                    </span>
+                                    <span class="sim-panel__badge">Real-time</span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div id="verdict-banner" class="status-banner is-hidden" role="status">
+                                        <span class="status-banner__title"></span>
+                                        <span class="status-banner__message"></span>
+                                    </div>
+
+                                    <div id="warnings-box" class="status-banner status-banner--warning fx-warnings is-hidden" role="status">
+                                        <span class="status-banner__title">Check these values</span>
+                                        <ul id="warnings-list"></ul>
+                                    </div>
+
+                                    <!-- Flange plan -->
+                                    <div class="sim-chart-wrap">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">The bolts on the flange</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-flange" class="fx-canvas fx-canvas--flange" role="img"
+                                            aria-label="Plan view of the gasket and the bolts on the bolt circle, green when the spacing is between three and six diameters and red when it is not"></canvas>
+                                    </div>
+
+                                    <p class="sim-section-label">Bolts and load</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Bolts N</div>
+                                            <div class="sim-result-value" id="out-n">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Load per bolt</div>
+                                            <div class="sim-result-value" id="out-p">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Joint constant C</div>
+                                            <div class="sim-result-value" id="out-c">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Bolt load Fb</div>
+                                            <div class="sim-result-value" id="out-fb">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card" id="wrap-nreq">
+                                            <div class="sim-result-label">N from the formula</div>
+                                            <div class="sim-result-value" id="out-nreq">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Factors</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Proof factor np</div>
+                                            <div class="sim-result-value" id="out-np">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Load factor nL</div>
+                                            <div class="sim-result-value" id="out-nl">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Separation factor n0</div>
+                                            <div class="sim-result-value" id="out-n0">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Gasket</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Pressure at assembly</div>
+                                            <div class="sim-result-value" id="out-pa">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Pressure in service</div>
+                                            <div class="sim-result-value" id="out-ps">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-stress">MPa</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Gasket area</div>
+                                            <div class="sim-result-value" id="out-ag">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-area">mm&sup2;</div>
+                                        </div>
+                                        <div class="sim-result-card" id="wrap-nseal">
+                                            <div class="sim-result-label">Load factor to lose the seal</div>
+                                            <div class="sim-result-value" id="out-nseal">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Bolt spacing</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Spacing in diameters</div>
+                                            <div class="sim-result-value" id="out-ratio">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Spacing</div>
+                                            <div class="sim-result-value" id="out-space">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">N inside 3&ndash;6 d</div>
+                                            <div class="sim-result-value" id="out-nrange">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Preload</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Preload Fi</div>
+                                            <div class="sim-result-value" id="out-fi">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Proof load Fp</div>
+                                            <div class="sim-result-value" id="out-fp">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-forceK">kN</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Gasket pressure against the load factor -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Gasket pressure as the load grows</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-pressure" class="fx-canvas fx-canvas--curve" role="img"
+                                            aria-label="Gasket pressure against the load factor, falling from the assembly pressure to zero at separation, with the minimum and maximum pressure"></canvas>
+                                        <p class="sim-hint" style="margin-top: var(--space-sm);">The pressure starts at the assembly value and falls in a straight line until the joint separates. The green band is the range of pressures the gasket can work in.</p>
+                                    </div>
+
+                                    <!-- Factors against the number of bolts -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Factors against the number of bolts</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-factors" class="fx-canvas fx-canvas--curve" role="img"
+                                            aria-label="Load factor, proof factor and separation factor against the number of bolts, with the range of bolts allowed by the spacing rule"></canvas>
+                                        <p class="sim-hint" style="margin-top: var(--space-sm);">The green band is the number of bolts that keeps the spacing between 3 and 6 diameters on this bolt circle.</p>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                        </div>
+
+                        <!-- /Right panel -->
+
+                    </div><!-- /sim-layout -->
+                </div><!-- /container -->
+            </section>
+
+            <!-- AD SLOT 1 -->
+            <!-- AD-SLOT HIDDEN
+            <div class="container">
+                <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">
+                    <ins class="adsbygoogle" ... ></ins>
+                    Advertisement
+                </div>
+            </div>
+            -->
+
+            <!-- EDIT 8 - Educational content -->
+            <div class="container container--narrow">
+                <div class="edu-content">
+
+                    <section class="edu-section" id="about" aria-labelledby="h-about">
+                        <h2 id="h-about">About This Simulator</h2>
+                        <p>
+                            A cover or a flange with a gasket is held by several bolts, and the load tries to open it. The joint has to stay
+                            closed, the bolts must not reach their proof load, and the gasket must keep enough pressure to seal without being crushed.
+                            This simulator checks all three and finds how many bolts are needed.
+                        </p>
+                        <p>
+                            It uses the preload and the stiffness of the bolt and of the members, which you can compute from the geometry or type.
+                            With them it gives the load factors, the gasket pressure at assembly and in service, and the rule that keeps the
+                            bolts between three and six diameters apart on the bolt circle.
+                        </p>
+                        <p>
+                            The charts show the flange with its bolts, how the gasket pressure falls as the load grows, and how the factors change
+                            with the number of bolts.
+                        </p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="how-to-use" aria-labelledby="h-howto">
+                        <h2 id="h-howto">How to Use</h2>
+                        <ol>
+                            <li><strong>Pick the bolt and the preload.</strong> Choose the size, the class and the preload, as in the other bolted-joint simulators.</li>
+                            <li><strong>Set the stiffness.</strong> Compute it from the geometry or type kb and km. For a soft gasket, tick the box in the gasket panel so that the gasket sets the stiffness of the members.</li>
+                            <li><strong>Enter the load.</strong> Give the internal pressure and the sealing diameter, or the total separating force.</li>
+                            <li><strong>Describe the gasket.</strong> Type its diameters or its area, and the minimum and maximum pressures from its maker.</li>
+                            <li><strong>Choose the bolts.</strong> Type their number or ask for a target load factor, and give the diameter of the bolt circle.</li>
+                            <li><strong>Read the results.</strong> The banner says if the joint holds and the gasket seals. The charts show the spacing and the factors.</li>
+                        </ol>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="results" aria-labelledby="h-results">
+                        <h2 id="h-results">Understanding the Results</h2>
+
+                        <h3>The factors</h3>
+                        <p>The proof factor np compares the proof load with the load on the bolt. The load factor nL is how many times the load could grow before the bolt reaches its proof load, and the separation factor n0 is how many times it could grow before the joint opens. All three should be comfortably above one.</p>
+
+                        <h3>The gasket pressure</h3>
+                        <p>At assembly the whole preload of all the bolts presses on the gasket. As the load grows, the members take less force and the pressure falls. In service it must stay above the minimum needed to seal, and at assembly it must stay below the maximum the gasket can take.</p>
+
+                        <h3>The spacing</h3>
+                        <p>The spacing ratio is the distance between neighboring bolts on the bolt circle divided by the bolt diameter. Between three and six the wrench fits and the gasket is pressed evenly. The range of bolts that gives it is shown on the card and in the last chart.</p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="faq" aria-labelledby="h-faq">
+                        <h2 id="h-faq">Frequently Asked Questions</h2>
+                        <div class="edu-faq">
+
+                            <details class="edu-faq-item">
+                                <summary>Why does the gasket pressure fall when the load is applied?</summary>
+                                <div class="edu-faq-answer">The bolts are stretched by the preload, and the gasket is compressed by the same force. When the joint carries an external load that tries to open it, part of the load stretches the bolts a little more and the rest takes force away from the gasket. The force on the gasket is the preload minus the share of the load taken by the members, which is (1 - C) times the load on each bolt. When that share equals the preload the joint separates and the gasket pressure is zero.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>How is the gasket pressure calculated?</summary>
+                                <div class="edu-faq-answer">It is the clamping force on one bolt times the number of bolts, divided by the area of the gasket: p = [Fi - n P (1 - C)] N / Ag, where P is the load on each bolt and n is a load factor applied to the load. With n = 1 it is the pressure in service, and with n = 0 it is the pressure at assembly, Fi N / Ag. The pressure is taken as uniform over the gasket.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Why must the bolts be between 3 and 6 diameters apart?</summary>
+                                <div class="edu-faq-answer">Closer than about three diameters there is not enough room for the wrench or the socket. Farther than about six diameters the flange bends between the bolts and the gasket pressure becomes uneven, so the gasket can leak between them. The rule is applied around the bolt circle: the spacing ratio is pi times the circle diameter divided by the number of bolts and the bolt diameter.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>How are the bolts sized?</summary>
+                                <div class="edu-faq-answer">The simulator looks for the fewest bolts that reach the load factor you choose and keep the joint from separating. The closed-form number of bolts, C times the factor times the total load divided by the difference between proof load and preload, is shown for reference. The spacing rule often asks for more bolts than strength does, so check the range it gives for your bolt circle.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What does it mean for the gasket to govern the stiffness?</summary>
+                                <div class="edu-faq-answer">A soft gasket is much more flexible than the metal parts, so the stiffness of the members is practically the stiffness of the gasket: each bolt compresses its share of the gasket, km = Eg (Ag / N) / t. Then C is close to one, which means the bolts carry most of the extra load, and C grows as bolts are added because each one has a smaller piece of gasket. For a hard gasket or a metal-to-metal joint keep the stiffness of the members from the stiffness inputs.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the minimum and maximum gasket pressures?</summary>
+                                <div class="edu-faq-answer">A gasket needs a minimum pressure to seal and it cannot take more than a maximum without being crushed. Both depend on the gasket material and are given by the maker of the gasket, so the simulator asks you to type them. The pressure at assembly is compared with the maximum, and the pressure in service with the minimum. The load factor that loses the seal tells you how much the load could grow before the pressure drops to the minimum.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the limitations of this simulator?</summary>
+                                <div class="edu-faq-answer">The pressure on the gasket is taken as uniform, the bolts are equal and share the load equally, and the flange is rigid. The rotation of the flange, the creep and relaxation of the gasket with time and temperature, and the rules of a flange code are not included. The results are estimates for a first design, not a replacement for the code that applies to your equipment.</div>
+                            </details>
+
+                        </div>
+                    </section>
+
+                    <!-- AD SLOT 2 -->
+                    <!-- AD-SLOT HIDDEN
+                    <div class="ad-slot ad-slot--leaderboard" style="margin-top: 40px;" aria-label="Advertisement">
+                        Advertisement
+                    </div>
+                    -->
+
+
+                </div><!-- /edu-content -->
+            </div><!-- /container -->
+
+        </main>
+
+        <!-- Footer injected by platform.js - DO NOT EDIT -->
+        <div id="footer-placeholder"></div>
+
+    </div><!-- /page-wrapper -->
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Gasketed Bolted Joint Calculator",
+  "description": "Bolted joint with a full gasket: gasket pressure at assembly and in service, load factors, separation, the number of bolts and the bolt spacing rule on the bolt circle. Free.",
+  "url": "https://engsimapp.com/simulators/gasketed-joint/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EngSim",
+    "url": "https://engsimapp.com/"
+  }
+}
+</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does the gasket pressure fall when the load is applied?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The bolts are stretched by the preload, and the gasket is compressed by the same force. When the joint carries an external load that tries to open it, part of the load stretches the bolts a little more and the rest takes force away from the gasket. The force on the gasket is the preload minus the share of the load taken by the members, which is (1 - C) times the load on each bolt. When that share equals the preload the joint separates and the gasket pressure is zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the gasket pressure calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the clamping force on one bolt times the number of bolts, divided by the area of the gasket: p = [Fi - n P (1 - C)] N / Ag, where P is the load on each bolt and n is a load factor applied to the load. With n = 1 it is the pressure in service, and with n = 0 it is the pressure at assembly, Fi N / Ag. The pressure is taken as uniform over the gasket."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why must the bolts be between 3 and 6 diameters apart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Closer than about three diameters there is not enough room for the wrench or the socket. Farther than about six diameters the flange bends between the bolts and the gasket pressure becomes uneven, so the gasket can leak between them. The rule is applied around the bolt circle: the spacing ratio is pi times the circle diameter divided by the number of bolts and the bolt diameter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are the bolts sized?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The simulator looks for the fewest bolts that reach the load factor you choose and keep the joint from separating. The closed-form number of bolts, C times the factor times the total load divided by the difference between proof load and preload, is shown for reference. The spacing rule often asks for more bolts than strength does, so check the range it gives for your bolt circle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it mean for the gasket to govern the stiffness?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A soft gasket is much more flexible than the metal parts, so the stiffness of the members is practically the stiffness of the gasket: each bolt compresses its share of the gasket, km = Eg (Ag / N) / t. Then C is close to one, which means the bolts carry most of the extra load, and C grows as bolts are added because each one has a smaller piece of gasket. For a hard gasket or a metal-to-metal joint keep the stiffness of the members from the stiffness inputs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the minimum and maximum gasket pressures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A gasket needs a minimum pressure to seal and it cannot take more than a maximum without being crushed. Both depend on the gasket material and are given by the maker of the gasket, so the simulator asks you to type them. The pressure at assembly is compared with the maximum, and the pressure in service with the minimum. The load factor that loses the seal tells you how much the load could grow before the pressure drops to the minimum."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limitations of this simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The pressure on the gasket is taken as uniform, the bolts are equal and share the load equally, and the flange is rigid. The rotation of the flange, the creep and relaxation of the gasket with time and temperature, and the rules of a flange code are not included. The results are estimates for a first design, not a replacement for the code that applies to your equipment."
+      }
+    }
+  ]
+}
+</script>
+
+    <script src="../../assets/js/platform.js"></script>
+    <script type="module" src="./js/simulator.js"></script>
+
+    <script src="../../assets/js/cookie-consent.js" defer></script>
+</body>
+
+</html>
