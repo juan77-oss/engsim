@@ -50,6 +50,7 @@ EngSim is a collection of interactive calculators and diagram tools built for en
 - [Joint Stiffness](https://engsimapp.com/simulators/joint-stiffness/): Find the stiffness of a bolt and of the clamped members with pressure cones and several layers, compare with an exponential fit, get the joint constant C and see how the grip changes them.
 - [Bolt Preload and Tightening Torque](https://engsimapp.com/simulators/preload-torque/): Find the preload of a bolt from its proof load and the wrench torque that develops it, or the preload a given torque develops, with the simple torque-coefficient method, the detailed thread and collar friction method and the scatter of K.
 - [Gasketed Bolted Joint](https://engsimapp.com/simulators/gasketed-joint/): Check a preloaded bolted joint with a full gasket: gasket pressure at assembly and in service, proof, load and separation factors, the number of bolts and the bolt spacing rule on the bolt circle.
+- [Power Screw Self-Locking and Efficiency Map](https://engsimapp.com/simulators/efficiency-map/): Find when a power screw holds its load by itself and how much efficiency that costs: a map of the thread efficiency against the lead angle and the friction, the best lead angle and the torques with a thrust collar.
 
 ## Electrical Engineering
 

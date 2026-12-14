@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta name="google-site-verification" content="IsonpLQAguEXEzaXseWH8GDbOLo6xvF0BJBOlMVcE4A" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- EDIT 1 - SEO -->
+    <title>Power Screw Self-Locking and Efficiency Map | EngSim</title>
+    <meta name="description" content="Find when a power screw holds its load by itself and how much efficiency that costs: a map of the efficiency against the lead angle and the friction, the best lead angle, and the torques with a thrust collar. Free." />
+
+    <!-- EDIT 2 - OG tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Power Screw Self-Locking and Efficiency Map | EngSim" />
+    <meta property="og:description" content="Find when a power screw holds its load by itself and how much efficiency that costs: a map of the efficiency against the lead angle and the friction, the best lead angle, and the torques with a thrust collar. Free." />
+    <meta property="og:url" content="https://engsimapp.com/simulators/efficiency-map/" />
+    <meta property="og:site_name" content="EngSim" />
+    <!-- <meta property="og:image" content="https://engsimapp.com/assets/img/og/efficiency-map.jpg" /> -->
+
+    <!-- <meta name="twitter:card" content="summary_large_image" /> -->
+    <!-- <meta name="twitter:title" content="Power Screw Self-Locking and Efficiency Map | EngSim" /> -->
+    <!-- <meta name="twitter:description" content="Find when a power screw holds its load by itself and how much efficiency that costs: a map of the efficiency against the lead angle and the friction, the best lead angle, and the torques with a thrust collar. Free." /> -->
+    <!-- <meta name="twitter:image" content="https://engsimapp.com/assets/img/og/efficiency-map.jpg" /> -->
+
+    <link rel="canonical" href="https://engsimapp.com/simulators/efficiency-map/" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Shared platform styles -->
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/platform.css" />
+    <link rel="stylesheet" href="../../assets/css/simulator.css" />
+    <link rel="stylesheet" href="../../assets/css/cookie-consent.css" />
+
+    <!-- EDIT 3 - Styles shared by the whole fasteners family -->
+    <link rel="stylesheet" href="../../assets/css/fasteners.css" />
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TBVL4LVC');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBVL4LVC"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="page-wrapper">
+
+        <!-- Nav injected by platform.js - DO NOT EDIT -->
+        <div id="nav-placeholder"></div>
+
+        <main class="page-main" id="main-content">
+
+            <!-- EDIT 5 - Hero -->
+            <section class="sim-hero" aria-labelledby="sim-title">
+                <div class="container">
+                    <nav aria-label="Breadcrumb">
+                        <ol class="sim-hero__breadcrumb">
+                            <li><a href="../../">Home</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li><a href="../">Simulators</a></li>
+                            <li><span aria-hidden="true">/</span></li>
+                            <li>Self-Locking and Efficiency Map</li>
+                        </ol>
+                    </nav>
+
+                    <span class="sim-hero__category">Mechanics &amp; Structures</span>
+
+                    <h1 class="sim-hero__title" id="sim-title">Power Screw Self-Locking and Efficiency Map</h1>
+
+                    <p class="sim-hero__subtitle">
+                        Map of the efficiency of a power screw against its lead angle and friction, the self-locking
+                        region, the best lead angle and the torques with a thrust collar.
+                    </p>
+
+                    <div class="sim-hero__tags">
+                        <span class="sim-hero__tag">Power screw</span>
+                        <span class="sim-hero__tag">Self-locking</span>
+                        <span class="sim-hero__tag">Efficiency</span>
+                        <span class="sim-hero__tag">Lead angle</span>
+                        <span class="sim-hero__tag">Friction</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDIT 6 - Two-panel layout -->
+            <section class="sim-body">
+                <div class="container">
+
+                    <div class="sim-error" id="sim-error" role="alert" aria-live="polite"></div>
+                    <div id="selftest-banner" class="is-hidden" role="status"></div>
+
+                    <div class="sim-layout" style="--sim-sidebar-width: 340px;">
+
+                        <!-- EDIT 7 - LEFT PANEL: inputs -->
+                        <aside aria-label="Input parameters">
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6" /><path d="M8 7h8" /><path d="M7 11h10" /><path d="M8 15h8" /><path d="M9 19h6" /><path d="M12 21v1" /></svg>
+                                        Power screw
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <button type="button" id="btn-example" class="btn-secondary fx-block-btn">Load example</button>
+
+                                    <div class="sim-field">
+                                    <label for="select-system" class="sim-label">Units</label>
+                                    <select id="select-system" class="sim-select"><option value="SI">SI (mm, kN, N&middot;m)</option><option value="US">US customary (in, kip, lbf&middot;in)</option></select>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="select-profile" class="sim-label">Thread</label>
+                                    <select id="select-profile" class="sim-select"><option value="square">Square</option><option value="acme">Acme (29&deg;)</option><option value="custom">Other: type the half angle</option></select>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="input-alpha" class="sim-label">Half angle of the thread <span class="sim-label-hint">&alpha;</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-alpha" class="sim-input" min="0" step="0.5" />
+                                        
+                                    </div>
+                                    <p class="sim-hint">Half of the angle between the flanks, in degrees. Zero is a square thread.</p>
+                                </div>
+
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-dscrew" class="sim-label">Major diameter <span class="sim-label-hint">d</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-dscrew" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-pscrew" class="sim-label">Pitch <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-pscrew" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <div class="sim-grid-2">
+                                        <div class="sim-field">
+                                    <label for="input-starts" class="sim-label">Number of starts <span class="sim-label-hint">n</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-starts" class="sim-input" min="1" step="1" />
+                                        
+                                    </div>
+                                </div>
+                                        <div class="sim-field">
+                                    <label for="input-fthread" class="sim-label">Thread friction <span class="sim-label-hint">f</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-fthread" class="sim-input" min="0" step="0.01" />
+                                        
+                                    </div>
+                                </div>
+                                    </div>
+                                    <p class="sim-hint">The lead is the pitch times the number of starts. Sliding friction in a power screw is typically 0.10 to 0.15.</p>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 3v5" /></svg>
+                                        Thrust collar and load
+                                    </span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <label class="fx-check" for="check-collar">
+                                        <input type="checkbox" id="check-collar" checked />
+                                        The screw has a thrust collar
+                                    </label>
+                                    <div id="collar-fields">
+                                        <div class="sim-grid-2">
+                                            <div class="sim-field">
+                                    <label for="input-fcollar" class="sim-label">Collar friction <span class="sim-label-hint">fc</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-fcollar" class="sim-input" min="0" step="0.01" />
+                                        
+                                    </div>
+                                </div>
+                                            <div class="sim-field">
+                                    <label for="input-dcollar" class="sim-label">Collar diameter <span class="sim-label-hint">dc</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-dcollar" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                        </div>
+                                        <p class="sim-hint">The load is taken to act at this mean diameter of the friction surface.</p>
+                                    </div>
+
+                                    <div class="sim-field">
+                                    <label for="input-load" class="sim-label">Axial load <span class="sim-label-hint">F</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-load" class="sim-input" min="0" step="any" data-kind="forceK" />
+                                        <span class="sim-unit js-unit-forceK">kN</span>
+                                    </div>
+                                    <p class="sim-hint">Optional. It only gives the torques; the efficiency does not depend on it.</p>
+                                </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                            <!-- The shared form needs the controls of a bolt; this simulator does not use them. -->
+                            <div hidden aria-hidden="true">
+                                <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt size source">
+                                        <button type="button" id="btn-bolt-preset" class="is-active" aria-pressed="true">Standard size</button>
+                                        <button type="button" id="btn-bolt-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                <div id="bolt-preset">
+                                    <div class="sim-field">
+                                    <label for="select-series" class="sim-label">Thread series</label>
+                                    <select id="select-series" class="sim-select"></select>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="select-size" class="sim-label">Size</label>
+                                    <select id="select-size" class="sim-select"></select>
+                                </div>
+                                </div>
+                                <div id="bolt-manual" class="is-hidden">
+                                    <div class="sim-field">
+                                    <label for="select-form" class="sim-label">Thread form</label>
+                                    <select id="select-form" class="sim-select"><option value="metric">Metric</option><option value="unified">Unified</option></select>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="input-d" class="sim-label">Major diameter <span class="sim-label-hint">d</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-d" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                    <div class="sim-field">
+                                    <label for="input-p" class="sim-label">Pitch <span class="sim-label-hint">p</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-p" class="sim-input" min="0" step="any" data-kind="length" />
+                                        <span class="sim-unit js-unit-length">mm</span>
+                                    </div>
+                                </div>
+                                </div>
+                                <p id="bolt-readout"></p>
+                                <div class="fx-seg fx-seg--block" role="group" aria-label="Bolt class source">
+                                        <button type="button" id="btn-grade-preset" class="is-active" aria-pressed="true">Standard class</button>
+                                        <button type="button" id="btn-grade-manual" aria-pressed="false">Manual</button>
+                                    </div>
+                                <div id="grade-preset">
+                                    <div class="sim-field">
+                                    <label for="select-grade" class="sim-label">Class</label>
+                                    <select id="select-grade" class="sim-select"></select>
+                                </div>
+                                </div>
+                                <div id="grade-manual" class="is-hidden">
+                                    <div class="sim-field">
+                                    <label for="input-sp" class="sim-label">Proof strength <span class="sim-label-hint">Sp</span></label>
+                                    <div class="sim-input-wrap">
+                                        <input type="number" id="input-sp" class="sim-input" min="0" step="any" data-kind="stress" />
+                                        <span class="sim-unit js-unit-stress">MPa</span>
+                                    </div>
+                                </div>
+                                </div>
+                                <p id="grade-readout"></p>
+                            </div>
+
+
+                        </aside>
+                        <!-- /Left panel -->
+
+                        <!-- EDIT 7 continued - RIGHT PANEL: results -->
+                        <div>
+
+                            <div class="sim-panel">
+                                <div class="sim-panel__header">
+                                    <span class="sim-panel__title">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                                        Results
+                                    </span>
+                                    <span class="sim-panel__badge">Real-time</span>
+                                </div>
+                                <div class="sim-panel__body">
+
+                                    <div id="verdict-banner" class="status-banner is-hidden" role="status">
+                                        <span class="status-banner__title"></span>
+                                        <span class="status-banner__message"></span>
+                                    </div>
+
+                                    <div id="warnings-box" class="status-banner status-banner--warning fx-warnings is-hidden" role="status">
+                                        <span class="status-banner__title">Check these values</span>
+                                        <ul id="warnings-list"></ul>
+                                    </div>
+
+                                    <!-- Efficiency map -->
+                                    <div class="sim-chart-wrap">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Efficiency map</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-map" class="fx-canvas fx-canvas--map" role="img"
+                                            aria-label="Map of the efficiency of the thread against the lead angle and the friction coefficient, with the self-locking region shaded, the best lead angle for each friction and the screw marked"></canvas>
+                                        <p class="sim-hint" style="margin-top: var(--space-sm);">The shaded region above the white curve is self-locking. The dashed line is the best lead angle for each friction. The white dot is your screw.</p>
+                                    </div>
+
+                                    <p class="sim-section-label">Self-locking</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">f needed to lock</div>
+                                            <div class="sim-result-value" id="out-fmin">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">f minus f needed</div>
+                                            <div class="sim-result-value" id="out-margin">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Effective friction</div>
+                                            <div class="sim-result-value" id="out-fe">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">tan &lambda;</div>
+                                            <div class="sim-result-value" id="out-tan">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Efficiency</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Thread alone</div>
+                                            <div class="sim-result-value" id="out-ethread">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent" id="wrap-eglobal">
+                                            <div class="sim-result-label">With the collar</div>
+                                            <div class="sim-result-value" id="out-eglobal">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Best lead angle</div>
+                                            <div class="sim-result-value" id="out-lopt">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Best efficiency</div>
+                                            <div class="sim-result-value" id="out-emax">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Of the best</div>
+                                            <div class="sim-result-value" id="out-eratio">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                    </div>
+
+                                    <p class="sim-section-label">Thread</p>
+                                    <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">Lead angle &lambda;</div>
+                                            <div class="sim-result-value" id="out-lambda">&mdash;</div>
+                                            <div class="sim-result-unit">&nbsp;</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Mean diameter dm</div>
+                                            <div class="sim-result-value" id="out-dm">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Lead l</div>
+                                            <div class="sim-result-value" id="out-l">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-length">mm</div>
+                                        </div>
+                                    </div>
+
+                                    <div id="wrap-torques">
+                                        <p class="sim-section-label">Torques</p>
+                                        <div class="sim-results-grid">
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">To raise the load</div>
+                                            <div class="sim-result-value" id="out-tr">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-torque">N&middot;m</div>
+                                        </div>
+                                        <div class="sim-result-card sim-result-card--accent">
+                                            <div class="sim-result-label">To lower the load</div>
+                                            <div class="sim-result-value" id="out-tl">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-torque">N&middot;m</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Raise, thread only</div>
+                                            <div class="sim-result-value" id="out-trt">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-torque">N&middot;m</div>
+                                        </div>
+                                        <div class="sim-result-card">
+                                            <div class="sim-result-label">Lower, thread only</div>
+                                            <div class="sim-result-value" id="out-tlt">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-torque">N&middot;m</div>
+                                        </div>
+                                        <div class="sim-result-card" id="wrap-tcollar">
+                                            <div class="sim-result-label">Collar</div>
+                                            <div class="sim-result-value" id="out-tc">&mdash;</div>
+                                            <div class="sim-result-unit js-unit-torque">N&middot;m</div>
+                                        </div>
+                                        </div>
+                                        <p class="sim-hint">A negative torque to lower means the thread alone would not hold the load: it would turn by itself.</p>
+                                    </div>
+
+                                    <!-- Curves -->
+                                    <div class="sim-chart-wrap" style="margin-top: var(--space-md);">
+                                        <div class="sim-chart-header">
+                                            <span class="sim-chart-label">Efficiency against the lead angle</span>
+                                            <button type="button" class="sim-chart-fullscreen-btn" aria-label="Toggle fullscreen diagram" aria-pressed="false">
+                                                <svg class="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                                <svg class="icon-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                                            </button>
+                                        </div>
+                                        <canvas id="fx-canvas-curves" class="fx-canvas fx-canvas--curve" role="img"
+                                            aria-label="Efficiency of the thread against the lead angle for several friction coefficients, with the best angle of each curve and the self-locking region"></canvas>
+                                        <p class="sim-hint" style="margin-top: var(--space-sm);">Each dot is the best lead angle for that friction. The red dashed line is 50%: a self-locking thread is always under it.</p>
+                                    </div>
+
+                                </div>
+                            </div><!-- /sim-panel -->
+
+                        </div>
+
+                        <!-- /Right panel -->
+
+                    </div><!-- /sim-layout -->
+                </div><!-- /container -->
+            </section>
+
+            <!-- AD SLOT 1 -->
+            <!-- AD-SLOT HIDDEN
+            <div class="container">
+                <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">
+                    <ins class="adsbygoogle" ... ></ins>
+                    Advertisement
+                </div>
+            </div>
+            -->
+
+            <!-- EDIT 8 - Educational content -->
+            <div class="container container--narrow">
+                <div class="edu-content">
+
+                    <section class="edu-section" id="about" aria-labelledby="h-about">
+                        <h2 id="h-about">About This Simulator</h2>
+                        <p>
+                            A power screw turns a rotation into a push, and two things matter in its design: whether it holds the load by
+                            itself when nobody turns it, and how much of the work you put in reaches the load. The two pull in opposite
+                            directions. This simulator shows both on one map.
+                        </p>
+                        <p>
+                            The map has the lead angle of the thread on one axis and the friction coefficient on the other. The color is the
+                            efficiency, and a shaded region marks where the thread is self-locking. Your screw is a point on it, and the
+                            curves show how the efficiency changes with the lead angle for several frictions.
+                        </p>
+                        <p>
+                            With a load and a thrust collar it also gives the torques to raise and to lower the load, so you can see when
+                            the thread alone would let the load go and the collar holds it.
+                        </p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="how-to-use" aria-labelledby="h-howto">
+                        <h2 id="h-howto">How to Use</h2>
+                        <ol>
+                            <li><strong>Choose the thread.</strong> Square, Acme, or another one by its half angle.</li>
+                            <li><strong>Describe the screw.</strong> Type the diameter, the pitch, the number of starts and the thread friction.</li>
+                            <li><strong>Add the collar.</strong> Tick the box and give its friction and diameter to see the overall efficiency.</li>
+                            <li><strong>Enter a load.</strong> It is optional, and it gives the torques to raise and to lower.</li>
+                            <li><strong>Read the map.</strong> The white dot is your screw. Move toward the shaded region by raising the friction or lowering the lead.</li>
+                            <li><strong>Compare with the best angle.</strong> The cards and the dashed line show how far your lead angle is from the most efficient one.</li>
+                        </ol>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="results" aria-labelledby="h-results">
+                        <h2 id="h-results">Understanding the Results</h2>
+
+                        <h3>Self-locking</h3>
+                        <p>The screw locks when the effective friction, f times the secant of the half angle, is at least the tangent of the lead angle. The card gives the smallest friction that does it and how far yours is from it.</p>
+
+                        <h3>Efficiency</h3>
+                        <p>The efficiency of the thread is the torque it would need with no friction divided by the torque it really needs. With a collar, the overall efficiency also counts the collar friction. A self-locking thread is always below 50%.</p>
+
+                        <h3>The torques</h3>
+                        <p>The torque to raise the load is the thread torque plus the collar torque. To lower it, the thread torque can be negative, which means the thread alone does not hold the load, and the collar friction may still hold it.</p>
+                    </section>
+
+                    <hr />
+
+                    <section class="edu-section" id="faq" aria-labelledby="h-faq">
+                        <h2 id="h-faq">Frequently Asked Questions</h2>
+                        <div class="edu-faq">
+
+                            <details class="edu-faq-item">
+                                <summary>What does it mean for a power screw to be self-locking?</summary>
+                                <div class="edu-faq-answer">A self-locking screw holds its load without any help: the load cannot turn the screw, however hard it pushes. That happens when the friction in the thread is enough to stop the thread from sliding down its own inclined plane. For a square thread the condition is that the friction coefficient is at least the tangent of the lead angle. For a thread with a wedge angle, such as Acme, the friction is multiplied by the secant of the half angle, so a smaller coefficient is enough.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Why is a self-locking screw never more than 50% efficient?</summary>
+                                <div class="edu-faq-answer">To hold the load by itself, the friction has to absorb as much work as the load could return when the screw turns back. That work is lost when you turn the screw forward as well. At the border of self-locking the efficiency is already below one half, and it only gets lower when the friction grows. That is the price of a screw that does not need a brake.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>How do I read the efficiency map?</summary>
+                                <div class="edu-faq-answer">Every point of the map is a combination of lead angle and thread friction. The color is the efficiency of the thread: dark for the lowest and orange for the highest. The shaded region above the white curve is the self-locking region. The dashed line marks, for each friction coefficient, the lead angle that gives the best efficiency. The white dot is the screw you typed.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What is the best lead angle?</summary>
+                                <div class="edu-faq-answer">For a given friction there is a lead angle that gives the highest efficiency: its tangent is the square root of one plus the square of the effective friction, minus the effective friction. Smaller angles waste the work in friction and larger ones lose efficiency because the thread acts like a steep ramp that needs more force on the flank. The best angle is not self-locking, so a design has to choose between efficiency and holding the load.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>Why does the thrust collar matter?</summary>
+                                <div class="edu-faq-answer">The collar adds friction that is not in the thread. A screw whose thread alone does not lock can still hold its load because the collar friction opposes the turning, and the simulator shows both: the torque to lower the load for the thread alone, which can be negative, and with the collar, which can be positive. Relying only on collar friction is delicate: vibration or lubrication can reduce it and the load would start to descend.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>How is an Acme thread different from a square one?</summary>
+                                <div class="edu-faq-answer">The flanks of an Acme thread are inclined, which wedges the nut into the screw. The normal force on the flank grows by the secant of the half angle, 14.5 degrees for a 29-degree Acme thread, and so does the friction. The simulator uses this effective friction, f times the secant of the half angle, both for the self-locking condition and for the efficiency. It is an approximation that ignores the effect of the lead angle on the flank angle.</div>
+                            </details>
+
+                            <details class="edu-faq-item">
+                                <summary>What are the limitations of this simulator?</summary>
+                                <div class="edu-faq-answer">The friction coefficient is taken as constant, but it changes with the surfaces, the lubricant, the speed and whether the screw starts moving or is already moving, and starting friction is higher. Backlash, wear and vibration are not included. The map shows the thread alone, while the cards also give the overall efficiency with the collar.</div>
+                            </details>
+
+                        </div>
+                    </section>
+
+                    <!-- AD SLOT 2 -->
+                    <!-- AD-SLOT HIDDEN
+                    <div class="ad-slot ad-slot--leaderboard" style="margin-top: 40px;" aria-label="Advertisement">
+                        Advertisement
+                    </div>
+                    -->
+
+
+                </div><!-- /edu-content -->
+            </div><!-- /container -->
+
+        </main>
+
+        <!-- Footer injected by platform.js - DO NOT EDIT -->
+        <div id="footer-placeholder"></div>
+
+    </div><!-- /page-wrapper -->
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Power Screw Self-Locking and Efficiency Map",
+  "description": "Find when a power screw holds its load by itself and how much efficiency that costs: a map of the efficiency against the lead angle and the friction, the best lead angle, and the torques with a thrust collar. Free.",
+  "url": "https://engsimapp.com/simulators/efficiency-map/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EngSim",
+    "url": "https://engsimapp.com/"
+  }
+}
+</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does it mean for a power screw to be self-locking?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A self-locking screw holds its load without any help: the load cannot turn the screw, however hard it pushes. That happens when the friction in the thread is enough to stop the thread from sliding down its own inclined plane. For a square thread the condition is that the friction coefficient is at least the tangent of the lead angle. For a thread with a wedge angle, such as Acme, the friction is multiplied by the secant of the half angle, so a smaller coefficient is enough."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a self-locking screw never more than 50% efficient?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To hold the load by itself, the friction has to absorb as much work as the load could return when the screw turns back. That work is lost when you turn the screw forward as well. At the border of self-locking the efficiency is already below one half, and it only gets lower when the friction grows. That is the price of a screw that does not need a brake."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read the efficiency map?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every point of the map is a combination of lead angle and thread friction. The color is the efficiency of the thread: dark for the lowest and orange for the highest. The shaded region above the white curve is the self-locking region. The dashed line marks, for each friction coefficient, the lead angle that gives the best efficiency. The white dot is the screw you typed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best lead angle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a given friction there is a lead angle that gives the highest efficiency: its tangent is the square root of one plus the square of the effective friction, minus the effective friction. Smaller angles waste the work in friction and larger ones lose efficiency because the thread acts like a steep ramp that needs more force on the flank. The best angle is not self-locking, so a design has to choose between efficiency and holding the load."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the thrust collar matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The collar adds friction that is not in the thread. A screw whose thread alone does not lock can still hold its load because the collar friction opposes the turning, and the simulator shows both: the torque to lower the load for the thread alone, which can be negative, and with the collar, which can be positive. Relying only on collar friction is delicate: vibration or lubrication can reduce it and the load would start to descend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is an Acme thread different from a square one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The flanks of an Acme thread are inclined, which wedges the nut into the screw. The normal force on the flank grows by the secant of the half angle, 14.5 degrees for a 29-degree Acme thread, and so does the friction. The simulator uses this effective friction, f times the secant of the half angle, both for the self-locking condition and for the efficiency. It is an approximation that ignores the effect of the lead angle on the flank angle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limitations of this simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The friction coefficient is taken as constant, but it changes with the surfaces, the lubricant, the speed and whether the screw starts moving or is already moving, and starting friction is higher. Backlash, wear and vibration are not included. The map shows the thread alone, while the cards also give the overall efficiency with the collar."
+      }
+    }
+  ]
+}
+</script>
+
+    <script src="../../assets/js/platform.js"></script>
+    <script type="module" src="./js/simulator.js"></script>
+
+    <script src="../../assets/js/cookie-consent.js" defer></script>
+</body>
+
+</html>

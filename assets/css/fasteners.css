@@ -318,3 +318,6 @@
 
 /* -- Gasketed joint ------------------------------------------------- */
 .fx-canvas--flange { height: clamp(330px, 92vw, 400px); }
+
+/* -- Efficiency map ------------------------------------------------- */
+.fx-canvas--map { height: clamp(380px, 108vw, 470px); }
